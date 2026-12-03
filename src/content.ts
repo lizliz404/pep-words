@@ -18,9 +18,11 @@ const wordsCache = new Map<DatasetKey, Promise<Word[]>>();
 const DATASET_JSON_FILE: Record<DatasetKey, string> = {
   "primary-school": "primary_school.json",
   "middle-school": "middle_school.json",
+  "pep-3-1": "pep-3-1.json",
+  "pep-3-2": "pep-3-2.json",
 };
 
-const DATASET_ENRICHMENT_FILE: Record<DatasetKey, string> = {
+const DATASET_ENRICHMENT_FILE: Partial<Record<DatasetKey, string>> = {
   "primary-school": "primary_school.enrichment.json",
   "middle-school": "middle_school.enrichment.json",
 };
@@ -53,11 +55,15 @@ function getWordsLoader(dataset: DatasetKey) {
 
 function getEnrichmentLoader(dataset: DatasetKey) {
   const fileName = DATASET_ENRICHMENT_FILE[dataset];
+  if (!fileName) {
+    return undefined;
+  }
+
   const entry = Object.entries(jsonModules).find(([filePath]) =>
     filePath.endsWith(fileName),
   );
 
-  return requireLoader(entry?.[1], `${dataset} enrichment`);
+  return entry?.[1] as Loader<unknown> | undefined;
 }
 
 function applyEnrichment(
@@ -95,9 +101,10 @@ export function loadDatasetWords(dataset: DatasetKey): Promise<Word[]> {
     return cached;
   }
 
+  const enrichmentLoader = getEnrichmentLoader(dataset);
   const pending = Promise.all([
     getWordsLoader(dataset)(),
-    getEnrichmentLoader(dataset)(),
+    enrichmentLoader ? enrichmentLoader() : Promise.resolve({}),
   ]).then(([wordsModule, enrichmentModule]) =>
     applyEnrichment(
       wordsModule as Word[],

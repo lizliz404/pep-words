@@ -11,6 +11,8 @@ type TranslationSet = {
   nav: {
     "middle-school": string;
     "primary-school": string;
+    "pep-3-1": string;
+    "pep-3-2": string;
     "docs/middle-school": string;
     "docs/primary-school": string;
   };
@@ -40,6 +42,7 @@ type TranslationSet = {
     letterResults: (letter: string, count: number) => string;
     openCard: string;
     playPronunciation: string;
+    unitSentencesHint: string;
     save: string;
     saved: string;
     word: string;
@@ -114,11 +117,30 @@ const zh: TranslationSet = {
   },
   nav: {
     "middle-school": "初中词汇",
+    "pep-3-1": "新版三上",
+    "pep-3-2": "新版三下",
     "primary-school": "小学词汇",
     "docs/middle-school": "初中原文",
     "docs/primary-school": "小学原文",
   },
   datasets: {
+    "pep-3-1": {
+      learnerBadge: "2024 新教材",
+      learnerTitle: "三年级上册（2024 新版）",
+      learnerDescription: "按单元学习，真人级配音，附单元串词句子。",
+      documentBadge: "",
+      documentTitle: "",
+      documentDescription: "",
+    },
+    "pep-3-2": {
+      learnerBadge: "2024 新教材",
+      learnerTitle: "三年级下册（2024 新版）",
+      learnerDescription: "按单元学习，真人级配音，附单元串词句子。",
+      documentBadge: "",
+      documentTitle: "",
+      documentDescription: "",
+    },
+
     "middle-school": {
       learnerBadge: "PEP 初中",
       learnerTitle: "初中词汇学习",
@@ -151,6 +173,7 @@ const zh: TranslationSet = {
     letterResults: (letter, count) => `字母 ${letter} (${count})`,
     openCard: "打开卡片",
     playPronunciation: "朗读",
+    unitSentencesHint: "单元句子 · 点句子听发音",
     save: "收藏",
     saved: "已收藏",
     word: "单词",
@@ -223,11 +246,30 @@ const en: TranslationSet = {
   },
   nav: {
     "middle-school": "Middle School",
+    "pep-3-1": "G3 Vol.1 (2024)",
+    "pep-3-2": "G3 Vol.2 (2024)",
     "primary-school": "Primary School",
     "docs/middle-school": "Middle School Docs",
     "docs/primary-school": "Primary School Docs",
   },
   datasets: {
+    "pep-3-1": {
+      learnerBadge: "2024 Edition",
+      learnerTitle: "Grade 3 Vol.1 (2024 Edition)",
+      learnerDescription: "Learn unit by unit with studio audio and unit sentences.",
+      documentBadge: "",
+      documentTitle: "",
+      documentDescription: "",
+    },
+    "pep-3-2": {
+      learnerBadge: "2024 Edition",
+      learnerTitle: "Grade 3 Vol.2 (2024 Edition)",
+      learnerDescription: "Learn unit by unit with studio audio and unit sentences.",
+      documentBadge: "",
+      documentTitle: "",
+      documentDescription: "",
+    },
+
     "middle-school": {
       learnerBadge: "PEP Middle School",
       learnerTitle: "Middle School Vocabulary",
@@ -260,6 +302,7 @@ const en: TranslationSet = {
     letterResults: (letter, count) => `Letter ${letter} (${count})`,
     openCard: "Open Card",
     playPronunciation: "Play",
+    unitSentencesHint: "Unit sentences · tap to listen",
     save: "Save",
     saved: "Saved",
     word: "Word",

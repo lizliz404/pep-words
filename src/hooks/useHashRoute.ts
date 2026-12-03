@@ -6,6 +6,8 @@ export const DEFAULT_ROUTE: RouteKey = "middle-school";
 const VALID_ROUTES = new Set<RouteKey>([
   "middle-school",
   "primary-school",
+  "pep-3-1",
+  "pep-3-2",
   "docs/middle-school",
   "docs/primary-school",
 ]);

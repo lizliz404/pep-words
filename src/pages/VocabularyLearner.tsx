@@ -11,6 +11,8 @@ import {
   VolumeIcon,
 } from "@/components/Icons";
 import FavoritesList from "@/components/FavoritesList";
+import unitSentences from "@/data/pep2024/unit-sentences.json";
+import { playExampleAudio, playUnitSentence, playWordAudio } from "@/lib/audio";
 import QuizMode from "@/components/QuizMode";
 import { useFavorites } from "@/hooks/useFavorites";
 import { useQuiz } from "@/hooks/useQuiz";
@@ -60,6 +62,25 @@ export default function VocabularyLearner({
   const letters = useMemo(() => {
     return Array.from(new Set(words.map((word) => word.letter))).sort();
   }, [words]);
+
+  const hasUnits = useMemo(() => words.some((word) => word.unitId), [words]);
+
+  const letterUnitMap = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const word of words) {
+      if (word.unitId && !map.has(word.letter)) {
+        map.set(word.letter, word.unitId);
+      }
+    }
+    return map;
+  }, [words]);
+
+  const activeUnitSentences = useMemo(() => {
+    if (deferredSearchQuery.trim()) return null;
+    const unitId = letterUnitMap.get(selectedLetter);
+    if (!unitId) return null;
+    return (unitSentences as Record<string, { id: string; en: string; cn: string }[]>)[unitId] ?? null;
+  }, [deferredSearchQuery, letterUnitMap, selectedLetter]);
 
   const filteredWords = useMemo(() => {
     const query = deferredSearchQuery.trim().toLowerCase();
@@ -163,11 +184,13 @@ export default function VocabularyLearner({
   };
 
   const playPronunciation = (word: string) => {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(word);
-    utterance.lang = "en-US";
-    window.speechSynthesis.speak(utterance);
+    playWordAudio(word);
+  };
+
+  const playExample = (word: Word) => {
+    if (!playExampleAudio(word.word)) {
+      playWordAudio(word.exampleEn || word.word);
+    }
   };
 
   const moveCard = (direction: "prev" | "next") => {
@@ -426,6 +449,28 @@ export default function VocabularyLearner({
                         {currentCard.pos}
                       </span>
                     )}
+                    {currentCard.exampleEn && (
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          playExample(currentCard);
+                        }}
+                        className="mt-6 flex max-w-xl items-start gap-2 rounded-xl px-4 py-2 text-left transition-colors hover:bg-[#eee6d8]"
+                      >
+                        <VolumeIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#b8a893]" />
+                        <span>
+                          <span className="block text-base leading-7 text-[#4a4138]">
+                            {currentCard.exampleEn}
+                          </span>
+                          {currentCard.exampleCn && (
+                            <span className="block text-sm leading-6 text-[#8a7f72]">
+                              {currentCard.exampleCn}
+                            </span>
+                          )}
+                        </span>
+                      </button>
+                    )}
                     <p className="absolute bottom-8 text-sm text-slate-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                       {dictionary.learner.returnWord}
                     </p>
@@ -541,6 +586,36 @@ export default function VocabularyLearner({
               </button>
             ))}
           </div>
+
+          {/* 单元串词句子（2024 新教材） */}
+          {activeUnitSentences && (
+            <div className="rounded-2xl border border-[#d6cbbb] bg-[#f8f2e7] p-5 shadow-sm">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-[#8a7f72]">
+                {dictionary.learner.unitSentencesHint}
+              </p>
+              <ul className="space-y-1">
+                {activeUnitSentences.map((sentence) => (
+                  <li key={sentence.id}>
+                    <button
+                      type="button"
+                      onClick={() => playUnitSentence(sentence.id)}
+                      className="group flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-[#eee6d8]"
+                    >
+                      <VolumeIcon className="mt-1 h-4 w-4 shrink-0 text-[#b8a893] transition-colors group-hover:text-[#312a22]" />
+                      <span className="min-w-0">
+                        <span className="block text-[15px] font-medium leading-6 text-[#2a241f]">
+                          {sentence.en}
+                        </span>
+                        <span className="block text-sm leading-6 text-[#8a7f72]">
+                          {sentence.cn}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* 列表视图 */}
           <div className="grid gap-4">

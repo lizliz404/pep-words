@@ -22,6 +22,8 @@ const NAVIGATION_ROUTES: RouteKey[] = [
 const ROUTE_DATASET_MAP: Record<RouteKey, DatasetKey> = {
   "middle-school": "middle-school",
   "primary-school": "primary-school",
+  "pep-3-1": "pep-3-1",
+  "pep-3-2": "pep-3-2",
   "docs/middle-school": "middle-school",
   "docs/primary-school": "primary-school",
 };
@@ -35,6 +37,8 @@ const inactiveNavClass =
 const routeIconMap: Record<RouteKey, typeof GraduationCapIcon> = {
   "middle-school": GraduationCapIcon,
   "primary-school": BookIcon,
+  "pep-3-1": BookIcon,
+  "pep-3-2": BookIcon,
   "docs/middle-school": FileTextIcon,
   "docs/primary-school": FileTextIcon,
 };

@@ -5,13 +5,22 @@ export interface Word {
   pos: string;
   meaning: string;
   letter: string;
+  unitId?: string;
+  exampleEn?: string;
+  exampleCn?: string;
 }
 
-export type DatasetKey = "middle-school" | "primary-school";
+export type DatasetKey =
+  | "middle-school"
+  | "primary-school"
+  | "pep-3-1"
+  | "pep-3-2";
 
 export type RouteKey =
   | "middle-school"
   | "primary-school"
+  | "pep-3-1"
+  | "pep-3-2"
   | "docs/middle-school"
   | "docs/primary-school";
 

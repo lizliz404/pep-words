@@ -1,0 +1,979 @@
+[
+ {
+  "id": "pep-3-1-u1-s1",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u1",
+  "en": "My name is Lily. Nice to meet you!",
+  "cn": "我叫莉莉。很高兴见到你！",
+  "words": [
+   "name",
+   "nice"
+  ]
+ },
+ {
+  "id": "pep-3-1-u1-s2",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u1",
+  "en": "Touch your ear with your hand and smile.",
+  "cn": "用手摸你的耳朵，然后微笑。",
+  "words": [
+   "ear",
+   "hand",
+   "smile"
+  ]
+ },
+ {
+  "id": "pep-3-1-u1-s3",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u1",
+  "en": "Close your eyes and open your mouth.",
+  "cn": "闭上眼睛，张开嘴。",
+  "words": [
+   "eye",
+   "mouth"
+  ]
+ },
+ {
+  "id": "pep-3-1-u1-s4",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u1",
+  "en": "Can you share your toy with me?",
+  "cn": "你能和我分享你的玩具吗？",
+  "words": [
+   "can",
+   "share"
+  ]
+ },
+ {
+  "id": "pep-3-1-u1-s5",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u1",
+  "en": "Let's listen and help each other.",
+  "cn": "我们一起听，互相帮助吧。",
+  "words": [
+   "listen",
+   "help"
+  ]
+ },
+ {
+  "id": "pep-3-1-u1-s6",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u1",
+  "en": "Raise your arm and say hi to your good friend.",
+  "cn": "抬起胳膊，向你的好朋友问好吧。",
+  "words": [
+   "arm",
+   "say",
+   "friend",
+   "good"
+  ]
+ },
+ {
+  "id": "pep-3-1-u2-s1",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u2",
+  "en": "I have a big family.",
+  "cn": "我有一个大家庭。",
+  "words": [
+   "family",
+   "have",
+   "big"
+  ]
+ },
+ {
+  "id": "pep-3-1-u2-s2",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u2",
+  "en": "This is my mum and this is my dad.",
+  "cn": "这是我的妈妈，这是我的爸爸。",
+  "words": [
+   "mum",
+   "dad"
+  ]
+ },
+ {
+  "id": "pep-3-1-u2-s3",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u2",
+  "en": "My grandma and grandpa have a small house.",
+  "cn": "我的奶奶和爷爷有一栋小房子。",
+  "words": [
+   "grandma",
+   "grandpa",
+   "have",
+   "small"
+  ]
+ },
+ {
+  "id": "pep-3-1-u2-s4",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u2",
+  "en": "My grandfather and grandmother are in my family photo.",
+  "cn": "我的祖父和祖母在我的全家福照片里。",
+  "words": [
+   "grandfather",
+   "grandmother",
+   "mother",
+   "father",
+   "family"
+  ]
+ },
+ {
+  "id": "pep-3-1-u2-s5",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u2",
+  "en": "My mother and father love me.",
+  "cn": "我的妈妈和爸爸爱我。",
+  "words": [
+   "mother",
+   "father",
+   "me"
+  ]
+ },
+ {
+  "id": "pep-3-1-u2-s6",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u2",
+  "en": "My sister, my brother and my cousin play with me.",
+  "cn": "我的姐妹、我的兄弟和我的堂/表兄弟姐妹和我一起玩。",
+  "words": [
+   "me",
+   "sister",
+   "cousin",
+   "brother"
+  ]
+ },
+ {
+  "id": "pep-3-1-u2-s7",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u2",
+  "en": "My aunt and uncle have a baby.",
+  "cn": "我的姑姑和叔叔有一个宝宝。",
+  "words": [
+   "have",
+   "baby",
+   "uncle",
+   "aunt"
+  ]
+ },
+ {
+  "id": "pep-3-1-u3-s1",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u3",
+  "en": "I like my pet dog.",
+  "cn": "我喜欢我的宠物狗。",
+  "words": [
+   "like",
+   "dog",
+   "pet"
+  ]
+ },
+ {
+  "id": "pep-3-1-u3-s2",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u3",
+  "en": "We go to the zoo and see a cute panda.",
+  "cn": "我们去动物园，看到一只可爱的熊猫。",
+  "words": [
+   "go",
+   "zoo",
+   "panda",
+   "cute"
+  ]
+ },
+ {
+  "id": "pep-3-1-u3-s3",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u3",
+  "en": "The cat is cute, and the rabbit is fast.",
+  "cn": "这只猫很可爱，这只兔子跑得很快。",
+  "words": [
+   "cat",
+   "rabbit",
+   "cute",
+   "fast"
+  ]
+ },
+ {
+  "id": "pep-3-1-u3-s4",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u3",
+  "en": "Look at the tall giraffe and the big elephant.",
+  "cn": "看那只高高的长颈鹿和那头大象。",
+  "words": [
+   "elephant",
+   "giraffe",
+   "tall"
+  ]
+ },
+ {
+  "id": "pep-3-1-u3-s5",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u3",
+  "en": "The fox and the monkey are funny.",
+  "cn": "狐狸和猴子很有趣。",
+  "words": [
+   "fox",
+   "monkey"
+  ]
+ },
+ {
+  "id": "pep-3-1-u3-s6",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u3",
+  "en": "Miss Li, are the tiger and the lion big animals?",
+  "cn": "李老师，老虎和狮子是大动物吗？",
+  "words": [
+   "Miss",
+   "tiger",
+   "lion",
+   "animal"
+  ]
+ },
+ {
+  "id": "pep-3-1-u3-s7",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u3",
+  "en": "I have a fish and a bird.",
+  "cn": "我有一条鱼和一只鸟。",
+  "words": [
+   "fish",
+   "bird"
+  ]
+ },
+ {
+  "id": "pep-3-1-u4-s1",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u4",
+  "en": "Look at the new tree in our school garden.",
+  "cn": "看我们学校花园里的新树。",
+  "words": [
+   "school",
+   "garden",
+   "new",
+   "tree"
+  ]
+ },
+ {
+  "id": "pep-3-1-u4-s2",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u4",
+  "en": "Plants need sun and water.",
+  "cn": "植物需要阳光和水。",
+  "words": [
+   "need",
+   "water",
+   "plant",
+   "sun"
+  ]
+ },
+ {
+  "id": "pep-3-1-u4-s3",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u4",
+  "en": "The flowers and grass need air.",
+  "cn": "花和草需要空气。",
+  "words": [
+   "air",
+   "need",
+   "flower",
+   "grass"
+  ]
+ },
+ {
+  "id": "pep-3-1-u4-s4",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u4",
+  "en": "Please give them some water.",
+  "cn": "请给它们一些水。",
+  "words": [
+   "water",
+   "give",
+   "them"
+  ]
+ },
+ {
+  "id": "pep-3-1-u4-s5",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u4",
+  "en": "Is this orange from the farm?",
+  "cn": "这个橙子来自农场吗？",
+  "words": [
+   "farm",
+   "orange"
+  ]
+ },
+ {
+  "id": "pep-3-1-u4-s6",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u4",
+  "en": "I see apples, bananas and grapes on the farm.",
+  "cn": "我在农场里看到苹果、香蕉和葡萄。",
+  "words": [
+   "apple",
+   "banana",
+   "farm",
+   "grape"
+  ]
+ },
+ {
+  "id": "pep-3-1-u5-s1",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u5",
+  "en": "Look at the sea! It is blue and green.",
+  "cn": "看大海！它是蓝色和绿色的。",
+  "words": [
+   "green",
+   "blue",
+   "sea"
+  ]
+ },
+ {
+  "id": "pep-3-1-u5-s2",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u5",
+  "en": "I see a brown bear and a yellow duck.",
+  "cn": "我看见一只棕色的熊和一只黄色的鸭子。",
+  "words": [
+   "brown",
+   "bear",
+   "yellow",
+   "duck"
+  ]
+ },
+ {
+  "id": "pep-3-1-u5-s3",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u5",
+  "en": "Let's draw some red and pink flowers.",
+  "cn": "我们来画一些红色和粉色的花吧。",
+  "words": [
+   "red",
+   "some",
+   "pink",
+   "draw"
+  ]
+ },
+ {
+  "id": "pep-3-1-u5-s4",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u5",
+  "en": "Purple is a nice colour.",
+  "cn": "紫色是一种好看的颜色。",
+  "words": [
+   "colour",
+   "purple"
+  ]
+ },
+ {
+  "id": "pep-3-1-u5-s5",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u5",
+  "en": "Let's make a black and white panda.",
+  "cn": "我们来做一只黑白相间的熊猫吧。",
+  "words": [
+   "make",
+   "white",
+   "black"
+  ]
+ },
+ {
+  "id": "pep-3-1-u5-s6",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u5",
+  "en": "I have an orange hat and a pink bag.",
+  "cn": "我有一顶橙色的帽子和一个粉色的包。",
+  "words": [
+   "orange",
+   "pink"
+  ]
+ },
+ {
+  "id": "pep-3-1-u6-s1",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u6",
+  "en": "I am nine years old.",
+  "cn": "我九岁。",
+  "words": [
+   "old",
+   "year",
+   "nine"
+  ]
+ },
+ {
+  "id": "pep-3-1-u6-s2",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u6",
+  "en": "Let's eat the cake at ten o'clock.",
+  "cn": "我们十点钟吃蛋糕吧。",
+  "words": [
+   "ten",
+   "o'clock",
+   "eat",
+   "cake"
+  ]
+ },
+ {
+  "id": "pep-3-1-u6-s3",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u6",
+  "en": "Cut the cake into eight pieces, please.",
+  "cn": "请把蛋糕切成八块。",
+  "words": [
+   "eight",
+   "cut",
+   "cake"
+  ]
+ },
+ {
+  "id": "pep-3-1-u6-s4",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u6",
+  "en": "Let's count: one, two, three, four!",
+  "cn": "我们来数一数：一、二、三、四！",
+  "words": [
+   "one",
+   "two",
+   "three",
+   "four"
+  ]
+ },
+ {
+  "id": "pep-3-1-u6-s5",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u6",
+  "en": "My brother is six years old.",
+  "cn": "我弟弟六岁。",
+  "words": [
+   "old",
+   "year",
+   "six"
+  ]
+ },
+ {
+  "id": "pep-3-1-u6-s6",
+  "book": "pep-3-1",
+  "unit": "pep-3-1-u6",
+  "en": "I have five pencils and seven books.",
+  "cn": "我有五支铅笔和七本书。",
+  "words": [
+   "five",
+   "seven"
+  ]
+ },
+ {
+  "id": "pep-3-2-u1-s1",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u1",
+  "en": "Where are you from, Mr Li?",
+  "cn": "李先生，你来自哪里？",
+  "words": [
+   "where",
+   "from",
+   "Mr",
+   "he"
+  ]
+ },
+ {
+  "id": "pep-3-2-u1-s2",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u1",
+  "en": "Is she from Canada or China?",
+  "cn": "她来自加拿大还是中国？",
+  "words": [
+   "from",
+   "he",
+   "she",
+   "China",
+   "Canada"
+  ]
+ },
+ {
+  "id": "pep-3-2-u1-s3",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u1",
+  "en": "This book is about a girl and a boy.",
+  "cn": "这本书是关于一个女孩和一个男孩的。",
+  "words": [
+   "about",
+   "girl",
+   "boy"
+  ]
+ },
+ {
+  "id": "pep-3-2-u1-s4",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u1",
+  "en": "My English teacher is very kind today.",
+  "cn": "我的英语老师今天非常和蔼。",
+  "words": [
+   "today",
+   "teacher",
+   "he",
+   "English",
+   "very"
+  ]
+ },
+ {
+  "id": "pep-3-2-u1-s5",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u1",
+  "en": "Is your teacher from the UK or the USA?",
+  "cn": "你的老师来自英国还是美国？",
+  "words": [
+   "from",
+   "teacher",
+   "he",
+   "UK",
+   "USA"
+  ]
+ },
+ {
+  "id": "pep-3-2-u1-s6",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u1",
+  "en": "He is my classmate, and she is my neighbour.",
+  "cn": "他是我的同班同学，她是我的邻居。",
+  "words": [
+   "neighbour",
+   "classmate",
+   "he",
+   "she"
+  ]
+ },
+ {
+  "id": "pep-3-2-u1-s7",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u1",
+  "en": "Who is that woman with the boy?",
+  "cn": "那个和男孩在一起的女士是谁？",
+  "words": [
+   "who",
+   "boy",
+   "woman",
+   "man",
+   "he"
+  ]
+ },
+ {
+  "id": "pep-3-2-u1-s8",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u1",
+  "en": "After English class, the student helps the man.",
+  "cn": "英语课后，这个学生帮助那位男士。",
+  "words": [
+   "student",
+   "after",
+   "man",
+   "he",
+   "English"
+  ]
+ },
+ {
+  "id": "pep-3-2-u2-s1",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u2",
+  "en": "Look! The cat in the picture has a long tail.",
+  "cn": "看！图片里的猫有一条长尾巴。",
+  "words": [
+   "has",
+   "long",
+   "tail",
+   "picture"
+  ]
+ },
+ {
+  "id": "pep-3-2-u2-s2",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u2",
+  "en": "Draw a thin body and short legs.",
+  "cn": "画一个瘦瘦的身体和两条短短的腿。",
+  "words": [
+   "body",
+   "short",
+   "leg",
+   "thin",
+   "or"
+  ]
+ },
+ {
+  "id": "pep-3-2-u2-s3",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u2",
+  "en": "Her fat cat has a small face.",
+  "cn": "她的胖猫有一张小脸。",
+  "words": [
+   "has",
+   "fat",
+   "her",
+   "face",
+   "all"
+  ]
+ },
+ {
+  "id": "pep-3-2-u2-s4",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u2",
+  "en": "I love my slow little turtle very much.",
+  "cn": "我非常爱我的慢吞吞的小乌龟。",
+  "words": [
+   "slow",
+   "love",
+   "much"
+  ]
+ },
+ {
+  "id": "pep-3-2-u2-s5",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u2",
+  "en": "This card is your gift, right?",
+  "cn": "这张卡片是你的礼物，对吗？",
+  "words": [
+   "right",
+   "gift",
+   "card"
+  ]
+ },
+ {
+  "id": "pep-3-2-u2-s6",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u2",
+  "en": "Let's sing a happy song and dance together.",
+  "cn": "让我们一起唱一首欢快的歌、跳个舞吧。",
+  "words": [
+   "her",
+   "sing",
+   "dance",
+   "so",
+   "song"
+  ]
+ },
+ {
+  "id": "pep-3-2-u2-s7",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u2",
+  "en": "We talk and sing, so we all have fun.",
+  "cn": "我们又说话又唱歌，所以大家都玩得很开心。",
+  "words": [
+   "sing",
+   "all",
+   "so",
+   "talk"
+  ]
+ },
+ {
+  "id": "pep-3-2-u2-s8",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u2",
+  "en": "Do you like the song or the dance?",
+  "cn": "你喜欢这首歌还是这支舞？",
+  "words": [
+   "dance",
+   "so",
+   "song",
+   "or"
+  ]
+ },
+ {
+  "id": "pep-3-2-u3-s1",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u3",
+  "en": "These are my pens and pencils.",
+  "cn": "这些是我的钢笔和铅笔。",
+  "words": [
+   "pen",
+   "pencil",
+   "these"
+  ]
+ },
+ {
+  "id": "pep-3-2-u3-s2",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u3",
+  "en": "I can't find my eraser in my bag.",
+  "cn": "我在包里找不到我的橡皮。",
+  "words": [
+   "eraser",
+   "find",
+   "bag"
+  ]
+ },
+ {
+  "id": "pep-3-2-u3-s3",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u3",
+  "en": "Please open your book and take out a piece of paper.",
+  "cn": "请打开你的书，拿出一张纸。",
+  "words": [
+   "pen",
+   "book",
+   "paper"
+  ]
+ },
+ {
+  "id": "pep-3-2-u3-s4",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u3",
+  "en": "I can see and hear my teacher in class.",
+  "cn": "在课堂上，我能看见并听见我的老师。",
+  "words": [
+   "see",
+   "hear",
+   "class"
+  ]
+ },
+ {
+  "id": "pep-3-2-u3-s5",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u3",
+  "en": "Smell with your nose and taste with your tongue.",
+  "cn": "用鼻子闻，用舌头尝。",
+  "words": [
+   "smell",
+   "taste",
+   "nose",
+   "tongue"
+  ]
+ },
+ {
+  "id": "pep-3-2-u3-s6",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u3",
+  "en": "Touch the ruler and the computer.",
+  "cn": "摸摸直尺和电脑。",
+  "words": [
+   "ruler",
+   "touch",
+   "computer"
+  ]
+ },
+ {
+  "id": "pep-3-2-u3-s7",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u3",
+  "en": "We learn and play in class.",
+  "cn": "我们在课堂上学习和玩耍。",
+  "words": [
+   "learn",
+   "class"
+  ]
+ },
+ {
+  "id": "pep-3-2-u4-s1",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u4",
+  "en": "It is time for breakfast.",
+  "cn": "该吃早餐了。",
+  "words": [
+   "breakfast",
+   "time"
+  ]
+ },
+ {
+  "id": "pep-3-2-u4-s2",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u4",
+  "en": "I have bread, an egg, and some milk.",
+  "cn": "我有面包、一个鸡蛋和一些牛奶。",
+  "words": [
+   "bread",
+   "egg",
+   "milk"
+  ]
+ },
+ {
+  "id": "pep-3-2-u4-s3",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u4",
+  "en": "I like noodles, soup, and meat.",
+  "cn": "我喜欢面条、汤和肉。",
+  "words": [
+   "noodle",
+   "meat",
+   "soup"
+  ]
+ },
+ {
+  "id": "pep-3-2-u4-s4",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u4",
+  "en": "I like fruit, vegetables, and juice.",
+  "cn": "我喜欢水果、蔬菜和果汁。",
+  "words": [
+   "juice",
+   "vegetable",
+   "fruit"
+  ]
+ },
+ {
+  "id": "pep-3-2-u4-s5",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u4",
+  "en": "Put the rice on my colourful plate.",
+  "cn": "把米饭放到我的彩色盘子上。",
+  "words": [
+   "rice",
+   "plate",
+   "colourful"
+  ]
+ },
+ {
+  "id": "pep-3-2-u4-s6",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u4",
+  "en": "Candy is yummy, but it is not healthy.",
+  "cn": "糖果很好吃，但它不健康。",
+  "words": [
+   "healthy",
+   "candy",
+   "yummy"
+  ]
+ },
+ {
+  "id": "pep-3-2-u5-s1",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u5",
+  "en": "I keep my old doll in this box.",
+  "cn": "我把我的旧玩偶保存在这个盒子里。",
+  "words": [
+   "keep",
+   "doll",
+   "in",
+   "box"
+  ]
+ },
+ {
+  "id": "pep-3-2-u5-s2",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u5",
+  "en": "My cool toy car is on the shelf.",
+  "cn": "我酷酷的玩具汽车在架子上。",
+  "words": [
+   "cool",
+   "car",
+   "on",
+   "shelf"
+  ]
+ },
+ {
+  "id": "pep-3-2-u5-s3",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u5",
+  "en": "My old boat is still at home.",
+  "cn": "我的旧小船仍然在家里。",
+  "words": [
+   "at",
+   "boat",
+   "home",
+   "still"
+  ]
+ },
+ {
+  "id": "pep-3-2-u5-s4",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u5",
+  "en": "The ball is under the shelf.",
+  "cn": "球在架子下面。",
+  "words": [
+   "ball",
+   "shelf",
+   "under"
+  ]
+ },
+ {
+  "id": "pep-3-2-u5-s5",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u5",
+  "en": "Put the map on the box.",
+  "cn": "把地图放在盒子上面。",
+  "words": [
+   "on",
+   "box",
+   "map",
+   "put"
+  ]
+ },
+ {
+  "id": "pep-3-2-u5-s6",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u5",
+  "en": "My cap is still cool.",
+  "cn": "我的帽子仍然很酷。",
+  "words": [
+   "cool",
+   "cap",
+   "still"
+  ]
+ },
+ {
+  "id": "pep-3-2-u6-s1",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u6",
+  "en": "Count with me: eleven, twelve, thirteen, fourteen.",
+  "cn": "和我一起数：十一、十二、十三、十四。",
+  "words": [
+   "eleven",
+   "twelve",
+   "thirteen",
+   "fourteen"
+  ]
+ },
+ {
+  "id": "pep-3-2-u6-s2",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u6",
+  "en": "Fifteen, sixteen, seventeen, eighteen — let's count together!",
+  "cn": "十五、十六、十七、十八——我们一起数吧！",
+  "words": [
+   "fifteen",
+   "sixteen",
+   "seventeen",
+   "eighteen"
+  ]
+ },
+ {
+  "id": "pep-3-2-u6-s3",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u6",
+  "en": "My piggy bank has nineteen coins, and my sister has twenty.",
+  "cn": "我的储钱罐里有十九枚硬币，我妹妹有二十枚。",
+  "words": [
+   "nineteen",
+   "twenty",
+   "piggy bank"
+  ]
+ },
+ {
+  "id": "pep-3-2-u6-s4",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u6",
+  "en": "I pay for my toy and get two yuan back.",
+  "cn": "我付钱买玩具，找回两元。",
+  "words": [
+   "pay",
+   "back"
+  ]
+ },
+ {
+  "id": "pep-3-2-u6-s5",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u6",
+  "en": "Open your books to page eleven and count to twenty.",
+  "cn": "把书翻到第十一页，数到二十。",
+  "words": [
+   "eleven",
+   "twenty"
+  ]
+ },
+ {
+  "id": "pep-3-2-u6-s6",
+  "book": "pep-3-2",
+  "unit": "pep-3-2-u6",
+  "en": "Can you count from thirteen to nineteen?",
+  "cn": "你能从十三数到十九吗？",
+  "words": [
+   "thirteen",
+   "nineteen"
+  ]
+ }
+]

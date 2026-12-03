@@ -11,6 +11,7 @@ import {
   VolumeIcon,
 } from "../components/Icons";
 import FavoritesList from "../components/FavoritesList";
+import { playWordAudio } from "@/lib/audio";
 import QuizMode from "../components/QuizMode";
 import { useFavorites } from "@/hooks/useFavorites";
 import { useQuiz } from "@/hooks/useQuiz";
@@ -155,11 +156,7 @@ export default function VocabularyLearner({
   };
 
   const playPronunciation = (word: string) => {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(word);
-    utterance.lang = "en-US";
-    window.speechSynthesis.speak(utterance);
+    playWordAudio(word);
   };
 
   const moveCard = (direction: "prev" | "next") => {

@@ -1,0 +1,2248 @@
+[
+ {
+  "book": "pep-4-1",
+  "words": [
+   {
+    "w": "PE",
+    "slug": "pe"
+   },
+   {
+    "w": "job",
+    "slug": "job"
+   },
+   {
+    "w": "doctor",
+    "slug": "doctor"
+   },
+   {
+    "w": "farmer",
+    "slug": "farmer"
+   },
+   {
+    "w": "nurse",
+    "slug": "nurse"
+   },
+   {
+    "w": "office worker",
+    "slug": "office-worker"
+   },
+   {
+    "w": "factory worker",
+    "slug": "factory-worker"
+   },
+   {
+    "w": "busy",
+    "slug": "busy"
+   },
+   {
+    "w": "tired",
+    "slug": "tired"
+   },
+   {
+    "w": "chore",
+    "slug": "chore"
+   },
+   {
+    "w": "cook",
+    "slug": "cook"
+   },
+   {
+    "w": "clean",
+    "slug": "clean"
+   },
+   {
+    "w": "room",
+    "slug": "room"
+   },
+   {
+    "w": "look after",
+    "slug": "look-after"
+   },
+   {
+    "w": "sweep",
+    "slug": "sweep"
+   },
+   {
+    "w": "floor",
+    "slug": "floor"
+   },
+   {
+    "w": "together",
+    "slug": "together"
+   },
+   {
+    "w": "people",
+    "slug": "people"
+   },
+   {
+    "w": "child",
+    "slug": "child"
+   },
+   {
+    "w": "his",
+    "slug": "his"
+   },
+   {
+    "w": "strong",
+    "slug": "strong"
+   },
+   {
+    "w": "hair",
+    "slug": "hair"
+   },
+   {
+    "w": "also",
+    "slug": "also"
+   },
+   {
+    "w": "kind",
+    "slug": "kind"
+   },
+   {
+    "w": "quiet",
+    "slug": "quiet"
+   },
+   {
+    "w": "best",
+    "slug": "best"
+   },
+   {
+    "w": "read",
+    "slug": "read"
+   },
+   {
+    "w": "Chinese",
+    "slug": "chinese"
+   },
+   {
+    "w": "play",
+    "slug": "play"
+   },
+   {
+    "w": "game",
+    "slug": "game"
+   },
+   {
+    "w": "football",
+    "slug": "football"
+   },
+   {
+    "w": "basketball",
+    "slug": "basketball"
+   },
+   {
+    "w": "always",
+    "slug": "always"
+   },
+   {
+    "w": "afternoon",
+    "slug": "afternoon"
+   },
+   {
+    "w": "there",
+    "slug": "there"
+   },
+   {
+    "w": "playground",
+    "slug": "playground"
+   },
+   {
+    "w": "park",
+    "slug": "park"
+   },
+   {
+    "w": "over",
+    "slug": "over"
+   },
+   {
+    "w": "hospital",
+    "slug": "hospital"
+   },
+   {
+    "w": "shop",
+    "slug": "shop"
+   },
+   {
+    "w": "toilet",
+    "slug": "toilet"
+   },
+   {
+    "w": "bus stop",
+    "slug": "bus-stop"
+   },
+   {
+    "w": "library",
+    "slug": "library"
+   },
+   {
+    "w": "sport",
+    "slug": "sport"
+   },
+   {
+    "w": "walk",
+    "slug": "walk"
+   },
+   {
+    "w": "community",
+    "slug": "community"
+   },
+   {
+    "w": "favourite",
+    "slug": "favourite"
+   },
+   {
+    "w": "place",
+    "slug": "place"
+   },
+   {
+    "w": "photo",
+    "slug": "photo"
+   },
+   {
+    "w": "story",
+    "slug": "story"
+   },
+   {
+    "w": "buy",
+    "slug": "buy"
+   },
+   {
+    "w": "firefighter",
+    "slug": "firefighter"
+   },
+   {
+    "w": "why",
+    "slug": "why"
+   },
+   {
+    "w": "driver",
+    "slug": "driver"
+   },
+   {
+    "w": "cleaner",
+    "slug": "cleaner"
+   },
+   {
+    "w": "delivery worker",
+    "slug": "delivery-worker"
+   },
+   {
+    "w": "police officer",
+    "slug": "police-officer"
+   },
+   {
+    "w": "a lot of",
+    "slug": "a-lot-of"
+   },
+   {
+    "w": "now",
+    "slug": "now"
+   },
+   {
+    "w": "make the bed",
+    "slug": "make-the-bed"
+   },
+   {
+    "w": "old",
+    "slug": "old"
+   },
+   {
+    "w": "tell",
+    "slug": "tell"
+   },
+   {
+    "w": "everyone",
+    "slug": "everyone"
+   },
+   {
+    "w": "Ms",
+    "slug": "ms"
+   },
+   {
+    "w": "speak",
+    "slug": "speak"
+   },
+   {
+    "w": "weather",
+    "slug": "weather"
+   },
+   {
+    "w": "sunny",
+    "slug": "sunny"
+   },
+   {
+    "w": "hot",
+    "slug": "hot"
+   },
+   {
+    "w": "bad",
+    "slug": "bad"
+   },
+   {
+    "w": "cold",
+    "slug": "cold"
+   },
+   {
+    "w": "windy",
+    "slug": "windy"
+   },
+   {
+    "w": "cloudy",
+    "slug": "cloudy"
+   },
+   {
+    "w": "rainy",
+    "slug": "rainy"
+   },
+   {
+    "w": "snowy",
+    "slug": "snowy"
+   },
+   {
+    "w": "cool",
+    "slug": "cool"
+   },
+   {
+    "w": "warm",
+    "slug": "warm"
+   },
+   {
+    "w": "tomorrow",
+    "slug": "tomorrow"
+   },
+   {
+    "w": "rain",
+    "slug": "rain"
+   },
+   {
+    "w": "closed",
+    "slug": "closed"
+   },
+   {
+    "w": "film",
+    "slug": "film"
+   },
+   {
+    "w": "idea",
+    "slug": "idea"
+   },
+   {
+    "w": "fly",
+    "slug": "fly"
+   },
+   {
+    "w": "kite",
+    "slug": "kite"
+   },
+   {
+    "w": "snowman",
+    "slug": "snowman"
+   },
+   {
+    "w": "fun",
+    "slug": "fun"
+   },
+   {
+    "w": "their",
+    "slug": "their"
+   },
+   {
+    "w": "swim",
+    "slug": "swim"
+   },
+   {
+    "w": "Sydney",
+    "slug": "sydney"
+   },
+   {
+    "w": "whose",
+    "slug": "whose"
+   },
+   {
+    "w": "sweater",
+    "slug": "sweater"
+   },
+   {
+    "w": "sock",
+    "slug": "sock"
+   },
+   {
+    "w": "mine",
+    "slug": "mine"
+   },
+   {
+    "w": "wear",
+    "slug": "wear"
+   },
+   {
+    "w": "shirt",
+    "slug": "shirt"
+   },
+   {
+    "w": "coat",
+    "slug": "coat"
+   },
+   {
+    "w": "dress",
+    "slug": "dress"
+   },
+   {
+    "w": "which",
+    "slug": "which"
+   },
+   {
+    "w": "season",
+    "slug": "season"
+   },
+   {
+    "w": "winter",
+    "slug": "winter"
+   },
+   {
+    "w": "snow",
+    "slug": "snow"
+   },
+   {
+    "w": "get together",
+    "slug": "get-together"
+   },
+   {
+    "w": "spring",
+    "slug": "spring"
+   },
+   {
+    "w": "summer",
+    "slug": "summer"
+   },
+   {
+    "w": "autumn",
+    "slug": "autumn"
+   },
+   {
+    "w": "T-shirt",
+    "slug": "t-shirt"
+   },
+   {
+    "w": "fall",
+    "slug": "fall"
+   },
+   {
+    "w": "leaf",
+    "slug": "leaf"
+   },
+   {
+    "w": "glove",
+    "slug": "glove"
+   },
+   {
+    "w": "then",
+    "slug": "then"
+   }
+  ]
+ },
+ {
+  "book": "cz-7-2",
+  "words": [
+   {
+    "w": "fox",
+    "slug": "fox"
+   },
+   {
+    "w": "giraffe",
+    "slug": "giraffe"
+   },
+   {
+    "w": "eagle",
+    "slug": "eagle"
+   },
+   {
+    "w": "wolf",
+    "slug": "wolf"
+   },
+   {
+    "w": "penguin",
+    "slug": "penguin"
+   },
+   {
+    "w": "care",
+    "slug": "care"
+   },
+   {
+    "w": "sandwich",
+    "slug": "sandwich"
+   },
+   {
+    "w": "snake",
+    "slug": "snake"
+   },
+   {
+    "w": "scary",
+    "slug": "scary"
+   },
+   {
+    "w": "neck",
+    "slug": "neck"
+   },
+   {
+    "w": "guess",
+    "slug": "guess"
+   },
+   {
+    "w": "shark",
+    "slug": "shark"
+   },
+   {
+    "w": "whale",
+    "slug": "whale"
+   },
+   {
+    "w": "huge",
+    "slug": "huge"
+   },
+   {
+    "w": "dangerous",
+    "slug": "dangerous"
+   },
+   {
+    "w": "save",
+    "slug": "save"
+   },
+   {
+    "w": "luck",
+    "slug": "luck"
+   },
+   {
+    "w": "Thai",
+    "slug": "thai"
+   },
+   {
+    "w": "trunk",
+    "slug": "trunk"
+   },
+   {
+    "w": "pick",
+    "slug": "pick"
+   },
+   {
+    "w": "carry",
+    "slug": "carry"
+   },
+   {
+    "w": "playful",
+    "slug": "playful"
+   },
+   {
+    "w": "swimmer",
+    "slug": "swimmer"
+   },
+   {
+    "w": "one another",
+    "slug": "one-another"
+   },
+   {
+    "w": "look after",
+    "slug": "look-after"
+   },
+   {
+    "w": "culture",
+    "slug": "culture"
+   },
+   {
+    "w": "however",
+    "slug": "however"
+   },
+   {
+    "w": "danger",
+    "slug": "danger"
+   },
+   {
+    "w": "in danger",
+    "slug": "in-danger"
+   },
+   {
+    "w": "forest",
+    "slug": "forest"
+   },
+   {
+    "w": "cut down",
+    "slug": "cut-down"
+   },
+   {
+    "w": "too many",
+    "slug": "too-many"
+   },
+   {
+    "w": "kill",
+    "slug": "kill"
+   },
+   {
+    "w": "made of",
+    "slug": "made-of"
+   },
+   {
+    "w": "ivory",
+    "slug": "ivory"
+   },
+   {
+    "w": "friendly",
+    "slug": "friendly"
+   },
+   {
+    "w": "quite",
+    "slug": "quite"
+   },
+   {
+    "w": "not ... at all",
+    "slug": "not-at-all"
+   },
+   {
+    "w": "fur",
+    "slug": "fur"
+   },
+   {
+    "w": "blind",
+    "slug": "blind"
+   },
+   {
+    "w": "hearing",
+    "slug": "hearing"
+   },
+   {
+    "w": "Antarctica",
+    "slug": "antarctica"
+   },
+   {
+    "w": "Africa",
+    "slug": "africa"
+   },
+   {
+    "w": "Malee",
+    "slug": "malee"
+   },
+   {
+    "w": "Thailand",
+    "slug": "thailand"
+   },
+   {
+    "w": "rule",
+    "slug": "rule"
+   },
+   {
+    "w": "order",
+    "slug": "order"
+   },
+   {
+    "w": "follow",
+    "slug": "follow"
+   },
+   {
+    "w": "late for",
+    "slug": "late-for"
+   },
+   {
+    "w": "arrive",
+    "slug": "arrive"
+   },
+   {
+    "w": "hallway",
+    "slug": "hallway"
+   },
+   {
+    "w": "uniform",
+    "slug": "uniform"
+   },
+   {
+    "w": "litter",
+    "slug": "litter"
+   },
+   {
+    "w": "polite",
+    "slug": "polite"
+   },
+   {
+    "w": "treat",
+    "slug": "treat"
+   },
+   {
+    "w": "respect",
+    "slug": "respect"
+   },
+   {
+    "w": "if",
+    "slug": "if"
+   },
+   {
+    "w": "jacket",
+    "slug": "jacket"
+   },
+   {
+    "w": "have to",
+    "slug": "have-to"
+   },
+   {
+    "w": "everything",
+    "slug": "everything"
+   },
+   {
+    "w": "lend",
+    "slug": "lend"
+   },
+   {
+    "w": "sweet",
+    "slug": "sweet"
+   },
+   {
+    "w": "snack",
+    "slug": "snack"
+   },
+   {
+    "w": "of course",
+    "slug": "of-course"
+   },
+   {
+    "w": "mobile",
+    "slug": "mobile"
+   },
+   {
+    "w": "mobile phone",
+    "slug": "mobile-phone"
+   },
+   {
+    "w": "turn off",
+    "slug": "turn-off"
+   },
+   {
+    "w": "queue",
+    "slug": "queue"
+   },
+   {
+    "w": "jump the queue",
+    "slug": "jump-the-queue"
+   },
+   {
+    "w": "feed",
+    "slug": "feed"
+   },
+   {
+    "w": "leave",
+    "slug": "leave"
+   },
+   {
+    "w": "absent",
+    "slug": "absent"
+   },
+   {
+    "w": "absent from",
+    "slug": "absent-from"
+   },
+   {
+    "w": "shh",
+    "slug": "shh"
+   },
+   {
+    "w": "quietly",
+    "slug": "quietly"
+   },
+   {
+    "w": "belt",
+    "slug": "belt"
+   },
+   {
+    "w": "noise",
+    "slug": "noise"
+   },
+   {
+    "w": "unhappy",
+    "slug": "unhappy"
+   },
+   {
+    "w": "Dr",
+    "slug": "dr"
+   },
+   {
+    "w": "make sb's/the bed",
+    "slug": "make-sb-s-the-bed"
+   },
+   {
+    "w": "either",
+    "slug": "either"
+   },
+   {
+    "w": "practise",
+    "slug": "practise"
+   },
+   {
+    "w": "hang",
+    "slug": "hang"
+   },
+   {
+    "w": "hang out",
+    "slug": "hang-out"
+   },
+   {
+    "w": "weekday",
+    "slug": "weekday"
+   },
+   {
+    "w": "awful",
+    "slug": "awful"
+   },
+   {
+    "w": "become",
+    "slug": "become"
+   },
+   {
+    "w": "better",
+    "slug": "better"
+   },
+   {
+    "w": "person",
+    "slug": "person"
+   },
+   {
+    "w": "focus",
+    "slug": "focus"
+   },
+   {
+    "w": "build",
+    "slug": "build"
+   },
+   {
+    "w": "spirit",
+    "slug": "spirit"
+   },
+   {
+    "w": "think about",
+    "slug": "think-about"
+   },
+   {
+    "w": "relax",
+    "slug": "relax"
+   },
+   {
+    "w": "advice",
+    "slug": "advice"
+   },
+   {
+    "w": "understand",
+    "slug": "understand"
+   },
+   {
+    "w": "untidy",
+    "slug": "untidy"
+   },
+   {
+    "w": "Mary",
+    "slug": "mary"
+   },
+   {
+    "w": "Tony",
+    "slug": "tony"
+   },
+   {
+    "w": "Anne",
+    "slug": "anne"
+   },
+   {
+    "w": "Eric",
+    "slug": "eric"
+   },
+   {
+    "w": "fit",
+    "slug": "fit"
+   },
+   {
+    "w": "baseball",
+    "slug": "baseball"
+   },
+   {
+    "w": "glove",
+    "slug": "glove"
+   },
+   {
+    "w": "mat",
+    "slug": "mat"
+   },
+   {
+    "w": "rope",
+    "slug": "rope"
+   },
+   {
+    "w": "jump rope",
+    "slug": "jump-rope"
+   },
+   {
+    "w": "racket",
+    "slug": "racket"
+   },
+   {
+    "w": "hardly",
+    "slug": "hardly"
+   },
+   {
+    "w": "ever",
+    "slug": "ever"
+   },
+   {
+    "w": "once",
+    "slug": "once"
+   },
+   {
+    "w": "twice",
+    "slug": "twice"
+   },
+   {
+    "w": "mine",
+    "slug": "mine"
+   },
+   {
+    "w": "hers",
+    "slug": "hers"
+   },
+   {
+    "w": "maybe",
+    "slug": "maybe"
+   },
+   {
+    "w": "well-used",
+    "slug": "well-used"
+   },
+   {
+    "w": "practice",
+    "slug": "practice"
+   },
+   {
+    "w": "perfect",
+    "slug": "perfect"
+   },
+   {
+    "w": "seldom",
+    "slug": "seldom"
+   },
+   {
+    "w": "badminton",
+    "slug": "badminton"
+   },
+   {
+    "w": "double",
+    "slug": "double"
+   },
+   {
+    "w": "sometime",
+    "slug": "sometime"
+   },
+   {
+    "w": "volleyball",
+    "slug": "volleyball"
+   },
+   {
+    "w": "theirs",
+    "slug": "theirs"
+   },
+   {
+    "w": "jog",
+    "slug": "jog"
+   },
+   {
+    "w": "few",
+    "slug": "few"
+   },
+   {
+    "w": "a few",
+    "slug": "a-few"
+   },
+   {
+    "w": "excuse",
+    "slug": "excuse"
+   },
+   {
+    "w": "excuse me",
+    "slug": "excuse-me"
+   },
+   {
+    "w": "over there",
+    "slug": "over-there"
+   },
+   {
+    "w": "just",
+    "slug": "just"
+   },
+   {
+    "w": "T-shirt",
+    "slug": "t-shirt"
+   },
+   {
+    "w": "belong",
+    "slug": "belong"
+   },
+   {
+    "w": "belong to",
+    "slug": "belong-to"
+   },
+   {
+    "w": "working",
+    "slug": "working"
+   },
+   {
+    "w": "working day",
+    "slug": "working-day"
+   },
+   {
+    "w": "full of",
+    "slug": "full-of"
+   },
+   {
+    "w": "energy",
+    "slug": "energy"
+   },
+   {
+    "w": "group",
+    "slug": "group"
+   },
+   {
+    "w": "skateboard",
+    "slug": "skateboard"
+   },
+   {
+    "w": "encourage",
+    "slug": "encourage"
+   },
+   {
+    "w": "trick",
+    "slug": "trick"
+   },
+   {
+    "w": "succeed",
+    "slug": "succeed"
+   },
+   {
+    "w": "skateboarding",
+    "slug": "skateboarding"
+   },
+   {
+    "w": "goal",
+    "slug": "goal"
+   },
+   {
+    "w": "sit-up",
+    "slug": "sit-up"
+   },
+   {
+    "w": "work out",
+    "slug": "work-out"
+   },
+   {
+    "w": "app",
+    "slug": "app"
+   },
+   {
+    "w": "progress",
+    "slug": "progress"
+   },
+   {
+    "w": "match",
+    "slug": "match"
+   },
+   {
+    "w": "team",
+    "slug": "team"
+   },
+   {
+    "w": "ours",
+    "slug": "ours"
+   },
+   {
+    "w": "lose",
+    "slug": "lose"
+   },
+   {
+    "w": "teenager",
+    "slug": "teenager"
+   },
+   {
+    "w": "Steve",
+    "slug": "steve"
+   },
+   {
+    "w": "watermelon",
+    "slug": "watermelon"
+   },
+   {
+    "w": "cabbage",
+    "slug": "cabbage"
+   },
+   {
+    "w": "mutton",
+    "slug": "mutton"
+   },
+   {
+    "w": "cookie",
+    "slug": "cookie"
+   },
+   {
+    "w": "onion",
+    "slug": "onion"
+   },
+   {
+    "w": "dumpling",
+    "slug": "dumpling"
+   },
+   {
+    "w": "coffee",
+    "slug": "coffee"
+   },
+   {
+    "w": "bean",
+    "slug": "bean"
+   },
+   {
+    "w": "chip",
+    "slug": "chip"
+   },
+   {
+    "w": "fish and chips",
+    "slug": "fish-and-chips"
+   },
+   {
+    "w": "salad",
+    "slug": "salad"
+   },
+   {
+    "w": "porridge",
+    "slug": "porridge"
+   },
+   {
+    "w": "waiter",
+    "slug": "waiter"
+   },
+   {
+    "w": "taste",
+    "slug": "taste"
+   },
+   {
+    "w": "anything",
+    "slug": "anything"
+   },
+   {
+    "w": "dish",
+    "slug": "dish"
+   },
+   {
+    "w": "choice",
+    "slug": "choice"
+   },
+   {
+    "w": "meal",
+    "slug": "meal"
+   },
+   {
+    "w": "pork",
+    "slug": "pork"
+   },
+   {
+    "w": "strawberry",
+    "slug": "strawberry"
+   },
+   {
+    "w": "menu",
+    "slug": "menu"
+   },
+   {
+    "w": "customer",
+    "slug": "customer"
+   },
+   {
+    "w": "serve",
+    "slug": "serve"
+   },
+   {
+    "w": "waitress",
+    "slug": "waitress"
+   },
+   {
+    "w": "sir",
+    "slug": "sir"
+   },
+   {
+    "w": "go with",
+    "slug": "go-with"
+   },
+   {
+    "w": "instead",
+    "slug": "instead"
+   },
+   {
+    "w": "pear",
+    "slug": "pear"
+   },
+   {
+    "w": "too much",
+    "slug": "too-much"
+   },
+   {
+    "w": "sugar",
+    "slug": "sugar"
+   },
+   {
+    "w": "improve",
+    "slug": "improve"
+   },
+   {
+    "w": "habit",
+    "slug": "habit"
+   },
+   {
+    "w": "fast food",
+    "slug": "fast-food"
+   },
+   {
+    "w": "salt",
+    "slug": "salt"
+   },
+   {
+    "w": "fat",
+    "slug": "fat"
+   },
+   {
+    "w": "put on",
+    "slug": "put-on"
+   },
+   {
+    "w": "weight",
+    "slug": "weight"
+   },
+   {
+    "w": "hamburger",
+    "slug": "hamburger"
+   },
+   {
+    "w": "cause",
+    "slug": "cause"
+   },
+   {
+    "w": "heart",
+    "slug": "heart"
+   },
+   {
+    "w": "balanced",
+    "slug": "balanced"
+   },
+   {
+    "w": "too ... to",
+    "slug": "too-to"
+   },
+   {
+    "w": "sleepy",
+    "slug": "sleepy"
+   },
+   {
+    "w": "after all",
+    "slug": "after-all"
+   },
+   {
+    "w": "away",
+    "slug": "away"
+   },
+   {
+    "w": "poor",
+    "slug": "poor"
+   },
+   {
+    "w": "result",
+    "slug": "result"
+   },
+   {
+    "w": "article",
+    "slug": "article"
+   },
+   {
+    "w": "common",
+    "slug": "common"
+   },
+   {
+    "w": "among",
+    "slug": "among"
+   },
+   {
+    "w": "soft",
+    "slug": "soft"
+   },
+   {
+    "w": "soft drink",
+    "slug": "soft-drink"
+   },
+   {
+    "w": "enough",
+    "slug": "enough"
+   },
+   {
+    "w": "thirsty",
+    "slug": "thirsty"
+   },
+   {
+    "w": "Gongbao chicken",
+    "slug": "gongbao-chicken"
+   },
+   {
+    "w": "America",
+    "slug": "america"
+   },
+   {
+    "w": "Dongpo pork",
+    "slug": "dongpo-pork"
+   },
+   {
+    "w": "right now",
+    "slug": "right-now"
+   },
+   {
+    "w": "ride",
+    "slug": "ride"
+   },
+   {
+    "w": "moment",
+    "slug": "moment"
+   },
+   {
+    "w": "at the moment",
+    "slug": "at-the-moment"
+   },
+   {
+    "w": "work on",
+    "slug": "work-on"
+   },
+   {
+    "w": "dragon",
+    "slug": "dragon"
+   },
+   {
+    "w": "festival",
+    "slug": "festival"
+   },
+   {
+    "w": "hold",
+    "slug": "hold"
+   },
+   {
+    "w": "hold on",
+    "slug": "hold-on"
+   },
+   {
+    "w": "voice",
+    "slug": "voice"
+   },
+   {
+    "w": "race",
+    "slug": "race"
+   },
+   {
+    "w": "darling",
+    "slug": "darling"
+   },
+   {
+    "w": "somebody",
+    "slug": "somebody"
+   },
+   {
+    "w": "could",
+    "slug": "could"
+   },
+   {
+    "w": "message",
+    "slug": "message"
+   },
+   {
+    "w": "take a message",
+    "slug": "take-a-message"
+   },
+   {
+    "w": "leave a message",
+    "slug": "leave-a-message"
+   },
+   {
+    "w": "call back",
+    "slug": "call-back"
+   },
+   {
+    "w": "kick",
+    "slug": "kick"
+   },
+   {
+    "w": "wow",
+    "slug": "wow"
+   },
+   {
+    "w": "online",
+    "slug": "online"
+   },
+   {
+    "w": "shuttlecock",
+    "slug": "shuttlecock"
+   },
+   {
+    "w": "sight",
+    "slug": "sight"
+   },
+   {
+    "w": "exam",
+    "slug": "exam"
+   },
+   {
+    "w": "hope",
+    "slug": "hope"
+   },
+   {
+    "w": "forward",
+    "slug": "forward"
+   },
+   {
+    "w": "look forward to",
+    "slug": "look-forward-to"
+   },
+   {
+    "w": "skate",
+    "slug": "skate"
+   },
+   {
+    "w": "happen",
+    "slug": "happen"
+   },
+   {
+    "w": "zone",
+    "slug": "zone"
+   },
+   {
+    "w": "time zone",
+    "slug": "time-zone"
+   },
+   {
+    "w": "around the world",
+    "slug": "around-the-world"
+   },
+   {
+    "w": "rush",
+    "slug": "rush"
+   },
+   {
+    "w": "in a hurry",
+    "slug": "in-a-hurry"
+   },
+   {
+    "w": "shine",
+    "slug": "shine"
+   },
+   {
+    "w": "brightly",
+    "slug": "brightly"
+   },
+   {
+    "w": "colourful",
+    "slug": "colourful"
+   },
+   {
+    "w": "slowly",
+    "slug": "slowly"
+   },
+   {
+    "w": "such",
+    "slug": "such"
+   },
+   {
+    "w": "such as",
+    "slug": "such-as"
+   },
+   {
+    "w": "painting",
+    "slug": "painting"
+   },
+   {
+    "w": "market",
+    "slug": "market"
+   },
+   {
+    "w": "side",
+    "slug": "side"
+   },
+   {
+    "w": "side by side",
+    "slug": "side-by-side"
+   },
+   {
+    "w": "subway",
+    "slug": "subway"
+   },
+   {
+    "w": "bright",
+    "slug": "bright"
+   },
+   {
+    "w": "drop",
+    "slug": "drop"
+   },
+   {
+    "w": "drop off",
+    "slug": "drop-off"
+   },
+   {
+    "w": "passenger",
+    "slug": "passenger"
+   },
+   {
+    "w": "central",
+    "slug": "central"
+   },
+   {
+    "w": "explain",
+    "slug": "explain"
+   },
+   {
+    "w": "take part in",
+    "slug": "take-part-in"
+   },
+   {
+    "w": "tour",
+    "slug": "tour"
+   },
+   {
+    "w": "sunshine",
+    "slug": "sunshine"
+   },
+   {
+    "w": "drive",
+    "slug": "drive"
+   },
+   {
+    "w": "rush hour",
+    "slug": "rush-hour"
+   },
+   {
+    "w": "Adam",
+    "slug": "adam"
+   },
+   {
+    "w": "Dragon Boat Festival",
+    "slug": "dragon-boat-festival"
+   },
+   {
+    "w": "Beth",
+    "slug": "beth"
+   },
+   {
+    "w": "Nairobi",
+    "slug": "nairobi"
+   },
+   {
+    "w": "New York",
+    "slug": "new-york"
+   },
+   {
+    "w": "Kenya",
+    "slug": "kenya"
+   },
+   {
+    "w": "USA",
+    "slug": "usa"
+   },
+   {
+    "w": "Central Park",
+    "slug": "central-park"
+   },
+   {
+    "w": "rain or shine",
+    "slug": "rain-or-shine"
+   },
+   {
+    "w": "affect",
+    "slug": "affect"
+   },
+   {
+    "w": "dry",
+    "slug": "dry"
+   },
+   {
+    "w": "lightning",
+    "slug": "lightning"
+   },
+   {
+    "w": "stormy",
+    "slug": "stormy"
+   },
+   {
+    "w": "north",
+    "slug": "north"
+   },
+   {
+    "w": "west",
+    "slug": "west"
+   },
+   {
+    "w": "south",
+    "slug": "south"
+   },
+   {
+    "w": "east",
+    "slug": "east"
+   },
+   {
+    "w": "stay in",
+    "slug": "stay-in"
+   },
+   {
+    "w": "lucky",
+    "slug": "lucky"
+   },
+   {
+    "w": "lucky you",
+    "slug": "lucky-you"
+   },
+   {
+    "w": "sunbathe",
+    "slug": "sunbathe"
+   },
+   {
+    "w": "some day",
+    "slug": "some-day"
+   },
+   {
+    "w": "temperature",
+    "slug": "temperature"
+   },
+   {
+    "w": "snowman",
+    "slug": "snowman"
+   },
+   {
+    "w": "heavily",
+    "slug": "heavily"
+   },
+   {
+    "w": "snowy",
+    "slug": "snowy"
+   },
+   {
+    "w": "beach volleyball",
+    "slug": "beach-volleyball"
+   },
+   {
+    "w": "high",
+    "slug": "high"
+   },
+   {
+    "w": "freezing",
+    "slug": "freezing"
+   },
+   {
+    "w": "tourist",
+    "slug": "tourist"
+   },
+   {
+    "w": "mount",
+    "slug": "mount"
+   },
+   {
+    "w": "cloud",
+    "slug": "cloud"
+   },
+   {
+    "w": "feel like",
+    "slug": "feel-like"
+   },
+   {
+    "w": "magical",
+    "slug": "magical"
+   },
+   {
+    "w": "rock",
+    "slug": "rock"
+   },
+   {
+    "w": "rest",
+    "slug": "rest"
+   },
+   {
+    "w": "area",
+    "slug": "area"
+   },
+   {
+    "w": "rest area",
+    "slug": "rest-area"
+   },
+   {
+    "w": "make progress",
+    "slug": "make-progress"
+   },
+   {
+    "w": "although",
+    "slug": "although"
+   },
+   {
+    "w": "still",
+    "slug": "still"
+   },
+   {
+    "w": "in high spirits",
+    "slug": "in-high-spirits"
+   },
+   {
+    "w": "experience",
+    "slug": "experience"
+   },
+   {
+    "w": "through",
+    "slug": "through"
+   },
+   {
+    "w": "glad",
+    "slug": "glad"
+   },
+   {
+    "w": "peak",
+    "slug": "peak"
+   },
+   {
+    "w": "grey",
+    "slug": "grey"
+   },
+   {
+    "w": "because of",
+    "slug": "because-of"
+   },
+   {
+    "w": "fog",
+    "slug": "fog"
+   },
+   {
+    "w": "ground",
+    "slug": "ground"
+   },
+   {
+    "w": "wet",
+    "slug": "wet"
+   },
+   {
+    "w": "tiring",
+    "slug": "tiring"
+   },
+   {
+    "w": "seem",
+    "slug": "seem"
+   },
+   {
+    "w": "sunlight",
+    "slug": "sunlight"
+   },
+   {
+    "w": "at the top",
+    "slug": "at-the-top"
+   },
+   {
+    "w": "thought",
+    "slug": "thought"
+   },
+   {
+    "w": "mountain",
+    "slug": "mountain"
+   },
+   {
+    "w": "at the start",
+    "slug": "at-the-start"
+   },
+   {
+    "w": "end",
+    "slug": "end"
+   },
+   {
+    "w": "at the end",
+    "slug": "at-the-end"
+   },
+   {
+    "w": "storm",
+    "slug": "storm"
+   },
+   {
+    "w": "pour",
+    "slug": "pour"
+   },
+   {
+    "w": "wind",
+    "slug": "wind"
+   },
+   {
+    "w": "shout",
+    "slug": "shout"
+   },
+   {
+    "w": "run after",
+    "slug": "run-after"
+   },
+   {
+    "w": "Anna",
+    "slug": "anna"
+   },
+   {
+    "w": "John",
+    "slug": "john"
+   },
+   {
+    "w": "Stockholm",
+    "slug": "stockholm"
+   },
+   {
+    "w": "Mount Huangshan",
+    "slug": "mount-huangshan"
+   },
+   {
+    "w": "Bright Peak",
+    "slug": "bright-peak"
+   },
+   {
+    "w": "meet up",
+    "slug": "meet-up"
+   },
+   {
+    "w": "museum",
+    "slug": "museum"
+   },
+   {
+    "w": "exhibition",
+    "slug": "exhibition"
+   },
+   {
+    "w": "direction",
+    "slug": "direction"
+   },
+   {
+    "w": "trip",
+    "slug": "trip"
+   },
+   {
+    "w": "wastewater",
+    "slug": "wastewater"
+   },
+   {
+    "w": "plant",
+    "slug": "plant"
+   },
+   {
+    "w": "into",
+    "slug": "into"
+   },
+   {
+    "w": "remove",
+    "slug": "remove"
+   },
+   {
+    "w": "piece",
+    "slug": "piece"
+   },
+   {
+    "w": "waste",
+    "slug": "waste"
+   },
+   {
+    "w": "machine",
+    "slug": "machine"
+   },
+   {
+    "w": "germ",
+    "slug": "germ"
+   },
+   {
+    "w": "step",
+    "slug": "step"
+   },
+   {
+    "w": "used to",
+    "slug": "used-to"
+   },
+   {
+    "w": "realize",
+    "slug": "realize"
+   },
+   {
+    "w": "inside",
+    "slug": "inside"
+   },
+   {
+    "w": "go on a trip",
+    "slug": "go-on-a-trip"
+   },
+   {
+    "w": "process",
+    "slug": "process"
+   },
+   {
+    "w": "theatre",
+    "slug": "theatre"
+   },
+   {
+    "w": "factory",
+    "slug": "factory"
+   },
+   {
+    "w": "terrible",
+    "slug": "terrible"
+   },
+   {
+    "w": "actor",
+    "slug": "actor"
+   },
+   {
+    "w": "gun",
+    "slug": "gun"
+   },
+   {
+    "w": "try on",
+    "slug": "try-on"
+   },
+   {
+    "w": "along",
+    "slug": "along"
+   },
+   {
+    "w": "road",
+    "slug": "road"
+   },
+   {
+    "w": "create",
+    "slug": "create"
+   },
+   {
+    "w": "record",
+    "slug": "record"
+   },
+   {
+    "w": "skill",
+    "slug": "skill"
+   },
+   {
+    "w": "write down",
+    "slug": "write-down"
+   },
+   {
+    "w": "explore",
+    "slug": "explore"
+   },
+   {
+    "w": "tent",
+    "slug": "tent"
+   },
+   {
+    "w": "cucumber",
+    "slug": "cucumber"
+   },
+   {
+    "w": "from ... to ...",
+    "slug": "from-to"
+   },
+   {
+    "w": "straight",
+    "slug": "straight"
+   },
+   {
+    "w": "fill",
+    "slug": "fill"
+   },
+   {
+    "w": "basket",
+    "slug": "basket"
+   },
+   {
+    "w": "teach",
+    "slug": "teach"
+   },
+   {
+    "w": "branch",
+    "slug": "branch"
+   },
+   {
+    "w": "leaf",
+    "slug": "leaf"
+   },
+   {
+    "w": "finally",
+    "slug": "finally"
+   },
+   {
+    "w": "think of",
+    "slug": "think-of"
+   },
+   {
+    "w": "grain",
+    "slug": "grain"
+   },
+   {
+    "w": "fresh",
+    "slug": "fresh"
+   },
+   {
+    "w": "certainly",
+    "slug": "certainly"
+   },
+   {
+    "w": "diary",
+    "slug": "diary"
+   },
+   {
+    "w": "entry",
+    "slug": "entry"
+   },
+   {
+    "w": "agree",
+    "slug": "agree"
+   },
+   {
+    "w": "upon",
+    "slug": "upon"
+   },
+   {
+    "w": "bite",
+    "slug": "bite"
+   },
+   {
+    "w": "bite through",
+    "slug": "bite-through"
+   },
+   {
+    "w": "net",
+    "slug": "net"
+   },
+   {
+    "w": "hunter",
+    "slug": "hunter"
+   },
+   {
+    "w": "promise",
+    "slug": "promise"
+   },
+   {
+    "w": "long ago",
+    "slug": "long-ago"
+   },
+   {
+    "w": "war",
+    "slug": "war"
+   },
+   {
+    "w": "neighbour",
+    "slug": "neighbour"
+   },
+   {
+    "w": "wise",
+    "slug": "wise"
+   },
+   {
+    "w": "emperor",
+    "slug": "emperor"
+   },
+   {
+    "w": "lie",
+    "slug": "lie"
+   },
+   {
+    "w": "pretend",
+    "slug": "pretend"
+   },
+   {
+    "w": "official",
+    "slug": "official"
+   },
+   {
+    "w": "silly",
+    "slug": "silly"
+   },
+   {
+    "w": "decide",
+    "slug": "decide"
+   },
+   {
+    "w": "praise",
+    "slug": "praise"
+   },
+   {
+    "w": "afraid",
+    "slug": "afraid"
+   },
+   {
+    "w": "suddenly",
+    "slug": "suddenly"
+   },
+   {
+    "w": "at first",
+    "slug": "at-first"
+   },
+   {
+    "w": "truth",
+    "slug": "truth"
+   },
+   {
+    "w": "true",
+    "slug": "true"
+   },
+   {
+    "w": "hate",
+    "slug": "hate"
+   },
+   {
+    "w": "get out",
+    "slug": "get-out"
+   },
+   {
+    "w": "king",
+    "slug": "king"
+   },
+   {
+    "w": "artist",
+    "slug": "artist"
+   },
+   {
+    "w": "quickly",
+    "slug": "quickly"
+   },
+   {
+    "w": "smile",
+    "slug": "smile"
+   },
+   {
+    "w": "all over",
+    "slug": "all-over"
+   },
+   {
+    "w": "ugly",
+    "slug": "ugly"
+   },
+   {
+    "w": "duckling",
+    "slug": "duckling"
+   },
+   {
+    "w": "real",
+    "slug": "real"
+   },
+   {
+    "w": "laugh at",
+    "slug": "laugh-at"
+   },
+   {
+    "w": "go away",
+    "slug": "go-away"
+   },
+   {
+    "w": "search",
+    "slug": "search"
+   },
+   {
+    "w": "search for",
+    "slug": "search-for"
+   },
+   {
+    "w": "hen",
+    "slug": "hen"
+   },
+   {
+    "w": "hopefully",
+    "slug": "hopefully"
+   },
+   {
+    "w": "purr",
+    "slug": "purr"
+   },
+   {
+    "w": "lay",
+    "slug": "lay"
+   },
+   {
+    "w": "swan",
+    "slug": "swan"
+   },
+   {
+    "w": "feather",
+    "slug": "feather"
+   },
+   {
+    "w": "to sb’s surprise",
+    "slug": "to-sb-s-surprise"
+   },
+   {
+    "w": "size",
+    "slug": "size"
+   },
+   {
+    "w": "believe",
+    "slug": "believe"
+   },
+   {
+    "w": "only if",
+    "slug": "only-if"
+   },
+   {
+    "w": "fisherman",
+    "slug": "fisherman"
+   },
+   {
+    "w": "fishing",
+    "slug": "fishing"
+   },
+   {
+    "w": "come out",
+    "slug": "come-out"
+   },
+   {
+    "w": "genie",
+    "slug": "genie"
+   },
+   {
+    "w": "die",
+    "slug": "die"
+   },
+   {
+    "w": "make a promise",
+    "slug": "make-a-promise"
+   },
+   {
+    "w": "someone",
+    "slug": "someone"
+   },
+   {
+    "w": "set",
+    "slug": "set"
+   },
+   {
+    "w": "set ... free",
+    "slug": "set-free"
+   },
+   {
+    "w": "rich",
+    "slug": "rich"
+   },
+   {
+    "w": "powerful",
+    "slug": "powerful"
+   },
+   {
+    "w": "anyone",
+    "slug": "anyone"
+   },
+   {
+    "w": "instead of",
+    "slug": "instead-of"
+   },
+   {
+    "w": "succeed in doing sth",
+    "slug": "succeed-in-doing-sth"
+   },
+   {
+    "w": "himself",
+    "slug": "himself"
+   },
+   {
+    "w": "in the end",
+    "slug": "in-the-end"
+   },
+   {
+    "w": "Hans Christian Andersen",
+    "slug": "hans-christian-andersen"
+   }
+  ]
+ }
+]
