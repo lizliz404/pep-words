@@ -27,7 +27,7 @@ type DeferredPointerAction = {
   message?: string;
 };
 
-const NAVIGATION_ROUTES: RouteKey[] = [
+export const NAVIGATION_ROUTES: RouteKey[] = [
   "pep-3-1",
   "pep-3-2",
   "primary-school",
@@ -48,10 +48,10 @@ const ROUTE_DATASET_MAP: Record<RouteKey, DatasetKey> = {
 const activeNavClass =
   "inline-flex min-w-max items-center justify-center gap-1.5 rounded-full bg-[#312a22] px-3.5 py-2 text-xs font-semibold text-[#f8f2e7] shadow-[0_14px_30px_-24px_rgba(49,42,34,0.55)] sm:gap-2 sm:px-4 sm:text-sm";
 
-const inactiveNavClass =
+export const inactiveNavClass =
   "inline-flex min-w-max items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-[#6c6258] transition hover:bg-[#f8f2e7] hover:text-[#312a22] sm:gap-2 sm:px-4 sm:text-sm";
 
-const routeIconMap: Record<RouteKey, typeof GraduationCapIcon> = {
+export const routeIconMap: Record<RouteKey, typeof GraduationCapIcon> = {
   "middle-school": GraduationCapIcon,
   "primary-school": BookIcon,
   "pep-3-1": BookIcon,
@@ -416,6 +416,11 @@ function App() {
                 })}
               </div>
             </nav>
+            <p>
+              <a href="/lesson-look" className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#d6cbbb] bg-[#f8f2e7]/92 px-4 py-2 text-sm font-semibold text-[#312a22] shadow-[0_16px_34px_-30px_rgba(49,42,34,0.34)] transition hover:bg-[#f3eadc]">
+                日常动作小课堂：开 · 关 · 开灯 · 推拉
+              </a>
+            </p>
           </div>
         </div>
       </header>

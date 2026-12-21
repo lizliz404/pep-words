@@ -23,11 +23,14 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 type ViewMode = "list" | "cards" | "favorites" | "quiz";
 
 //  Apple/Linear Style Buttons: Clean, subtle scaling, precise borders
-const primaryButtonClass =
+export const primaryButtonClass =
   "inline-flex items-center gap-2 rounded-xl bg-[#312a22] px-5 py-2.5 text-sm font-medium text-[#f8f2e7] transition-all duration-200 hover:bg-[#241f1a] hover:shadow-md active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40";
 
-const secondaryButtonClass =
+export const secondaryButtonClass =
   "inline-flex items-center gap-2 rounded-xl border border-[#d6cbbb] bg-[#f8f2e7] px-5 py-2.5 text-sm font-medium text-[#4a4138] transition-all duration-200 hover:border-[#b8a893] hover:bg-[#f3eadc] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40";
+
+export const speakerButtonClass =
+  "flex h-11 w-11 items-center justify-center rounded-full bg-[#e8dfd1] text-[#6c6258] transition-colors hover:bg-[#d6cbbb] hover:text-[#312a22]";
 
 const activeChipClass =
   "inline-flex items-center justify-center min-w-[2.5rem] h-10 rounded-lg bg-[#312a22] px-4 text-sm font-medium text-[#f8f2e7] shadow-sm transition-all duration-200";
@@ -484,7 +487,7 @@ export default function VocabularyLearner({
                   <button
                     type="button"
                     onClick={() => playPronunciation(currentCard.word)}
-                    className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e8dfd1] text-[#6c6258] transition-colors hover:bg-[#d6cbbb] hover:text-[#312a22]"
+                    className={speakerButtonClass}
                     aria-label={dictionary.learner.playPronunciation}
                   >
                     <VolumeIcon className="h-5 w-5" />
