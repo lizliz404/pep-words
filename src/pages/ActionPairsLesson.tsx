@@ -1,5 +1,6 @@
-import { NAVIGATION_ROUTES, inactiveNavClass, routeIconMap } from "@/App";
+import { NAVIGATION_ROUTES, activeNavClass, inactiveNavClass, routeIconMap } from "@/App";
 import { LogoIcon } from "@/components/Icons";
+import HeroiconsEye from "~icons/heroicons/eye";
 import HeroiconsSpeakerWave from "~icons/heroicons/speaker-wave";
 import { getDictionary, getStoredLocale } from "@/i18n";
 import { playWordAudio } from "@/lib/audio";
@@ -76,7 +77,7 @@ export default function ActionPairsLesson() {
           <div className="flex flex-col gap-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div className="max-w-3xl min-w-0">
-                <div className="flex items-center gap-3">
+                <a href="/" className="flex items-center gap-3">
                   <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[20px] border border-[#d6cbbb] bg-[#f8f2e7]/92 text-[#526a7f] shadow-[0_18px_40px_-30px_rgba(49,42,34,0.32)]">
                     <LogoIcon className="h-6 w-6" />
                   </span>
@@ -88,7 +89,7 @@ export default function ActionPairsLesson() {
                       {dictionary.site.title}
                     </p>
                   </div>
-                </div>
+                </a>
               </div>
             </div>
 
@@ -106,6 +107,10 @@ export default function ActionPairsLesson() {
                     </a>
                   );
                 })}
+                <a href="/lesson-look" className={activeNavClass}>
+                  <HeroiconsEye className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  <span>{getStoredLocale() === "zh" ? "短语小课堂" : "Phrases"}</span>
+                </a>
               </div>
             </nav>
           </div>
@@ -118,10 +123,13 @@ export default function ActionPairsLesson() {
             PEP Words
           </p>
           <h1 className="mt-1 text-2xl font-semibold text-[#241f1a] sm:text-3xl">
-            look 短语家族
+            短语小课堂
           </h1>
+          <p className="mt-1 text-sm font-semibold text-[#6c6258]">
+            look · 看的短语（12）
+          </p>
           <p className="mt-2 text-sm leading-6 text-[#6c6258]">
-            点一张卡，单独看这个动作怎么演。
+            点一张卡，单独看这个动作。
           </p>
         </div>
 

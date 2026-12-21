@@ -164,7 +164,7 @@
 
       /* 1. look at — point at a big bird on a branch, head/torso turned up-right */
       makeVerb({
-        word: "look at", ipa: "/lʊk æt/", zh: "看向（小鸟）",
+        word: "look at", ipa: "/lʊk æt/", zh: "看向",
         tip: "手臂直直指过去，眼睛跟着手看向小鸟。",
         scene: "看向小鸟：伸手一指，盯着树枝上的小鸟看",
         skin: { outfit: "#2F80ED", accent: "#FFD43B", pants: "#2B3445", shoe: "#2F80ED", hat: "cap", collar: true },
@@ -227,7 +227,7 @@
 
       /* 2. look for — crouch + bend, reach under a short desk for a big key */
       makeVerb({
-        word: "look for", ipa: "/lʊk fɔː(r)/", zh: "寻找（钥匙）",
+        word: "look for", ipa: "/lʊk fɔː(r)/", zh: "寻找",
         tip: "弯腰探头往桌下找，手往钥匙那边伸。",
         scene: "寻找钥匙：弯着腰探到桌底下，伸手够钥匙",
         skin: { outfit: "#FB923C", accent: "#2F80ED", pants: "#334155", shoe: "#FB923C", hat: "cap" },
@@ -274,7 +274,7 @@
 
       /* 3. look up (dictionary) — head down over a big open dictionary on a short desk seg */
       makeVerb({
-        word: "look up", ipa: "/lʊk ʌp/", zh: "查阅（词典）",
+        word: "look up", ipa: "/lʊk ʌp/", zh: "查阅",
         tip: "低头翻开大词典，手指点在单词那一行上查。",
         scene: "查阅词典：低头看着大词典，手指点在条目上",
         skin: { outfit: "#10B981", accent: "#FFFFFF", pants: "#2B3445", shoe: "#10B981", hat: "beret", collar: true },
@@ -321,7 +321,7 @@
 
       /* 4. look up (kite) — head thrown back, pointing up at a big kite */
       makeVerb({
-        word: "look up", ipa: "/lʊk ʌp/", zh: "抬头看（风筝）",
+        word: "look up", ipa: "/lʊk ʌp/", zh: "抬头看",
         tip: "仰起头，手指顺着线指向上面的风筝。",
         scene: "抬头看风筝：仰着头，指着天上的风筝",
         skin: { outfit: "#F43F5E", accent: "#FFD43B", pants: "#334155", shoe: "#F43F5E", hat: "beanie", collar: true },
@@ -378,61 +378,120 @@
         },
       }),
 
-      /* 5. look after — extend a big cup of water to a seated person on a stool */
+      /* 5. look after — big character holds an umbrella over a small character in the rain, looking after them */
       makeVerb({
-        word: "look after", ipa: "/lʊk ˈɑːftə(r)/", zh: "照顾（递水）",
-        tip: "把水杯递到坐着的人手边，眼睛看着对方。",
-        scene: "照顾别人：端着水杯，递给坐着休息的人",
-        cxF: 0.30,
+        word: "look after", ipa: "/lʊk ˈɑːftə(r)/", zh: "照顾",
+        tip: "撑着伞罩住小伙伴，眼睛看着对方，照看着他。",
+        scene: "照顾：下雨了，大个子撑伞罩住小个子，看着他",
+        cxF: 0.27,
         skin: { outfit: "#14B8A6", accent: "#FDE047", pants: "#2B3445", shoe: "#14B8A6", hat: "sprout", collar: true },
         pose(G, e) {
           return {
-            lean: lerp(0.04, 0.22, e), headTilt: lerp(0, 0.2, e),
-            hand: mixHand(G, e, [G.cx + 19 * G.s, G.groundY - 33 * G.s]),
+            lean: lerp(0.04, 0.24, e), headTilt: lerp(0, 0.22, e),
+            hand: mixHand(G, e, [G.cx + 18 * G.s, G.groundY - 34 * G.s]),
             expr: "smile",
           };
         },
         back(ctx, G, e) {
           const s = G.s, gy = G.groundY;
-          const sx2 = G.cx + 38 * s;
-          // stool under the seated friend: wide seat + splayed legs so "sitting" reads
-          inkRect(ctx, sx2 - 15 * s, gy - 13 * s, 30 * s, 3 * s, "#8A5A3B", 2.2 * s, 1 * s);
-          thickLine(ctx, sx2 - 11 * s, gy - 10 * s, sx2 - 14 * s, gy - 1 * s, "#8A5A3B", 2.4 * s);
-          thickLine(ctx, sx2 + 11 * s, gy - 10 * s, sx2 + 14 * s, gy - 1 * s, "#8A5A3B", 2.4 * s);
-          drawShadow(ctx, sx2, gy, 15 * s, 0.10);
-          // seated friend (smaller rig, hip low on the stool, feet planted forward)
-          const s2 = s * 0.8;
+          const smallX = G.cx + 36 * s;
+          // puddles where the rain lands
+          ctx.save();
+          ctx.fillStyle = "rgba(125,211,252,0.55)";
+          ctx.strokeStyle = "rgba(30,27,24,0.35)"; ctx.lineWidth = 1.4 * s;
+          [[G.cx - 15 * s, 9 * s], [smallX + 15 * s, 10 * s], [G.w - 13 * s, 8 * s]].forEach(([px, pw]) => {
+            ctx.beginPath(); ctx.ellipse(px, gy - 1 * s, pw, 2.6 * s, 0, 0, TAU); ctx.fill(); ctx.stroke();
+          });
+          ctx.restore();
+          // rain streaks slanting down outside the canopy, looping with t
+          ctx.save();
+          ctx.strokeStyle = "rgba(56,130,246,0.75)"; ctx.lineWidth = 1.7 * s; ctx.lineCap = "round";
+          const fall = (G.t * 46) % 18;
+          for (let i = 0; i < 14; i++) {
+            const rx = G.cx - 18 * s + i * 6.2 * s;
+            const ry = gy - 66 * s + ((i * 7 + fall) % 18) * s;
+            // keep the sheltered stretch under the canopy mostly dry
+            if (rx > smallX - 13 * s && rx < smallX + 15 * s && ry > gy - 56 * s) continue;
+            ctx.beginPath();
+            ctx.moveTo(rx, ry);
+            ctx.lineTo(rx - 2.2 * s, ry + 6 * s);
+            ctx.stroke();
+          }
+          ctx.restore();
+          drawShadow(ctx, smallX, gy, 11 * s, 0.10);
+          // small character standing under the umbrella (same rig, ~0.58x, feet planted)
+          const s2 = s * 0.58;
           drawToyRig(ctx, {
-            cx: sx2, hipY: gy - 13 * s2 - 2 * s, s: s2, facing: -1, t: G.t,
-            lean: 0.1, headTilt: 0.12,
-            skin: { outfit: "#8B5CF6", accent: "#FFD43B", pants: "#475569", shoe: "#8B5CF6", hat: "hairTuft", expr: "smile" },
+            cx: smallX, hipY: gy - 20 * s2, s: s2, facing: -1, t: G.t,
+            lean: 0.06, headTilt: 0.1,
+            skin: { outfit: "#8B5CF6", accent: "#FFD43B", pants: "#475569", shoe: "#8B5CF6", hat: "hairTuft", expr: "smile", collar: true },
             pose: {
-              lFootTarget: [sx2 - 13 * s, gy - 1 * s],
-              rFootTarget: [sx2 - 3 * s, gy],
-              lArm: -0.5, lElbow: -0.4,
-              rHandTarget: [sx2 - 14 * s, gy - 30 * s],
+              lFootTarget: [smallX - 8 * s2, gy - 1 * s],
+              rFootTarget: [smallX + 8 * s2, gy],
+              lArm: 0.3, lElbow: -0.35,
+              rArm: -0.35, rElbow: -0.3,
             },
           });
+          // umbrella canopy (drawn behind the main rig so the main face stays clear):
+          // wide tilted dome centred over the small character, scalloped lower edge
+          const cX = G.cx + 28 * s, cTop = gy - 69 * s, halfW = 28 * s, edgeY = gy - 52 * s;
+          ctx.save();
+          ctx.translate(cX, edgeY);
+          ctx.rotate(-0.1);
+          ctx.fillStyle = "#F43F5E"; ctx.strokeStyle = INK; ctx.lineWidth = 2.4 * s; ctx.lineJoin = "round";
+          ctx.beginPath();
+          ctx.moveTo(-halfW, 0);
+          ctx.quadraticCurveTo(-halfW * 0.75, -(edgeY - cTop), 0, -(edgeY - cTop));
+          ctx.quadraticCurveTo(halfW * 0.75, -(edgeY - cTop), halfW, 0);
+          for (let i = 3; i >= 0; i--) {
+            const x1 = -halfW + (i * halfW * 2) / 4, x2 = -halfW + ((i + 1) * halfW * 2) / 4;
+            ctx.quadraticCurveTo((x1 + x2) / 2, 4.5 * s, x2, 0);
+          }
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+          // ribs from the apex
+          ctx.strokeStyle = "rgba(30,27,24,0.4)"; ctx.lineWidth = 1.5 * s;
+          [-0.62, -0.22, 0.22, 0.62].forEach((f) => {
+            ctx.beginPath();
+            ctx.moveTo(0, -(edgeY - cTop) + 1 * s);
+            ctx.quadraticCurveTo(f * halfW * 0.55, -(edgeY - cTop) * 0.55, f * halfW, -1 * s);
+            ctx.stroke();
+          });
+          ctx.restore();
+          // drips falling from the canopy edges
+          ctx.save();
+          ctx.fillStyle = "#38BDF8"; ctx.strokeStyle = INK; ctx.lineWidth = 1.2 * s;
+          [[cX - 26 * s, edgeY + 6 * s], [cX + 25 * s, edgeY - 1 * s]].forEach(([dx, dy]) => {
+            ctx.beginPath(); ctx.ellipse(dx, dy, 1.6 * s, 2.6 * s, 0, 0, TAU); ctx.fill(); ctx.stroke();
+          });
+          ctx.restore();
         },
         front(ctx, G, e, hand) {
-          const s = G.s;
-          const cupX = hand[0] + 7 * s, cupY = hand[1];
-          // big glass of water gripped at its left edge by the near hand
-          inkRect(ctx, cupX, cupY - 8 * s, 13 * s, 16 * s, "rgba(125,211,252,0.85)", 2.3 * s, 2 * s);
+          const s = G.s, gy = G.groundY;
+          // umbrella shaft from the canopy centre down to the gripping hand, handle curve just past the hand
+          const apexX = G.cx + 28 * s, apexY = gy - 54 * s;
+          thickLine(ctx, apexX, apexY, hand[0], hand[1], "#8A5A3B", 2.6 * s);
+          // fist wrapped around the shaft at the hand target, so the grip reads at card size
+          inkCircle(ctx, hand[0], hand[1], 3.1 * s, "#FFE4C9", 1.7 * s);
           ctx.save();
-          ctx.fillStyle = "#38BDF8";
-          ctx.fillRect(cupX + 1.2 * s, cupY - 4.5 * s, 10.6 * s, 11 * s);
-          ctx.strokeStyle = "rgba(255,255,255,0.85)"; ctx.lineWidth = 1.6 * s; ctx.lineCap = "round";
-          ctx.beginPath(); ctx.moveTo(cupX + 3 * s, cupY - 2 * s); ctx.lineTo(cupX + 3 * s, cupY + 5 * s); ctx.stroke();
+          ctx.strokeStyle = INK; ctx.lineWidth = 2.2 * s; ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(hand[0], hand[1]);
+          ctx.lineTo(hand[0] - 1 * s, hand[1] + 4 * s);
+          ctx.quadraticCurveTo(hand[0] - 1 * s, hand[1] + 7 * s, hand[0] + 3 * s, hand[1] + 7.5 * s);
+          ctx.stroke();
+          ctx.strokeStyle = "#8A5A3B"; ctx.lineWidth = 1.2 * s;
+          ctx.beginPath();
+          ctx.moveTo(hand[0], hand[1]);
+          ctx.lineTo(hand[0] - 1 * s, hand[1] + 4 * s);
+          ctx.quadraticCurveTo(hand[0] - 1 * s, hand[1] + 7 * s, hand[0] + 3 * s, hand[1] + 7.5 * s);
+          ctx.stroke();
           ctx.restore();
-          // straw
-          thickLine(ctx, cupX + 8 * s, cupY - 6 * s, cupX + 12 * s, cupY - 13 * s, "#F43F5E", 2 * s);
         },
       }),
 
       /* 6. look like — gaze into a tall floor mirror; a little dog sits beside it */
       makeVerb({
-        word: "look like", ipa: "/lʊk laɪk/", zh: "看起来像（小狗）",
+        word: "look like", ipa: "/lʊk laɪk/", zh: "像",
         tip: "照照镜子，又看看旁边的小狗，像不像它？",
         scene: "看起来像：照着镜子，旁边坐着一只小狗",
         skin: { outfit: "#FB7185", accent: "#2F80ED", pants: "#3B3242", shoe: "#FB7185", hat: "beret", collar: true },
@@ -474,7 +533,7 @@
 
       /* 7. look out — surprised, palm up in a stop/warning gesture toward a big warning sign */
       makeVerb({
-        word: "look out", ipa: "/lʊk aʊt/", zh: "小心！（提醒）",
+        word: "look out", ipa: "/lʊk aʊt/", zh: "小心！",
         tip: "吃惊地举起手掌喊停，提醒对方当心。",
         scene: "小心提醒：惊讶地举手掌，喊人当心前面",
         skin: { outfit: "#E11D48", accent: "#FFFFFF", pants: "#1E293B", shoe: "#E11D48", hat: "cap", collar: true },
@@ -521,7 +580,7 @@
 
       /* 8. look through — holding a big magazine with both hands, right page flips over */
       makeVerb({
-        word: "look through", ipa: "/lʊk θruː/", zh: "翻看（杂志）",
+        word: "look through", ipa: "/lʊk θruː/", zh: "翻看",
         tip: "双手捧着杂志，一页一页往后翻。",
         scene: "翻看杂志：捧着杂志，一页页往后翻看",
         cxF: 0.32,
@@ -581,7 +640,7 @@
 
       /* 9. look up to — gaze up at a tall teacher standing on the right */
       makeVerb({
-        word: "look up to", ipa: "/lʊk ʌp tuː/", zh: "仰望（老师）",
+        word: "look up to", ipa: "/lʊk ʌp tuː/", zh: "仰望",
         tip: "仰起头看着高个子的老师，指着老师表敬佩。",
         scene: "仰望老师：仰着头看着高个老师，伸手指着她",
         cxF: 0.27,
@@ -614,7 +673,7 @@
 
       /* 10. look over — lean over a short desk checking a big homework sheet with a pencil */
       makeVerb({
-        word: "look over", ipa: "/lʊk ˈəʊvə(r)/", zh: "检查（作业）",
+        word: "look over", ipa: "/lʊk ˈəʊvə(r)/", zh: "检查",
         tip: "俯身凑近作业纸，拿着笔在上面检查。",
         scene: "检查作业：俯身看着作业纸，手里的笔在上面核对",
         skin: { outfit: "#2563EB", accent: "#FFD43B", pants: "#1E293B", shoe: "#EF4444", hat: "cap", collar: true },
@@ -669,7 +728,7 @@
 
       /* 11. look forward to — excited gaze at a big calendar with a starred day */
       makeVerb({
-        word: "look forward to", ipa: "/lʊk ˈfɔːwəd tuː/", zh: "期待（星星那天）",
+        word: "look forward to", ipa: "/lʊk ˈfɔːwəd tuː/", zh: "期待",
         tip: "兴奋地看着日历上圈着星星的那一天，满怀期待。",
         scene: "满怀期待：兴奋地看着日历上星星标出的日子",
         skin: { outfit: "#E11D48", accent: "#FFD43B", pants: "#2B2440", shoe: "#FFD43B", hat: "headband", collar: true },
@@ -724,7 +783,7 @@
 
       /* 12. have a look — magnifying glass held up to a big poster on a board */
       makeVerb({
-        word: "have a look", ipa: "/hæv ə lʊk/", zh: "看一看（海报）",
+        word: "have a look", ipa: "/hæv ə lʊk/", zh: "看一看",
         tip: "拿起放大镜凑近海报，仔细看个清楚。",
         scene: "看一看海报：举着放大镜凑近大海报看",
         skin: { outfit: "#F59E0B", accent: "#2563EB", pants: "#334155", shoe: "#F59E0B", hat: "beanie", collar: true },

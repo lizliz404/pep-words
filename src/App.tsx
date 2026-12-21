@@ -46,7 +46,7 @@ const ROUTE_DATASET_MAP: Record<RouteKey, DatasetKey> = {
   "docs/primary-school": "primary-school",
 };
 
-const activeNavClass =
+export const activeNavClass =
   "inline-flex min-w-max items-center justify-center gap-1.5 rounded-full bg-[#312a22] px-3.5 py-2 text-xs font-semibold text-[#f8f2e7] shadow-[0_14px_30px_-24px_rgba(49,42,34,0.55)] sm:gap-2 sm:px-4 sm:text-sm";
 
 export const inactiveNavClass =
@@ -417,7 +417,7 @@ function App() {
                 })}
                 <a href="/lesson-look" className={inactiveNavClass}>
                   <HeroiconsEye className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                  <span>{locale === "zh" ? "look 短语家族" : "Look phrases"}</span>
+                  <span>{locale === "zh" ? "短语小课堂" : "Phrases"}</span>
                 </a>
               </div>
             </nav>
