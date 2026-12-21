@@ -4,6 +4,7 @@ import {
   GraduationCapIcon,
   LogoIcon,
 } from "@/components/Icons";
+import HeroiconsEye from "~icons/heroicons/eye";
 import HeroiconsLanguage from "~icons/heroicons/language";
 import HeroiconsWrenchScrewdriver from "~icons/heroicons/wrench-screwdriver";
 import MarkdownDocument from "@/components/MarkdownDocument";
@@ -414,13 +415,12 @@ function App() {
                     </button>
                   );
                 })}
+                <a href="/lesson-look" className={inactiveNavClass}>
+                  <HeroiconsEye className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  <span>{locale === "zh" ? "look 短语家族" : "Look phrases"}</span>
+                </a>
               </div>
             </nav>
-            <p>
-              <a href="/lesson-look" className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#d6cbbb] bg-[#f8f2e7]/92 px-4 py-2 text-sm font-semibold text-[#312a22] shadow-[0_16px_34px_-30px_rgba(49,42,34,0.34)] transition hover:bg-[#f3eadc]">
-                日常动作小课堂：开 · 关 · 开灯 · 推拉
-              </a>
-            </p>
           </div>
         </div>
       </header>

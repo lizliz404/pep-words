@@ -1,5 +1,6 @@
 import { NAVIGATION_ROUTES, inactiveNavClass, routeIconMap } from "@/App";
-import { LogoIcon, VolumeIcon } from "@/components/Icons";
+import { LogoIcon } from "@/components/Icons";
+import HeroiconsSpeakerWave from "~icons/heroicons/speaker-wave";
 import { getDictionary, getStoredLocale } from "@/i18n";
 import { playWordAudio } from "@/lib/audio";
 import { drawVerbFrame, loadLookVerbs, type LookVerb } from "@/lib/look-motion";
@@ -51,8 +52,17 @@ export default function ActionPairsLesson() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setFocusId(null);
     };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!(event.target instanceof Element) || !event.target.closest("[data-focus-card]")) {
+        setFocusId(null);
+      }
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointerDown);
+    };
   }, [focusId]);
 
   const toggleFocus = useCallback((id: string) => {
@@ -173,7 +183,7 @@ export default function ActionPairsLesson() {
                       className={`${speakerButtonClass} shrink-0 disabled:opacity-40`}
                       aria-label={verb ? `朗读 ${verb.word}` : "朗读"}
                     >
-                      <VolumeIcon className="h-5 w-5" />
+                      <HeroiconsSpeakerWave className="h-5 w-5" />
                     </button>
                   </div>
                 </div>
@@ -192,8 +202,9 @@ export default function ActionPairsLesson() {
               <p className="text-base font-semibold leading-6 text-[#241f1a] sm:text-lg">
                 look upon
               </p>
-              <p className="mt-1 text-sm leading-6 text-[#6c6258]">把…看作</p>
-              <p className="mt-1 text-xs leading-5 text-[#8a7f72]">正式说法，认识就行。</p>
+              <p className="text-xs leading-5 text-[#8a7f72]">/lʊk əˈpɒn/</p>
+              <p className="mt-0.5 text-sm leading-6 text-[#6c6258]">把…看作</p>
+              <p className="mt-1 text-sm leading-6 text-[#6c6258]">I look upon him as a friend. (我把他看作朋友。)</p>
             </li>
           </ul>
         )}
