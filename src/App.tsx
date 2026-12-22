@@ -2,8 +2,10 @@ import {
   BookIcon,
   FileTextIcon,
   GraduationCapIcon,
+  LayersIcon,
   LogoIcon,
 } from "@/components/Icons";
+import CustomDeckPage from "@/pages/CustomDeckPage";
 import HeroiconsEye from "~icons/heroicons/eye";
 import HeroiconsLanguage from "~icons/heroicons/language";
 import HeroiconsWrenchScrewdriver from "~icons/heroicons/wrench-screwdriver";
@@ -35,9 +37,10 @@ export const NAVIGATION_ROUTES: RouteKey[] = [
   "middle-school",
   "docs/primary-school",
   "docs/middle-school",
+  "custom",
 ];
 
-const ROUTE_DATASET_MAP: Record<RouteKey, DatasetKey> = {
+const ROUTE_DATASET_MAP: Partial<Record<RouteKey, DatasetKey>> = {
   "middle-school": "middle-school",
   "primary-school": "primary-school",
   "pep-3-1": "pep-3-1",
@@ -59,6 +62,7 @@ export const routeIconMap: Record<RouteKey, typeof GraduationCapIcon> = {
   "pep-3-2": BookIcon,
   "docs/middle-school": FileTextIcon,
   "docs/primary-school": FileTextIcon,
+  custom: LayersIcon,
 };
 
 function RouteStatus({
@@ -148,7 +152,7 @@ function LanguageSwitch({
 }
 
 function App() {
-  const { route, navigate } = useHashRoute();
+  const { route, queryParams, queryString, navigate } = useHashRoute();
   const [locale, setLocale] = useState<Locale>(() => getStoredLocale());
   const [words, setWords] = useState<Word[] | null>(null);
   const [markdown, setMarkdown] = useState<string | null>(null);
@@ -164,8 +168,9 @@ function App() {
   const touchTooltipRef = useRef({ key: "", shownAt: 0 });
 
   const dictionary = getDictionary(locale);
-  const dataset = ROUTE_DATASET_MAP[route];
+  const dataset = ROUTE_DATASET_MAP[route] ?? "middle-school";
   const isDocumentRoute = route.startsWith("docs/");
+  const isCustomRoute = route === "custom";
 
   useEffect(() => {
     window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
@@ -174,6 +179,10 @@ function App() {
   }, [dictionary, locale, route]);
 
   useEffect(() => {
+    if (isCustomRoute) {
+      setLoadError(null);
+      return;
+    }
     let isCancelled = false;
 
     setLoadError(null);
@@ -233,7 +242,7 @@ function App() {
     return () => {
       isCancelled = true;
     };
-  }, [dataset, isDocumentRoute]);
+  }, [dataset, isDocumentRoute, isCustomRoute]);
 
   const loadingTitle = locale === "zh" ? "内容加载中" : "Loading content";
   const loadingDescription =
@@ -506,6 +515,12 @@ function App() {
             actionLabel={refreshLabel}
             onAction={() => window.location.reload()}
           />
+        ) : isCustomRoute ? (
+          <CustomDeckPage
+            key={"custom-" + queryString}
+            locale={locale}
+            sharedDeckParam={queryParams.get("deck")}
+          />
         ) : isDocumentRoute ? (
           markdown === null ? (
             <RouteStatus title={loadingTitle} description={loadingDescription} />
@@ -522,7 +537,10 @@ function App() {
           <RouteStatus title={loadingTitle} description={loadingDescription} />
         ) : (
           <VocabularyLearner
-            key={route}
+            key={route + "-" + queryString}
+            route={route}
+            locale={locale}
+            queryParams={queryParams}
             dataset={dataset}
             words={words}
             dictionary={dictionary}

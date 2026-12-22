@@ -168,3 +168,46 @@ export function LogoIcon({ className = "", alt = "", ...props }: LogoIconProps) 
     />
   );
 }
+
+export function ShareIcon(props: IconProps) {
+  return icon(
+    { ...props, strokeWidth: 1.8 },
+    <circle key="a" cx="18" cy="5.5" r="2.5" />,
+    <circle key="b" cx="6" cy="12" r="2.5" />,
+    <circle key="c" cx="18" cy="18.5" r="2.5" />,
+    <path key="d" d="M8.25 10.85l7.5-4.2M8.25 13.15l7.5 4.2" />
+  );
+}
+
+export function PrinterIcon(props: IconProps) {
+  return icon(
+    { ...props, strokeWidth: 1.8 },
+    <path key="a" d="M7 8V4.5A1.5 1.5 0 0 1 8.5 3h7A1.5 1.5 0 0 1 17 4.5V8" />,
+    <rect key="b" x="3.5" y="8" width="17" height="8" rx="2" />,
+    <path key="c" d="M7 13.5h10v6A1.5 1.5 0 0 1 15.5 21h-7A1.5 1.5 0 0 1 7 19.5v-6Z" />
+  );
+}
+
+export function PlusIcon(props: IconProps) {
+  return icon({ ...props, strokeWidth: 1.8 }, <path key="a" d="M12 5v14M5 12h14" />);
+}
+
+export function CheckIcon(props: IconProps) {
+  return icon({ ...props, strokeWidth: 1.9 }, <path key="a" d="M5 12.5l4.5 4.5L19 7.5" />);
+}
+
+export function TrashIcon(props: IconProps) {
+  return icon(
+    { ...props, strokeWidth: 1.8 },
+    <path key="a" d="M4.5 7h15M9.5 7V4.5h5V7M7 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h5a1.5 1.5 0 0 0 1.5-1.5L17 7" />
+  );
+}
+
+export function LayersIcon(props: IconProps) {
+  return icon(
+    { ...props, strokeWidth: 1.8 },
+    <path key="a" d="M12 4L3.5 8.5 12 13l8.5-4.5L12 4Z" />,
+    <path key="b" d="M3.5 12.5L12 17l8.5-4.5" />,
+    <path key="c" d="M3.5 16.5L12 21l8.5-4.5" />
+  );
+}

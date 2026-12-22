@@ -15,6 +15,7 @@ type TranslationSet = {
     "pep-3-2": string;
     "docs/middle-school": string;
     "docs/primary-school": string;
+    custom: string;
   };
   datasets: Record<
     DatasetKey,
@@ -122,6 +123,7 @@ const zh: TranslationSet = {
     "primary-school": "小学词汇",
     "docs/middle-school": "初中原文",
     "docs/primary-school": "小学原文",
+    custom: "自建闪卡",
   },
   datasets: {
     "pep-3-1": {
@@ -251,6 +253,7 @@ const en: TranslationSet = {
     "primary-school": "Primary School",
     "docs/middle-school": "Middle School Docs",
     "docs/primary-school": "Primary School Docs",
+    custom: "Custom Decks",
   },
   datasets: {
     "pep-3-1": {

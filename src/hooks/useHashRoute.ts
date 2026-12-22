@@ -10,29 +10,41 @@ const VALID_ROUTES = new Set<RouteKey>([
   "pep-3-2",
   "docs/middle-school",
   "docs/primary-school",
+  "custom",
 ]);
 
 export function routeToHash(route: RouteKey) {
   return `#/${route}`;
 }
 
+export function parseHashLocation(hash: string): {
+  route: RouteKey;
+  queryParams: URLSearchParams;
+  hasQuery: boolean;
+} {
+  const withoutHash = hash.replace(/^#\/?/, "");
+  const qIdx = withoutHash.indexOf("?");
+  const rawPath = (qIdx >= 0 ? withoutHash.slice(0, qIdx) : withoutHash).replace(/\/+$/, "");
+  const rawQuery = qIdx >= 0 ? withoutHash.slice(qIdx + 1) : "";
+  const route = VALID_ROUTES.has(rawPath as RouteKey) ? (rawPath as RouteKey) : DEFAULT_ROUTE;
+  return {
+    route,
+    queryParams: new URLSearchParams(rawQuery),
+    hasQuery: qIdx >= 0,
+  };
+}
+
 export function normalizeHashRoute(hash: string): RouteKey {
-  const normalized = hash.replace(/^#\/?/, "").replace(/\/+$/, "");
-
-  if (VALID_ROUTES.has(normalized as RouteKey)) {
-    return normalized as RouteKey;
-  }
-
-  return DEFAULT_ROUTE;
+  return parseHashLocation(hash).route;
 }
 
 export function useHashRoute() {
-  const [route, setRoute] = useState<RouteKey>(() => {
+  const [state, setState] = useState<{ route: RouteKey; queryString: string }>(() => {
     if (typeof window === "undefined") {
-      return DEFAULT_ROUTE;
+      return { route: DEFAULT_ROUTE, queryString: "" };
     }
-
-    return normalizeHashRoute(window.location.hash);
+    const parsed = parseHashLocation(window.location.hash);
+    return { route: parsed.route, queryString: parsed.queryParams.toString() };
   });
 
   useEffect(() => {
@@ -40,21 +52,25 @@ export function useHashRoute() {
       return;
     }
 
-    const current = normalizeHashRoute(window.location.hash);
-    const expectedHash = routeToHash(current);
+    const parsed = parseHashLocation(window.location.hash);
+    const expectedHash = parsed.hasQuery
+      ? `${routeToHash(parsed.route)}?${parsed.queryParams.toString()}`
+      : routeToHash(parsed.route);
 
-    if (window.location.hash !== expectedHash) {
+    if (!window.location.hash || window.location.hash === "#" || window.location.hash === "#/") {
+      window.location.hash = routeToHash(parsed.route);
+    } else if (window.location.hash !== expectedHash && !parsed.hasQuery) {
       window.location.hash = expectedHash;
     } else {
-      setRoute(current);
+      setState({ route: parsed.route, queryString: parsed.queryParams.toString() });
     }
 
     const handleHashChange = () => {
-      setRoute(normalizeHashRoute(window.location.hash));
+      const next = parseHashLocation(window.location.hash);
+      setState({ route: next.route, queryString: next.queryParams.toString() });
     };
 
     window.addEventListener("hashchange", handleHashChange);
-
     return () => {
       window.removeEventListener("hashchange", handleHashChange);
     };
@@ -62,17 +78,17 @@ export function useHashRoute() {
 
   const navigate = (nextRoute: RouteKey) => {
     const nextHash = routeToHash(nextRoute);
-
     if (window.location.hash === nextHash) {
-      setRoute(nextRoute);
+      setState({ route: nextRoute, queryString: "" });
       return;
     }
-
     window.location.hash = nextHash;
   };
 
   return {
-    route,
+    route: state.route,
+    queryParams: new URLSearchParams(state.queryString),
+    queryString: state.queryString,
     navigate,
   };
 }

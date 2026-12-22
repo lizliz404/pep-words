@@ -22,7 +22,8 @@ export type RouteKey =
   | "pep-3-1"
   | "pep-3-2"
   | "docs/middle-school"
-  | "docs/primary-school";
+  | "docs/primary-school"
+  | "custom";
 
 export type Locale = "zh" | "en";
 

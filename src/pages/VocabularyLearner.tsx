@@ -6,6 +6,7 @@ import {
   HeartFilledIcon,
   HeartIcon,
   ListIcon,
+  PrinterIcon,
   QuizIcon,
   SearchIcon,
   VolumeIcon,
@@ -13,11 +14,14 @@ import {
 import FavoritesList from "@/components/FavoritesList";
 import unitSentences from "@/data/pep2024/unit-sentences.json";
 import { playExampleAudio, playUnitSentence, playWordAudio } from "@/lib/audio";
+import PrintableFlashcards from "@/components/PrintableFlashcards";
 import QuizMode from "@/components/QuizMode";
+import ShareButton from "@/components/ShareButton";
+import { buildRouteShareUrl, wordToFlashcard } from "@/lib/custom-decks";
 import { useFavorites } from "@/hooks/useFavorites";
 import { useQuiz } from "@/hooks/useQuiz";
 import type { Dictionary } from "@/i18n";
-import type { DatasetKey, QuizResult, Word } from "@/types";
+import type { DatasetKey, Locale, QuizResult, RouteKey, Word } from "@/types";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 
 type ViewMode = "list" | "cards" | "favorites" | "quiz";
@@ -42,12 +46,18 @@ interface VocabularyLearnerProps {
   dataset: DatasetKey;
   words: Word[];
   dictionary: Dictionary;
+  route?: RouteKey;
+  locale?: Locale;
+  queryParams?: URLSearchParams;
 }
 
 export default function VocabularyLearner({
   dataset,
   words,
   dictionary,
+  route,
+  locale = "zh",
+  queryParams,
 }: VocabularyLearnerProps) {
   const datasetInfo = dictionary.datasets[dataset];
   const favorites = useFavorites(dataset);
@@ -55,8 +65,19 @@ export default function VocabularyLearner({
 
   const [searchQuery, setSearchQuery] = useState("");
   const deferredSearchQuery = useDeferredValue(searchQuery);
-  const [selectedLetter, setSelectedLetter] = useState(words[0]?.letter ?? "A");
-  const [viewMode, setViewMode] = useState<ViewMode>("list");
+  const initialLetterParam = queryParams?.get("unit") || queryParams?.get("letter");
+  const initialModeParam = queryParams?.get("mode");
+  const [selectedLetter, setSelectedLetter] = useState(() => {
+    if (initialLetterParam && words.some((w) => w.letter === initialLetterParam)) {
+      return initialLetterParam;
+    }
+    return words[0]?.letter ?? "A";
+  });
+  const [viewMode, setViewMode] = useState<ViewMode>(() =>
+    initialModeParam === "cards" ? "cards" : "list",
+  );
+  const [showPrint, setShowPrint] = useState(false);
+  const touchStartXRef = useRef<number | null>(null);
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
   const [quizResult, setQuizResult] = useState<QuizResult | null>(null);
@@ -274,6 +295,26 @@ export default function VocabularyLearner({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
+          <ShareButton
+            getUrl={() =>
+              buildRouteShareUrl(route ?? dataset, {
+                [hasUnits ? "unit" : "letter"]: selectedLetter,
+                mode: viewMode === "cards" ? "cards" : undefined,
+              })
+            }
+            label={locale === "zh" ? "分享链接" : "Share Link"}
+            copiedLabel={locale === "zh" ? "已复制链接" : "Link Copied"}
+            className={secondaryButtonClass}
+          />
+          <button
+            type="button"
+            onClick={() => setShowPrint(true)}
+            disabled={filteredWords.length === 0}
+            className={secondaryButtonClass}
+          >
+            <PrinterIcon className="h-[18px] w-[18px]" />
+            <span>{locale === "zh" ? "打印双面卡" : "Print Cards"}</span>
+          </button>
           <button
             type="button"
             onClick={exportFavorites}
@@ -414,6 +455,19 @@ export default function VocabularyLearner({
                 tabIndex={0}
                 aria-label={isFlipped ? dictionary.learner.returnWord : dictionary.learner.revealMeaning}
                 onClick={() => setIsFlipped((value) => !value)}
+                onTouchStart={(event) => {
+                  touchStartXRef.current = event.touches[0]?.clientX ?? null;
+                }}
+                onTouchEnd={(event) => {
+                  const startX = touchStartXRef.current;
+                  const endX = event.changedTouches[0]?.clientX ?? null;
+                  touchStartXRef.current = null;
+                  if (startX === null || endX === null) return;
+                  const dx = endX - startX;
+                  if (Math.abs(dx) > 48) {
+                    moveCard(dx < 0 ? "next" : "prev");
+                  }
+                }}
                 onKeyDown={(event) => {
                   if (event.key === "Enter" || event.key === " ") {
                     event.preventDefault();
@@ -721,6 +775,14 @@ export default function VocabularyLearner({
       <footer className="pt-12 text-center">
         <p className="text-xs text-[#8a7f72]">{dictionary.learner.privacyNote}</p>
       </footer>
+      {showPrint ? (
+        <PrintableFlashcards
+          title={`${datasetInfo.learnerTitle} · ${selectedLetter}`}
+          cards={filteredWords.map(wordToFlashcard)}
+          locale={locale}
+          onClose={() => setShowPrint(false)}
+        />
+      ) : null}
     </div>
   );
 }

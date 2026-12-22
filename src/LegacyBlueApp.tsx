@@ -19,7 +19,7 @@ const NAVIGATION_ROUTES: RouteKey[] = [
   "docs/primary-school",
 ];
 
-const ROUTE_DATASET_MAP: Record<RouteKey, DatasetKey> = {
+const ROUTE_DATASET_MAP: Partial<Record<RouteKey, DatasetKey>> = {
   "middle-school": "middle-school",
   "primary-school": "primary-school",
   "pep-3-1": "pep-3-1",
@@ -34,7 +34,7 @@ const activeNavClass =
 const inactiveNavClass =
   "inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white/80 px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-white hover:text-slate-900";
 
-const routeIconMap: Record<RouteKey, typeof GraduationCapIcon> = {
+const routeIconMap: Partial<Record<RouteKey, typeof GraduationCapIcon>> = {
   "middle-school": GraduationCapIcon,
   "primary-school": BookIcon,
   "pep-3-1": BookIcon,
@@ -108,7 +108,7 @@ function App() {
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const dictionary = getDictionary(locale);
-  const dataset = ROUTE_DATASET_MAP[route];
+  const dataset = ROUTE_DATASET_MAP[route] ?? "middle-school";
   const isDocumentRoute = route.startsWith("docs/");
 
   useEffect(() => {
@@ -220,7 +220,7 @@ function App() {
 
             <div className="flex flex-wrap gap-2">
               {NAVIGATION_ROUTES.map((routeKey) => {
-                const Icon = routeIconMap[routeKey];
+                const Icon = routeIconMap[routeKey] ?? BookIcon;
 
                 return (
                   <button
