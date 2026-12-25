@@ -9,12 +9,13 @@ import {
 } from "@/components/Icons";
 import PrintableFlashcards from "@/components/PrintableFlashcards";
 import ShareButton from "@/components/ShareButton";
+import XiaxueCardArt from "@/components/XiaxueCardArt";
 import HeroiconsEye from "~icons/heroicons/eye";
 import HeroiconsSpeakerWave from "~icons/heroicons/speaker-wave";
 import { getDictionary, getStoredLocale } from "@/i18n";
 import { playWordAudio } from "@/lib/audio";
 import type { FlashcardItem } from "@/lib/custom-decks";
-import { drawVerbFrame, loadLookVerbs, type LookVerb } from "@/lib/look-motion";
+import { XIAXUE_LOOK_CARDS } from "@/lib/xiaxue-look-cards";
 import { secondaryButtonClass, speakerButtonClass } from "@/pages/VocabularyLearner";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -34,75 +35,30 @@ export default function ActionPairsLesson() {
   const isZh = locale === "zh";
   const dictionary = getDictionary(locale);
 
-  const [verbs, setVerbs] = useState<LookVerb[] | null>(null);
-  const [loadFailed, setLoadFailed] = useState(false);
+  const verbs = XIAXUE_LOOK_CARDS;
+
   const [mode, setMode] = useState<LessonMode>(() => {
     if (typeof window === "undefined") return "grid";
     return new URLSearchParams(window.location.search).get("mode") === "cards" ? "cards" : "grid";
   });
-  const [focusId, setFocusId] = useState<string | null>(null);
-  const [cardIndex, setCardIndex] = useState(0);
+  const [focusId, setFocusId] = useState<string | null>(() => {
+    if (typeof window === "undefined") return null;
+    const focusParam = new URLSearchParams(window.location.search).get("focus");
+    if (!focusParam) return null;
+    const matchIdx = verbs.findIndex((v) => v.word.toLowerCase() === focusParam.toLowerCase());
+    return matchIdx >= 0 ? `verb-${matchIdx}` : null;
+  });
+  const [cardIndex, setCardIndex] = useState(() => {
+    if (typeof window === "undefined") return 0;
+    const focusParam = new URLSearchParams(window.location.search).get("focus");
+    if (!focusParam) return 0;
+    const matchIdx = verbs.findIndex((v) => v.word.toLowerCase() === focusParam.toLowerCase());
+    return matchIdx >= 0 ? matchIdx : 0;
+  });
   const [isFlipped, setIsFlipped] = useState(false);
   const [showPrint, setShowPrint] = useState(false);
 
-  const cardCanvasesRef = useRef<Array<HTMLCanvasElement | null>>([]);
-  const flipCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const touchStartXRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    let alive = true;
-    loadLookVerbs()
-      .then((loaded) => {
-        if (!alive) return;
-        setVerbs(loaded);
-        const focusParam = new URLSearchParams(window.location.search).get("focus");
-        if (focusParam) {
-          const matchIdx = loaded.findIndex(
-            (v) => v.word.toLowerCase() === focusParam.toLowerCase(),
-          );
-          if (matchIdx >= 0) {
-            setFocusId(`verb-${matchIdx}`);
-            setCardIndex(matchIdx);
-          }
-        }
-      })
-      .catch(() => {
-        if (alive) setLoadFailed(true);
-      });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  // Animate grid canvases OR active flip card canvas
-  useEffect(() => {
-    if (!verbs) return;
-    let raf = 0;
-    const start = performance.now();
-    const loop = (now: number) => {
-      const elapsed = (now - start) / 1000;
-      if (mode === "grid") {
-        verbs.forEach((verb, index) => {
-          const canvas = cardCanvasesRef.current[index];
-          if (!canvas) return;
-          const duration = verb.duration || 2.1;
-          const t = (elapsed / duration + index * 0.13) % 1;
-          drawVerbFrame(canvas, verb, t);
-        });
-      } else {
-        const activeVerb = verbs[cardIndex];
-        const canvas = flipCanvasRef.current;
-        if (activeVerb && canvas) {
-          const duration = activeVerb.duration || 2.1;
-          const t = (elapsed / duration) % 1;
-          drawVerbFrame(canvas, activeVerb, t);
-        }
-      }
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [verbs, mode, cardIndex, isFlipped]);
 
   useEffect(() => {
     if (focusId === null) return;
@@ -124,24 +80,21 @@ export default function ActionPairsLesson() {
 
   const moveCard = useCallback(
     (dir: "prev" | "next") => {
-      if (!verbs) return;
       setCardIndex((idx) =>
         dir === "prev" ? Math.max(0, idx - 1) : Math.min(verbs.length - 1, idx + 1),
       );
       setIsFlipped(false);
     },
-    [verbs],
+    [verbs.length],
   );
 
   // Keyboard shortcuts in flip-card mode
   useEffect(() => {
-    if (mode !== "cards" || !verbs || showPrint) return;
+    if (mode !== "cards" || showPrint) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "ArrowLeft") {
-        event.preventDefault();
         moveCard("prev");
       } else if (event.key === "ArrowRight") {
-        event.preventDefault();
         moveCard("next");
       } else if (event.key === " ") {
         event.preventDefault();
@@ -150,14 +103,13 @@ export default function ActionPairsLesson() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [mode, verbs, showPrint, moveCard]);
+  }, [mode, showPrint, moveCard]);
 
   const toggleFocus = useCallback((id: string) => {
     setFocusId((current) => (current === id ? null : id));
   }, []);
 
   const printableCards: FlashcardItem[] = useMemo(() => {
-    if (!verbs) return [];
     const list: FlashcardItem[] = verbs.map((verb, idx) => ({
       id: `look-${idx + 1}`,
       word: verb.word,
@@ -174,7 +126,7 @@ export default function ActionPairsLesson() {
     url.search = "";
     if (mode === "cards") {
       url.searchParams.set("mode", "cards");
-    } else if (focusId && verbs) {
+    } else if (focusId) {
       const idx = Number(focusId.replace("verb-", ""));
       if (!Number.isNaN(idx) && verbs[idx]) {
         url.searchParams.set("focus", verbs[idx].word);
@@ -183,7 +135,7 @@ export default function ActionPairsLesson() {
     return url.toString();
   };
 
-  const activeVerb = verbs?.[cardIndex] ?? null;
+  const activeVerb = verbs[cardIndex] ?? verbs[0];
 
   return (
     <div className="min-h-screen">
@@ -242,7 +194,7 @@ export default function ActionPairsLesson() {
               {isZh ? "短语小课堂" : "Phrase Studio"}
             </h1>
             <p className="mt-1 text-sm font-semibold text-[#6c6258]">
-              {isZh ? "look · 看的短语（12 张动态卡）" : "look · 12 Animated Phrase Cards"}
+              {isZh ? "look · 看的短语（12 张手绘风动态卡）" : "look · 12 Illustrated Phrase Cards"}
             </p>
             <p className="mt-1.5 text-sm leading-6 text-[#6c6258]">
               {mode === "grid"
@@ -295,7 +247,6 @@ export default function ActionPairsLesson() {
 
             <button
               type="button"
-              disabled={!verbs}
               onClick={() => setShowPrint(true)}
               className={secondaryButtonClass}
             >
@@ -305,11 +256,7 @@ export default function ActionPairsLesson() {
           </div>
         </div>
 
-        {loadFailed ? (
-          <section className="rounded-[1.5rem] border border-[#d6cbbb] bg-[#f8f2e7]/92 p-6 text-sm leading-7 text-[#6c6258]">
-            {isZh ? "动画暂时加载失败，请刷新页面再试。" : "Failed to load animations. Please refresh."}
-          </section>
-        ) : mode === "cards" && activeVerb && verbs ? (
+        {mode === "cards" && activeVerb ? (
           <section className="mx-auto max-w-2xl space-y-5">
             <div
               role="button"
@@ -336,11 +283,7 @@ export default function ActionPairsLesson() {
               }}
               className="overflow-hidden rounded-[2rem] border border-[#d6cbbb] bg-[#fffdf8] shadow-[0_28px_60px_-42px_rgba(49,42,34,0.48)] transition select-none hover:border-[#b8a893]"
             >
-              <canvas
-                ref={flipCanvasRef}
-                className="block aspect-[4/3] w-full bg-[#fffdf5]"
-                aria-hidden="true"
-              />
+              <XiaxueCardArt card={activeVerb} className="bg-[#fffdf5]" />
               <div className="border-t border-[#ece2d2] px-6 py-6 text-center">
                 {!isFlipped ? (
                   <div className="space-y-1.5">
@@ -411,9 +354,9 @@ export default function ActionPairsLesson() {
         ) : (
           <>
             <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3" aria-label="look 短语列表">
-              {(verbs ?? Array.from({ length: 12 }, () => null)).map((verb, index) => (
+              {verbs.map((verb, index) => (
                 <li
-                  key={`${verb?.word ?? "loading"}-${index}`}
+                  key={verb.id}
                   data-focus-card={focusId === `verb-${index}` ? "focused" : undefined}
                   className={`overflow-hidden rounded-[1.25rem] bg-[#f8f2e7]/92 transition ${
                     focusId === `verb-${index}`
@@ -424,44 +367,36 @@ export default function ActionPairsLesson() {
                   <button
                     type="button"
                     onClick={() => toggleFocus(`verb-${index}`)}
-                    disabled={!verb}
                     aria-pressed={focusId === `verb-${index}`}
-                    className="block w-full cursor-pointer disabled:cursor-wait"
-                    aria-label={verb ? `${focusId === `verb-${index}` ? "取消聚焦" : "聚焦看"} ${verb.word}` : "加载中"}
+                    className="block w-full cursor-pointer"
+                    aria-label={`${focusId === `verb-${index}` ? "取消聚焦" : "聚焦看"} ${verb.word}`}
                   >
-                    <canvas
-                      ref={(node) => {
-                        cardCanvasesRef.current[index] = node;
-                      }}
-                      className="block aspect-[4/3] w-full bg-[#fffdf5]"
-                      aria-hidden="true"
-                    />
+                    <XiaxueCardArt card={verb} className="bg-[#fffdf5]" />
                   </button>
                   <div
-                    className={`px-3 py-3 sm:px-4 ${verb ? "cursor-pointer" : ""}`}
-                    onClick={verb ? () => toggleFocus(`verb-${index}`) : undefined}
+                    className="cursor-pointer px-3 py-3 sm:px-4"
+                    onClick={() => toggleFocus(`verb-${index}`)}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="text-base font-semibold leading-6 text-[#241f1a] sm:text-lg">
-                          {verb?.word ?? "…"}
+                          {verb.word}
                         </p>
-                        {verb?.ipa ? (
+                        {verb.ipa ? (
                           <p className="text-xs leading-5 text-[#8a7f72]">{verb.ipa}</p>
                         ) : null}
-                        {verb?.zh ? (
+                        {verb.zh ? (
                           <p className="mt-0.5 text-sm leading-6 text-[#6c6258]">{verb.zh}</p>
                         ) : null}
                       </div>
                       <button
                         type="button"
-                        disabled={!verb}
                         onClick={(event) => {
                           event.stopPropagation();
-                          if (verb) playWordAudio(verb.word);
+                          playWordAudio(verb.word);
                         }}
-                        className={`${speakerButtonClass} shrink-0 disabled:opacity-40`}
-                        aria-label={verb ? `朗读 ${verb.word}` : "朗读"}
+                        className={`${speakerButtonClass} shrink-0`}
+                        aria-label={`朗读 ${verb.word}`}
                       >
                         <HeroiconsSpeakerWave className="h-5 w-5" />
                       </button>
