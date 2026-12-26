@@ -131,10 +131,13 @@ export function buildGetUpSvg(): string {
           rx: 43,
           ry: 36,
           mood: "serene-closed",
+          eyeStyle: "serene-closed",
+          closedVariant: "feathered-3",
+          lashColor: "#634328",
           mouth: "serene-smile",
           turnX: 2,
         })}
-        ${sculptedCreamBangs(p, 0, -4, 0.98, `${p}-cream-hair`, "fluffy")}
+        ${sculptedCreamBangs(p, 0, -4, 0.98, `${p}-hair-butter`, "wispy-buns")}
         <path d="M -48 -14 C -34 -38, 26 -40, 46 -16 C 36 -26, 16 -30, -2 -28 C -22 -26, -38 -22, -48 -14 Z"
               fill="url(#${p}-cloud)" opacity="0.92" />
       </g>
@@ -205,7 +208,7 @@ export function buildGetOnSvg(): string {
     <g transform="translate(148, 133)" class="xx-breathe" style="transform-origin: 0px 80px;">
       <!-- Sweeping floppy cream hair lock behind left shoulder -->
       <path d="M -28 -26 C -54 -14, -70 10, -60 36 C -52 50, -30 48, -22 30 C -16 14, -16 -6, -28 -26 Z"
-            fill="url(#${p}-cream-hair-back)" filter="url(#${p}-ao-sm)" />
+            fill="url(#${p}-hair-caramel-back)" filter="url(#${p}-ao-sm)" />
 
       <!-- Back pushing-off leg (planted on platform) -->
       <g transform="translate(-14, 62) rotate(10)" filter="url(#${p}-ao-sm)">
@@ -247,7 +250,7 @@ export function buildGetOnSvg(): string {
 
       <!-- MONUMENTAL SCULPTED HEAD + TILTED CARAMEL BERET -->
       <g transform="translate(-2, -36) rotate(4)" filter="url(#${p}-ao-sm)">
-        <ellipse cx="0" cy="-10" rx="48" ry="44" fill="url(#${p}-cream-hair)" />
+        <ellipse cx="0" cy="-10" rx="48" ry="44" fill="url(#${p}-hair-caramel)" />
 
         ${sculptedFace({
           p,
@@ -256,15 +259,17 @@ export function buildGetOnSvg(): string {
           rx: 44,
           ry: 36,
           mood: "side-right",
-          irisDeep: "#7A4618",
-          irisMid: "#C9853B",
-          irisGlow: "#FFE6A8",
-          sparkle: "star4",
+          eyeStyle: "round-doe",
+          lashColor: "#4E2E1D",
+          irisDeep: "#8F4F12",
+          irisMid: "#E29B34",
+          irisGlow: "#FFF0AE",
+          sparkle: "pearl-duo",
           mouth: "serene-smile",
           turnX: 4,
         })}
 
-        ${sculptedCreamBangs(p, 0, -4, 1.0, `${p}-cream-hair`, "classic")}
+        ${sculptedCreamBangs(p, 0, -4, 1.0, `${p}-hair-caramel`, "bob-curve")}
 
         <!-- Plump sculpted caramel beret tilted rakishly -->
         <g transform="translate(-6, -42) rotate(-12)" filter="url(#${p}-ao-sm)">
@@ -318,7 +323,7 @@ export function buildGetOffSvg(): string {
     <!-- HERO FIGURINE: Dynamic 3/4 Mid-Leap OFF step into water splash (nudged +7px down for top breathing room) -->
     <g transform="translate(194, 127) scale(0.96)" class="xx-float" style="transform-origin: 0px 84px;">
       <path d="M 30 -26 C 56 -14, 72 12, 62 38 C 54 52, 32 50, 24 32 C 18 16, 18 -4, 30 -26 Z"
-            fill="url(#${p}-cream-hair-back)" filter="url(#${p}-ao-sm)" />
+            fill="url(#${p}-hair-milktea-back)" filter="url(#${p}-ao-sm)" />
 
       <!-- Back leg kicked energetically backward off the step -->
       <g transform="translate(-30, 56) rotate(32)" filter="url(#${p}-ao-sm)">
@@ -367,7 +372,7 @@ export function buildGetOffSvg(): string {
       <!-- MONUMENTAL SCULPTED HEAD + DRAMATIC SWOOPING LOTUS-LEAF HAT -->
       <g transform="translate(-4, -36) rotate(-4)" filter="url(#${p}-ao-sm)">
         <path d="M -68 -24 C -46 -6, 36 -4, 68 -8 C 52 8, -42 10, -68 -24 Z" fill="url(#${p}-leaf-in)" />
-        <ellipse cx="0" cy="-10" rx="48" ry="44" fill="url(#${p}-cream-hair)" />
+        <ellipse cx="0" cy="-10" rx="48" ry="44" fill="url(#${p}-hair-milktea)" />
 
         ${sculptedFace({
           p,
@@ -376,14 +381,16 @@ export function buildGetOffSvg(): string {
           rx: 44,
           ry: 37,
           mood: "sparkle",
-          irisDeep: "#155EC9",
-          irisMid: "#52B6FF",
-          irisGlow: "#D6F7FF",
+          eyeStyle: "round-doe",
+          lashColor: "#4F3628",
+          irisDeep: "#1F6B4A",
+          irisMid: "#52B87A",
+          irisGlow: "#D2FFE0",
           sparkle: "star4",
           mouth: "soft-pout",
           turnX: -2,
         })}
-        ${sculptedCreamBangs(p, 0, -4, 1.0, `${p}-cream-hair`, "classic")}
+        ${sculptedCreamBangs(p, 0, -4, 1.0, `${p}-hair-milktea`, "side-sweep")}
 
         <g filter="url(#${p}-ao-sm)">
           <path d="M -72 -38
@@ -500,10 +507,13 @@ export function buildGetInSvg(): string {
           rx: 40,
           ry: 32,
           mood: "serene-closed",
+            eyeStyle: "serene-closed",
+            closedVariant: "soft-arc",
+            lashColor: "#4B3B48",
           mouth: "tiny-dot",
           turnX: -4,
         })}
-        ${sculptedCreamBangs(p, -4, -1, 0.92, `${p}-snow`, "fluffy")}
+        ${sculptedCreamBangs(p, -4, -1, 0.92, `${p}-cream-hair`, "fluffy")}
 
         <g filter="url(#${p}-ao-sm)">
           <ellipse cx="-26" cy="-24" rx="25" ry="19" fill="url(#${p}-snow)" />
@@ -567,7 +577,7 @@ export function buildGetOutSvg(): string {
     <g transform="translate(178, 114)" class="xx-float" style="transform-origin: 0px 80px;">
       <!-- Sweeping cream hair tail behind left shoulder -->
       <path d="M -30 -24 C -58 -14, -76 8, -66 34 C -58 46, -34 44, -24 26 Z"
-            fill="url(#${p}-cream-hair-back)" filter="url(#${p}-ao-sm)" />
+            fill="url(#${p}-hair-sakura-back)" filter="url(#${p}-ao-sm)" />
 
       <!-- Torso emerging from inside the amber jar -->
       <g filter="url(#${p}-ao-sm)">
@@ -586,7 +596,7 @@ export function buildGetOutSvg(): string {
       <!-- MONUMENTAL SCULPTED HEAD + TINY HONEY CROWN -->
       <g transform="translate(0, -34) rotate(-3)" filter="url(#${p}-ao-sm)">
         <path d="M -54 -6 C -58 -52, -22 -72, 10 -68 C 46 -64, 58 -32, 50 6 C 42 22, -46 22, -54 -6 Z"
-              fill="url(#${p}-cream-hair)" />
+              fill="url(#${p}-hair-sakura)" />
 
         ${sculptedFace({
           p,
@@ -595,15 +605,17 @@ export function buildGetOutSvg(): string {
           rx: 44,
           ry: 36,
           mood: "wink-right",
-          irisDeep: "#8E4B10",
-          irisMid: "#E5982E",
-          irisGlow: "#FFF2B2",
+          eyeStyle: "playful-wink",
+          lashColor: "#5C3942",
+          irisDeep: "#96500E",
+          irisMid: "#EE9E2C",
+          irisGlow: "#FFF4B8",
           sparkle: "star4",
           mouth: "serene-smile",
           turnX: 2,
         })}
 
-        ${sculptedCreamBangs(p, 0, -4, 1.02, `${p}-cream-hair`, "parted")}
+        ${sculptedCreamBangs(p, 0, -4, 1.02, `${p}-hair-sakura`, "side-sweep")}
 
         <!-- Cute miniature honey-gold crown perched on hair dome -->
         <g transform="translate(-14, -58) rotate(-14)" filter="url(#${p}-ao-sm)">
@@ -723,7 +735,7 @@ export function buildGetToSvg(): string {
       <!-- MONUMENTAL SCULPTED HEAD + RIBBED SAILOR KNIT BEANIE -->
       <g transform="translate(-4, -36) rotate(3)" filter="url(#${p}-ao-sm)">
         <path d="M -52 -6 C -54 -52, -20 -68, 12 -64 C 46 -60, 56 -30, 48 8 C 38 22, -44 22, -52 -6 Z"
-              fill="url(#${p}-cream-hair)" />
+              fill="url(#${p}-hair-mistblue)" />
 
         ${sculptedFace({
           p,
@@ -732,6 +744,8 @@ export function buildGetToSvg(): string {
           rx: 43,
           ry: 36,
           mood: "side-right",
+          eyeStyle: "almond-wing",
+          lashColor: "#394256",
           irisDeep: "#144DA6",
           irisMid: "#47A2EE",
           irisGlow: "#C8F3FF",
@@ -739,7 +753,7 @@ export function buildGetToSvg(): string {
           mouth: "serene-smile",
           turnX: 4,
         })}
-        ${sculptedCreamBangs(p, 0, -4, 0.98, `${p}-cream-hair`, "fluffy")}
+        ${sculptedCreamBangs(p, 0, -4, 0.98, `${p}-hair-mistblue`, "spiky-tuft")}
 
         <!-- Sculpted dusty-navy sailor beanie with chunky folded cuff -->
         <g transform="translate(0, -34)" filter="url(#${p}-ao-sm)">
@@ -838,7 +852,7 @@ export function buildGetBackSvg(): string {
       <!-- MONUMENTAL SCULPTED HEAD + OATMEAL AVIATOR CAP & BRASS GOGGLES -->
       <g transform="translate(-4, -36) rotate(4)" filter="url(#${p}-ao-sm)">
         <!-- Sweeping floppy cream hair lock right -->
-        <path d="M 32 -22 C 56 -6, 68 20, 56 44 C 46 54, 28 48, 22 30 Z" fill="url(#${p}-cream-hair-back)" />
+        <path d="M 32 -22 C 56 -6, 68 20, 56 44 C 46 54, 28 48, 22 30 Z" fill="url(#${p}-hair-espresso-back)" />
         <!-- Plump sculpted oatmeal aviator hood dome -->
         <path d="M -54 -4 C -56 -50, -20 -68, 14 -62 C 48 -56, 58 -22, 50 14 C 38 26, -38 26, -54 -4 Z"
               fill="url(#${p}-hood)" />
@@ -850,14 +864,16 @@ export function buildGetBackSvg(): string {
           rx: 42,
           ry: 35,
           mood: "side-right",
-          irisDeep: "#6E4218",
-          irisMid: "#C98C3C",
-          irisGlow: "#FFF0AE",
-          sparkle: "star4",
+          eyeStyle: "calm-straight",
+          lashColor: "#3D261B",
+          irisDeep: "#5C3416",
+          irisMid: "#A86B38",
+          irisGlow: "#F3D19C",
+          sparkle: "diamond",
           mouth: "serene-smile",
           turnX: 4,
         })}
-        ${sculptedCreamBangs(p, 0, -2, 0.96, `${p}-cream-hair`, "classic")}
+        ${sculptedCreamBangs(p, 0, -2, 0.96, `${p}-hair-espresso`, "spiky-tuft")}
 
         <!-- Sculpted Brushed-Brass Aviator Goggles perched on hood forehead -->
         <g transform="translate(2, -38) rotate(-4)" filter="url(#${p}-ao-sm)">
@@ -939,17 +955,19 @@ export function buildGetDownSvg(): string {
           cy: 12,
           rx: 43,
           ry: 35,
-          mood: "wink-left",
-          irisDeep: "#4E7828",
-          irisMid: "#8EC258",
-          irisGlow: "#E8FFBF",
-          sparkle: "star4",
+          mood: "dreamy",
+          eyeStyle: "sleepy-droop",
+          lashColor: "#4F3728",
+          irisDeep: "#2D6B2A",
+          irisMid: "#77BD54",
+          irisGlow: "#E2FFC2",
+          sparkle: "pearl-duo",
           mouth: "soft-pout",
           turnX: 2,
         })}
 
         <!-- Solid cream-curl bangs -->
-        ${sculptedCreamBangs(p, 0, -2, 0.98, `${p}-cream-hair`, "fluffy")}
+        ${sculptedCreamBangs(p, 0, -2, 0.98, `${p}-hair-milktea`, "bob-curve")}
 
         <!-- GIANT SCULPTED MUTED-CORAL POLKA-DOT MUSHROOM CAP HOOD -->
         <g filter="url(#${p}-ao)">
@@ -1018,11 +1036,13 @@ export function buildGetTogetherSvg(): string {
           cy: 10,
           rx: 42,
           ry: 35,
-          mood: "serene-closed",
+          mood: "happy-crescent",
+          eyeStyle: "happy-crescent",
+          lashColor: "#50394E",
           mouth: "serene-smile",
           turnX: 4,
         })}
-        ${sculptedCreamBangs(p, 2, -2, 0.96, `${p}-cream-hair`, "fluffy")}
+        ${sculptedCreamBangs(p, 2, -2, 0.96, `${p}-cream-hair`, "wispy-buns")}
       </g>
     </g>
 
@@ -1039,7 +1059,7 @@ export function buildGetTogetherSvg(): string {
       </g>
       <g transform="translate(2, -36) rotate(-5)" filter="url(#${p}-ao-sm)">
         <path d="M -52 -6 C -56 -52, -22 -70, 10 -66 C 46 -62, 58 -30, 50 8 C 40 24, -44 24, -52 -6 Z"
-              fill="url(#${p}-cream-hair)" />
+              fill="url(#${p}-hair-butter)" />
         ${sculptedFace({
           p,
           cx: -2,
@@ -1047,14 +1067,16 @@ export function buildGetTogetherSvg(): string {
           rx: 43,
           ry: 36,
           mood: "side-left",
-          irisDeep: "#B56E1A",
-          irisMid: "#F2B83C",
-          irisGlow: "#FFF8C2",
+          eyeStyle: "almond-wing",
+          lashColor: "#5C3536",
+          irisDeep: "#B54648",
+          irisMid: "#F28B82",
+          irisGlow: "#FFE0D6",
           sparkle: "heart",
           mouth: "serene-smile",
           turnX: -4,
         })}
-        ${sculptedCreamBangs(p, -2, -2, 0.98, `${p}-cream-hair`, "classic")}
+        ${sculptedCreamBangs(p, -2, -2, 0.98, `${p}-hair-butter`, "classic")}
         <!-- Plump sculpted dusty-rose ribbon bow -->
         <g transform="translate(-8, -60) rotate(-10)" filter="url(#${p}-ao-sm)">
           <ellipse cx="-20" cy="0" rx="18" ry="13" transform="rotate(-14 -20 0)" fill="url(#${p}-rose)" />
@@ -1142,18 +1164,20 @@ export function buildGetAlongSvg(): string {
           <circle cx="-30" cy="-42" r="24" fill="url(#${p}-yellow)" />
           <circle cx="8" cy="-54" r="26" fill="url(#${p}-yellow)" />
           <circle cx="40" cy="-26" r="24" fill="url(#${p}-yellow)" />
-          <ellipse cx="0" cy="-10" rx="46" ry="42" fill="url(#${p}-cream-hair)" />
+          <ellipse cx="0" cy="-10" rx="46" ry="42" fill="url(#${p}-hair-caramel)" />
           ${sculptedFace({
             p,
             cx: 2,
             cy: 8,
             rx: 42,
             ry: 35,
-            mood: "serene-closed",
+            mood: "happy-crescent",
+            eyeStyle: "happy-crescent",
+            lashColor: "#53321F",
             mouth: "serene-smile",
             turnX: 4,
           })}
-          ${sculptedCreamBangs(p, 2, -4, 0.96, `${p}-cream-hair`, "classic")}
+          ${sculptedCreamBangs(p, 2, -4, 0.96, `${p}-hair-caramel`, "bob-curve")}
         </g>
       </g>
 
@@ -1166,7 +1190,7 @@ export function buildGetAlongSvg(): string {
           <path d="M -18 22 C -34 20, -46 28, -44 38 C -40 46, -24 44, -16 34 Z" fill="url(#${p}-skin)" />
         </g>
         <g transform="translate(0, -34) rotate(-4)" filter="url(#${p}-ao-sm)">
-          <ellipse cx="0" cy="-10" rx="46" ry="42" fill="url(#${p}-cream-hair)" />
+          <ellipse cx="0" cy="-10" rx="46" ry="42" fill="url(#${p}-hair-mistblue)" />
           ${sculptedFace({
             p,
             cx: -2,
@@ -1174,14 +1198,16 @@ export function buildGetAlongSvg(): string {
             rx: 42,
             ry: 35,
             mood: "wink-left",
-            irisDeep: "#1C64B8",
-            irisMid: "#5CB8F8",
-            irisGlow: "#D2F6FF",
+            eyeStyle: "playful-wink",
+            lashColor: "#423759",
+            irisDeep: "#56308A",
+            irisMid: "#9F6CE0",
+            irisGlow: "#EBDCFF",
             sparkle: "heart",
             mouth: "serene-smile",
             turnX: -4,
           })}
-          ${sculptedCreamBangs(p, -2, -4, 0.96, `${p}-cream-hair`, "fluffy")}
+          ${sculptedCreamBangs(p, -2, -4, 0.96, `${p}-hair-mistblue`, "spiky-tuft")}
           <!-- Soft powder-blue knit beanie -->
           <path d="M -44 -20 C -44 -56, -16 -72, 2 -72 C 20 -72, 44 -56, 44 -20 Z" fill="url(#${p}-blue)" />
           <rect x="-48" y="-26" width="96" height="16" rx="8" fill="url(#${p}-blue)" />
@@ -1235,7 +1261,7 @@ export function buildGetOverSvg(): string {
     <g transform="translate(178, 102) rotate(-7) scale(0.83)" class="xx-float" style="transform-origin: 0px 60px;">
       <!-- Sweeping cream hair tail streaming back in the wind -->
       <path d="M -32 -22 C -64 -16, -86 2, -82 28 C -74 42, -46 38, -32 22 Z"
-            fill="url(#${p}-cream-hair-back)" filter="url(#${p}-ao-sm)" />
+            fill="url(#${p}-hair-sakura-back)" filter="url(#${p}-ao-sm)" />
 
       <!-- Translucent Frosted-Lilac Skateboard Deck + Mint Wheels -->
       <g transform="translate(0, 76) rotate(4)" filter="url(#${p}-ao-sm)">
@@ -1268,22 +1294,24 @@ export function buildGetOverSvg(): string {
 
       <!-- MONUMENTAL SCULPTED HEAD + STREET VISOR CAP -->
       <g transform="translate(0, -34) rotate(4)" filter="url(#${p}-ao-sm)">
-        <ellipse cx="0" cy="-10" rx="48" ry="44" fill="url(#${p}-cream-hair)" />
+        <ellipse cx="0" cy="-10" rx="48" ry="44" fill="url(#${p}-hair-sakura)" />
         ${sculptedFace({
           p,
           cx: 0,
           cy: 8,
           rx: 44,
           ry: 36,
-          mood: "wink-right",
-          irisDeep: "#1B5CC8",
-          irisMid: "#57B8FF",
-          irisGlow: "#D4F7FF",
-          sparkle: "star4",
+          mood: "side-right",
+          eyeStyle: "calm-straight",
+          lashColor: "#463158",
+          irisDeep: "#4E2D8C",
+          irisMid: "#9266E3",
+          irisGlow: "#E6D8FF",
+          sparkle: "diamond",
           mouth: "serene-smile",
           turnX: 3,
         })}
-        ${sculptedCreamBangs(p, 0, -4, 1.0, `${p}-cream-hair`, "classic")}
+        ${sculptedCreamBangs(p, 0, -4, 1.0, `${p}-hair-sakura`, "side-sweep")}
 
         <!-- Sculpted Frosted-Mint & Cream Street Visor Cap -->
         <g transform="translate(0, -38) rotate(-6)" filter="url(#${p}-ao-sm)">
@@ -1393,9 +1421,11 @@ export function buildGetLostSvg(): string {
           rx: 46,
           ry: 38,
           mood: "side-right",
-          irisDeep: "#124EB2",
-          irisMid: "#43A4F5",
-          irisGlow: "#CAF4FF",
+          eyeStyle: "sleepy-droop",
+          lashColor: "#3B3C56",
+          irisDeep: "#2A3E78",
+          irisMid: "#6482C4",
+          irisGlow: "#D8E6FF",
           sparkle: "cross",
           mouth: "tiny-dot",
           turnX: 4,

@@ -1,20 +1,19 @@
 /* ============================================================================
-   Sumi-Inspired Blind-Box Humanoid Art-Toy SVG Engine (v3.2 — Studio Sculpt)
+   Original Blind-Box Humanoid Art-Toy SVG Engine (v4.0 — Original Studio Cast)
    Zero external raster assets · Zero WebGL · 100% procedural SVG + CSS
 
-   Authentic Studio Collectible Vinyl DNA (calibrated side-by-side with Sumi):
+   Core Studio Collectible Vinyl DNA (V3 Sculpted Craft + V4 Original Diversity):
    1. Seamless warm-ivory studio cyclorama + glossy tabletop with soft mirror
       reflection & upper-left directional key-light shadow
-   2. True 1:1.8 monumental sculptural proportion (figurine fills 78–84% height),
+   2. True 1:1.8 monumental sculptural proportion (figurine fills 76–84% height),
       plump tapered vinyl limbs, ZERO stick-figure geometry, ZERO black outlines
-   3. Signature sculpted face: BIG low-set almond cat-eyes whose top lashes
-      are grazed by thick sculpted marshmallow bangs, upper-lid shadow,
-      gemstone gradient irises with star/cross/heart catchlights, airbrushed
-      coral-peach subsurface blush, tiny delicate mouth
-   4. Solid overlapping 3D volumetric cream-curl pillows (zero hollow loops)
-      casting real blurred AO shadows onto the forehead & cheek mounds
-   5. Rich 4-stop studio matte PVC shading (bright softbox key -> midtone ->
-      deep velvety core shadow -> warm tabletop bounce rim)
+   3. 7 distinct studio eye + lash architectures (almond-wing, round-doe,
+      sleepy-droop, happy-crescent, playful-wink, calm-straight, serene-closed)
+      paired with gemstone iris palettes & 6 catchlight motifs
+   4. 7 curated 4-stop studio matte PVC hair materials + 6 solid overlapping
+      3D sculpted bang silhouettes (zero flat cutouts, zero hollow loops)
+   5. Rich 4-stop studio matte PVC shading + translucent resin specular arcs,
+      colored tabletop caustics, and optional feTurbulence flocked micro-grain
    ============================================================================ */
 
 let toyUid = 0;
@@ -54,18 +53,95 @@ export function toySharedDefs(p: string): string {
         <stop offset="100%" stop-color="#CE8167" />
       </radialGradient>
 
-      <!-- Signature Sumi creamy-ivory matte vinyl hair (deeper velvety shadow for 3D clay pop) -->
+      <!-- 1. Oatmeal Cream matte vinyl hair -->
       <radialGradient id="${p}-cream-hair" cx="30%" cy="22%" r="78%">
         <stop offset="0%" stop-color="#FFFFFF" />
         <stop offset="44%" stop-color="#F6F1EA" />
         <stop offset="84%" stop-color="#D2C8BC" />
         <stop offset="100%" stop-color="#E4DCD2" />
       </radialGradient>
-      <!-- Slightly shadowed back hair locks -->
       <radialGradient id="${p}-cream-hair-back" cx="34%" cy="24%" r="78%">
         <stop offset="0%" stop-color="#F1EBE2" />
         <stop offset="54%" stop-color="#D3C8BB" />
         <stop offset="100%" stop-color="#BDB1A2" />
+      </radialGradient>
+
+      <!-- 2. Warm Caramel Brown matte vinyl hair -->
+      <radialGradient id="${p}-hair-caramel" cx="30%" cy="22%" r="78%">
+        <stop offset="0%" stop-color="#F2D1AE" />
+        <stop offset="44%" stop-color="#C88D5B" />
+        <stop offset="84%" stop-color="#804E2C" />
+        <stop offset="100%" stop-color="#AA7248" />
+      </radialGradient>
+      <radialGradient id="${p}-hair-caramel-back" cx="34%" cy="24%" r="78%">
+        <stop offset="0%" stop-color="#C99162" />
+        <stop offset="54%" stop-color="#8E5935" />
+        <stop offset="100%" stop-color="#6B3E21" />
+      </radialGradient>
+
+      <!-- 3. Roasted Milk Tea matte vinyl hair -->
+      <radialGradient id="${p}-hair-milktea" cx="30%" cy="22%" r="78%">
+        <stop offset="0%" stop-color="#FBF2E6" />
+        <stop offset="44%" stop-color="#DEC4A7" />
+        <stop offset="84%" stop-color="#A8896B" />
+        <stop offset="100%" stop-color="#C8AA8C" />
+      </radialGradient>
+      <radialGradient id="${p}-hair-milktea-back" cx="34%" cy="24%" r="78%">
+        <stop offset="0%" stop-color="#DCC2A6" />
+        <stop offset="54%" stop-color="#AC8D6F" />
+        <stop offset="100%" stop-color="#8D6E52" />
+      </radialGradient>
+
+      <!-- 4. Smoky Mist Blue matte vinyl hair -->
+      <radialGradient id="${p}-hair-mistblue" cx="30%" cy="22%" r="78%">
+        <stop offset="0%" stop-color="#F2F7FB" />
+        <stop offset="44%" stop-color="#C0D1DE" />
+        <stop offset="84%" stop-color="#7E97AC" />
+        <stop offset="100%" stop-color="#A2B8CA" />
+      </radialGradient>
+      <radialGradient id="${p}-hair-mistblue-back" cx="34%" cy="24%" r="78%">
+        <stop offset="0%" stop-color="#C1D2DF" />
+        <stop offset="54%" stop-color="#89A1B5" />
+        <stop offset="100%" stop-color="#6A8296" />
+      </radialGradient>
+
+      <!-- 5. Blush Sakura Cream matte vinyl hair -->
+      <radialGradient id="${p}-hair-sakura" cx="30%" cy="22%" r="78%">
+        <stop offset="0%" stop-color="#FFF8FA" />
+        <stop offset="44%" stop-color="#F6D8E0" />
+        <stop offset="84%" stop-color="#CB9BA9" />
+        <stop offset="100%" stop-color="#E2BAC5" />
+      </radialGradient>
+      <radialGradient id="${p}-hair-sakura-back" cx="34%" cy="24%" r="78%">
+        <stop offset="0%" stop-color="#F0CED8" />
+        <stop offset="54%" stop-color="#CB9CA9" />
+        <stop offset="100%" stop-color="#AE7D8B" />
+      </radialGradient>
+
+      <!-- 6. Butter Blonde matte vinyl hair -->
+      <radialGradient id="${p}-hair-butter" cx="30%" cy="22%" r="78%">
+        <stop offset="0%" stop-color="#FFFDF0" />
+        <stop offset="44%" stop-color="#F4DEA0" />
+        <stop offset="84%" stop-color="#C8A556" />
+        <stop offset="100%" stop-color="#E2C378" />
+      </radialGradient>
+      <radialGradient id="${p}-hair-butter-back" cx="34%" cy="24%" r="78%">
+        <stop offset="0%" stop-color="#EED693" />
+        <stop offset="54%" stop-color="#C9A658" />
+        <stop offset="100%" stop-color="#AA873D" />
+      </radialGradient>
+
+      <!-- 7. Soft Cocoa Espresso matte vinyl hair -->
+      <radialGradient id="${p}-hair-espresso" cx="30%" cy="22%" r="78%">
+        <stop offset="0%" stop-color="#D9BBA5" />
+        <stop offset="44%" stop-color="#91664C" />
+        <stop offset="84%" stop-color="#523424" />
+        <stop offset="100%" stop-color="#764F3A" />
+      </radialGradient>
+      <radialGradient id="${p}-hair-espresso-back" cx="34%" cy="24%" r="78%">
+        <stop offset="0%" stop-color="#946950" />
+        <stop offset="54%" stop-color="#613F2D" />
+        <stop offset="100%" stop-color="#45291C" />
       </radialGradient>
 
       <!-- Airbrushed coral-peach vinyl blush -->
@@ -246,13 +322,29 @@ export function toySparkle(
 export type FigurineEyeMood =
   | "dreamy"
   | "serene-closed"
+  | "happy-crescent"
   | "wink-right"
   | "wink-left"
   | "side-left"
   | "side-right"
   | "sparkle";
 
-export type IrisSparkleKind = "star4" | "cross" | "heart" | "twin";
+export type FigurineEyeStyle =
+  | "almond-wing"
+  | "round-doe"
+  | "sleepy-droop"
+  | "happy-crescent"
+  | "playful-wink"
+  | "calm-straight"
+  | "serene-closed";
+
+export type IrisSparkleKind =
+  | "star4"
+  | "cross"
+  | "heart"
+  | "twin"
+  | "diamond"
+  | "pearl-duo";
 
 export interface SculptedFaceOptions {
   p: string;
@@ -261,6 +353,9 @@ export interface SculptedFaceOptions {
   rx?: number;
   ry?: number;
   mood: FigurineEyeMood;
+  eyeStyle?: FigurineEyeStyle;
+  closedVariant?: "soft-arc" | "feathered-3";
+  lashColor?: string;
   irisDeep?: string;
   irisMid?: string;
   irisGlow?: string;
@@ -270,12 +365,49 @@ export interface SculptedFaceOptions {
   bangsShadow?: boolean;
 }
 
-/**
- * Large, luminous Sumi-grade almond cat-eye (~24px wide x 18px tall!)
- * with upper eyelid cast shadow, huge gemstone iris, signature star/cross/heart
- * catchlight, and bold tapering warm dark-brown winged lash.
- */
-function renderSumiAlmondEye(
+function renderCatchlight(ix: number, iy: number, sparkle: IrisSparkleKind): string {
+  if (sparkle === "star4") {
+    return `
+      <path d="M ${ix + 0.4} ${iy - 5.2} Q ${ix + 0.4} ${iy - 0.3} ${ix + 5.0} ${iy - 0.3} Q ${ix + 0.4} ${iy - 0.3} ${ix + 0.4} ${iy + 4.6} Q ${ix + 0.4} ${iy - 0.3} ${ix - 4.2} ${iy - 0.3} Q ${ix + 0.4} ${iy - 0.3} ${ix + 0.4} ${iy - 5.2} Z"
+            fill="#FFFFFF" opacity="0.97" />
+      <circle cx="${ix - 3.6}" cy="${iy - 3.9}" r="1.5" fill="#FFFFFF" opacity="0.88" />
+    `;
+  }
+  if (sparkle === "cross") {
+    return `
+      <path d="M ${ix + 0.4} ${iy - 4.2} L ${ix + 0.4} ${iy + 3.4} M ${ix - 3.4} ${iy - 0.4} L ${ix + 4.0} ${iy - 0.4}"
+            stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.96" />
+      <circle cx="${ix - 3.2}" cy="${iy - 3.8}" r="1.6" fill="#FFFFFF" opacity="0.92" />
+    `;
+  }
+  if (sparkle === "heart") {
+    return `
+      <path d="M ${ix} ${iy + 3.6} C ${ix - 5.0} ${iy - 0.2}, ${ix - 4.6} ${iy - 4.6}, ${ix} ${iy - 1.8} C ${ix + 4.6} ${iy - 4.6}, ${ix + 5.0} ${iy - 0.2}, ${ix} ${iy + 3.6} Z"
+            fill="#FFFFFF" opacity="0.95" />
+    `;
+  }
+  if (sparkle === "diamond") {
+    return `
+      <path d="M ${ix - 1.4} ${iy - 3.6} L ${ix + 1.4} ${iy - 0.2} L ${ix - 1.4} ${iy + 3.2} L ${ix - 4.2} ${iy - 0.2} Z"
+            fill="#FFFFFF" opacity="0.96" />
+      <circle cx="${ix + 3.2}" cy="${iy + 3.4}" r="1.5" fill="#FFFFFF" opacity="0.86" />
+    `;
+  }
+  if (sparkle === "pearl-duo") {
+    return `
+      <circle cx="${ix - 2.6}" cy="${iy - 2.8}" r="3.1" fill="#FFFFFF" opacity="0.97" />
+      <circle cx="${ix + 3.0}" cy="${iy + 2.4}" r="1.7" fill="#FFFFFF" opacity="0.88" />
+      <circle cx="${ix + 2.6}" cy="${iy - 3.6}" r="1.0" fill="#FFFFFF" opacity="0.80" />
+    `;
+  }
+  return `
+    <circle cx="${ix - 2.8}" cy="${iy - 3.0}" r="2.9" fill="#FFFFFF" opacity="0.96" />
+    <circle cx="${ix + 2.8}" cy="${iy + 2.6}" r="1.4" fill="#FFFFFF" opacity="0.80" />
+  `;
+}
+
+/** 1. Almond-Wing: Classic swept cat-eye with single tapering winged lash */
+function renderAlmondWingEye(
   p: string,
   tag: string,
   x: number,
@@ -284,89 +416,296 @@ function renderSumiAlmondEye(
   irisId: string,
   gazeX: number,
   sparkle: IrisSparkleKind,
+  lashColor: string,
 ): string {
   const clipId = `${p}-eyeclip-${tag}`;
   const dir = side === "left" ? -1 : 1;
   const eyePath = side === "left"
-    ? `M ${x - 12.6} ${y - 1.6}
-       C ${x - 7.8} ${y - 11.4}, ${x + 7.6} ${y - 10.2}, ${x + 11.6} ${y + 0.8}
-       C ${x + 7.4} ${y + 10.4}, ${x - 7.6} ${y + 9.8}, ${x - 12.6} ${y - 1.6} Z`
-    : `M ${x - 11.6} ${y + 0.8}
-       C ${x - 7.6} ${y - 10.2}, ${x + 7.8} ${y - 11.4}, ${x + 12.6} ${y - 1.6}
-       C ${x + 7.6} ${y + 9.8}, ${x - 7.4} ${y + 10.4}, ${x - 11.6} ${y + 0.8} Z`;
+    ? `M ${x - 12.4} ${y - 1.6}
+       C ${x - 7.8} ${y - 11.2}, ${x + 7.4} ${y - 10.0}, ${x + 11.4} ${y + 0.8}
+       C ${x + 7.2} ${y + 10.2}, ${x - 7.6} ${y + 9.6}, ${x - 12.4} ${y - 1.6} Z`
+    : `M ${x - 11.4} ${y + 0.8}
+       C ${x - 7.4} ${y - 10.0}, ${x + 7.8} ${y - 11.2}, ${x + 12.4} ${y - 1.6}
+       C ${x + 7.6} ${y + 9.6}, ${x - 7.2} ${y + 10.2}, ${x - 11.4} ${y + 0.8} Z`;
 
   const ix = x + gazeX;
   const iy = y + 0.4;
-
-  let catchlight = "";
-  if (sparkle === "star4") {
-    catchlight = `
-      <path d="M ${ix + 0.5} ${iy - 5.4} Q ${ix + 0.5} ${iy - 0.3} ${ix + 5.2} ${iy - 0.3} Q ${ix + 0.5} ${iy - 0.3} ${ix + 0.5} ${iy + 4.8} Q ${ix + 0.5} ${iy - 0.3} ${ix - 4.2} ${iy - 0.3} Q ${ix + 0.5} ${iy - 0.3} ${ix + 0.5} ${iy - 5.4} Z"
-            fill="#FFFFFF" opacity="0.97" />
-      <circle cx="${ix - 3.6}" cy="${iy - 4.0}" r="1.6" fill="#FFFFFF" opacity="0.88" />
-    `;
-  } else if (sparkle === "cross") {
-    catchlight = `
-      <path d="M ${ix + 0.4} ${iy - 4.4} L ${ix + 0.4} ${iy + 3.4} M ${ix - 3.6} ${iy - 0.5} L ${ix + 4.2} ${iy - 0.5}"
-            stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.96" />
-      <circle cx="${ix - 3.2}" cy="${iy - 3.8}" r="1.7" fill="#FFFFFF" opacity="0.92" />
-    `;
-  } else if (sparkle === "heart") {
-    catchlight = `
-      <path d="M ${ix} ${iy + 3.8} C ${ix - 5.2} ${iy - 0.2}, ${ix - 4.8} ${iy - 4.8}, ${ix} ${iy - 2.0} C ${ix + 4.8} ${iy - 4.8}, ${ix + 5.2} ${iy - 0.2}, ${ix} ${iy + 3.8} Z"
-            fill="#FFFFFF" opacity="0.95" />
-    `;
-  } else {
-    catchlight = `
-      <circle cx="${ix - 2.8}" cy="${iy - 3.0}" r="2.9" fill="#FFFFFF" opacity="0.96" />
-      <circle cx="${ix + 2.8}" cy="${iy + 2.6}" r="1.4" fill="#FFFFFF" opacity="0.80" />
-    `;
-  }
-
   const lashPath = side === "left"
-    ? `M ${x - 14.8} ${y - 3.6}
-       C ${x - 9.6} ${y - 12.2}, ${x + 5.6} ${y - 11.6}, ${x + 11.8} ${y - 0.2}
-       C ${x + 6.4} ${y - 8.2}, ${x - 7.4} ${y - 9.0}, ${x - 12.2} ${y - 1.0} Z`
-    : `M ${x - 11.8} ${y - 0.2}
-       C ${x - 5.6} ${y - 11.6}, ${x + 9.6} ${y - 12.2}, ${x + 14.8} ${y - 3.6}
-       C ${x + 12.2} ${y - 1.0}, ${x + 7.4} ${y - 9.0}, ${x - 6.4} ${y - 8.2} Z`;
+    ? `M ${x - 14.6} ${y - 3.6}
+       C ${x - 9.4} ${y - 12.0}, ${x + 5.4} ${y - 11.4}, ${x + 11.6} ${y - 0.2}
+       C ${x + 6.2} ${y - 8.0}, ${x - 7.2} ${y - 8.8}, ${x - 12.0} ${y - 1.0} Z`
+    : `M ${x - 11.6} ${y - 0.2}
+       C ${x - 5.4} ${y - 11.4}, ${x + 9.4} ${y - 12.0}, ${x + 14.6} ${y - 3.6}
+       C ${x + 12.0} ${y - 1.0}, ${x + 7.2} ${y - 8.8}, ${x - 6.2} ${y - 8.0} Z`;
 
   return `
-    <defs>
-      <clipPath id="${clipId}"><path d="${eyePath}" /></clipPath>
-    </defs>
+    <defs><clipPath id="${clipId}"><path d="${eyePath}" /></clipPath></defs>
     <g>
-      <ellipse cx="${x}" cy="${y + 5.4}" rx="11.4" ry="5.2" fill="#E0947D" opacity="0.26" />
+      <ellipse cx="${x}" cy="${y + 5.4}" rx="11.2" ry="5.0" fill="#E0947D" opacity="0.26" />
       <path d="${eyePath}" fill="#FFFDF9" />
       <g clip-path="url(#${clipId})">
-        <ellipse cx="${ix}" cy="${iy}" rx="8.8" ry="9.2" fill="url(#${irisId})" />
-        <ellipse cx="${ix}" cy="${iy - 3.0}" rx="7.2" ry="4.5" fill="#182038" opacity="0.28" />
-        <ellipse cx="${ix}" cy="${iy + 5.0}" rx="5.6" ry="2.6" fill="#FFFFFF" opacity="0.52" />
-        ${catchlight}
-        <ellipse cx="${x + dir * 0.6}" cy="${y - 8.6}" rx="14.5" ry="5.6" fill="#7D5D5C" opacity="0.34" />
+        <ellipse cx="${ix}" cy="${iy}" rx="8.6" ry="9.0" fill="url(#${irisId})" />
+        <ellipse cx="${ix}" cy="${iy - 3.0}" rx="7.0" ry="4.4" fill="#182038" opacity="0.28" />
+        <ellipse cx="${ix}" cy="${iy + 5.0}" rx="5.4" ry="2.5" fill="#FFFFFF" opacity="0.52" />
+        ${renderCatchlight(ix, iy, sparkle)}
+        <ellipse cx="${x + dir * 0.6}" cy="${y - 8.6}" rx="14.2" ry="5.4" fill="#7D5D5C" opacity="0.34" />
       </g>
-      <path d="M ${x - 8.6} ${y + 7.0} Q ${x} ${y + 9.6} ${x + 8.6} ${y + 7.0}" fill="none" stroke="#B58373" stroke-width="1.0" stroke-linecap="round" opacity="0.52" />
-      <path d="${lashPath}" fill="#533326" />
+      <path d="M ${x - 8.4} ${y + 6.8} Q ${x} ${y + 9.4} ${x + 8.4} ${y + 6.8}" fill="none" stroke="#B58373" stroke-width="1.0" stroke-linecap="round" opacity="0.52" />
+      <path d="${lashPath}" fill="${lashColor}" />
     </g>
   `;
 }
 
-/** Graceful closed Sumi lash */
-function renderClosedLash(x: number, y: number, side: "left" | "right"): string {
+/** 2. Round-Doe: Wide innocent doe-eye with 3 delicate fanned micro-lashes */
+function renderRoundDoeEye(
+  p: string,
+  tag: string,
+  x: number,
+  y: number,
+  side: "left" | "right",
+  irisId: string,
+  gazeX: number,
+  sparkle: IrisSparkleKind,
+  lashColor: string,
+): string {
+  const clipId = `${p}-eyeclip-${tag}`;
   const dir = side === "left" ? -1 : 1;
+  const eyePath = `
+    M ${x - 11.2} ${y - 0.4}
+    C ${x - 9.8} ${y - 12.0}, ${x + 9.8} ${y - 12.0}, ${x + 11.2} ${y - 0.4}
+    C ${x + 10.0} ${y + 10.8}, ${x - 10.0} ${y + 10.8}, ${x - 11.2} ${y - 0.4} Z
+  `;
+  const ix = x + gazeX;
+  const iy = y + 0.5;
+
+  return `
+    <defs><clipPath id="${clipId}"><path d="${eyePath}" /></clipPath></defs>
+    <g>
+      <ellipse cx="${x}" cy="${y + 6.2}" rx="10.8" ry="4.8" fill="#E0947D" opacity="0.25" />
+      <path d="${eyePath}" fill="#FFFDF9" />
+      <g clip-path="url(#${clipId})">
+        <ellipse cx="${ix}" cy="${iy}" rx="8.8" ry="9.5" fill="url(#${irisId})" />
+        <ellipse cx="${ix}" cy="${iy - 3.2}" rx="7.2" ry="4.6" fill="#182038" opacity="0.25" />
+        <ellipse cx="${ix}" cy="${iy + 5.4}" rx="5.6" ry="2.6" fill="#FFFFFF" opacity="0.54" />
+        ${renderCatchlight(ix, iy, sparkle)}
+        <ellipse cx="${x}" cy="${y - 9.4}" rx="13.5" ry="5.2" fill="#7D5D5C" opacity="0.30" />
+      </g>
+      <!-- Soft arched upper lash line -->
+      <path d="M ${x - 11.2} ${y - 1.2} C ${x - 8.2} ${y - 11.4}, ${x + 8.2} ${y - 11.4}, ${x + 11.2} ${y - 1.2}"
+            fill="none" stroke="${lashColor}" stroke-width="2.5" stroke-linecap="round" />
+      <!-- 3 delicate fanned micro-lashes on the outer upper curve -->
+      <path d="M ${x + dir * 6.8} ${y - 8.6} Q ${x + dir * 8.6} ${y - 11.4} ${x + dir * 10.2} ${y - 12.2}"
+            fill="none" stroke="${lashColor}" stroke-width="1.65" stroke-linecap="round" />
+      <path d="M ${x + dir * 9.4} ${y - 6.0} Q ${x + dir * 11.8} ${y - 8.2} ${x + dir * 13.4} ${y - 8.6}"
+            fill="none" stroke="${lashColor}" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M ${x + dir * 10.8} ${y - 2.6} Q ${x + dir * 13.0} ${y - 3.8} ${x + dir * 14.2} ${y - 3.6}"
+            fill="none" stroke="${lashColor}" stroke-width="1.45" stroke-linecap="round" />
+      <path d="M ${x - 7.6} ${y + 7.6} Q ${x} ${y + 10.0} ${x + 7.6} ${y + 7.6}" fill="none" stroke="#B58373" stroke-width="0.95" stroke-linecap="round" opacity="0.48" />
+    </g>
+  `;
+}
+
+/** 3. Sleepy-Droop: Plush half-lidded dreamy gaze (top 36% covered by heavy soft lid) */
+function renderSleepyDroopEye(
+  p: string,
+  tag: string,
+  x: number,
+  y: number,
+  side: "left" | "right",
+  irisId: string,
+  gazeX: number,
+  sparkle: IrisSparkleKind,
+  lashColor: string,
+): string {
+  const clipId = `${p}-eyeclip-${tag}`;
+  const dir = side === "left" ? -1 : 1;
+  // Slightly lower, relaxed oval
+  const eyePath = `
+    M ${x - 11.6} ${y + 0.6}
+    C ${x - 9.4} ${y - 8.6}, ${x + 9.4} ${y - 8.6}, ${x + 11.6} ${y + 0.6}
+    C ${x + 9.4} ${y + 9.4}, ${x - 9.4} ${y + 9.4}, ${x - 11.6} ${y + 0.6} Z
+  `;
+  const ix = x + gazeX;
+  const iy = y + 1.4;
+  // Gently drooping upper lid curve (slopes slightly down at outer edge)
+  const lidYIn = y - 4.9;
+  const lidYOut = y - 2.4;
+  const xIn = x - dir * 12.2;
+  const xOut = x + dir * 12.6;
+
+  return `
+    <defs><clipPath id="${clipId}"><path d="${eyePath}" /></clipPath></defs>
+    <g>
+      <ellipse cx="${x}" cy="${y + 5.6}" rx="11.0" ry="4.6" fill="#E0947D" opacity="0.26" />
+      <path d="${eyePath}" fill="#FFFDF9" />
+      <g clip-path="url(#${clipId})">
+        <ellipse cx="${ix}" cy="${iy}" rx="8.4" ry="8.4" fill="url(#${irisId})" />
+        <ellipse cx="${ix}" cy="${iy - 2.2}" rx="6.8" ry="4.0" fill="#182038" opacity="0.26" />
+        <ellipse cx="${ix}" cy="${iy + 4.8}" rx="5.2" ry="2.4" fill="#FFFFFF" opacity="0.54" />
+        ${renderCatchlight(ix, iy + 0.8, sparkle)}
+        <!-- Soft cast shadow right beneath the heavy drooping eyelid -->
+        <path d="M ${xIn} ${lidYIn + 2.4} Q ${x} ${y - 4.4} ${xOut} ${lidYOut + 2.4} L ${xOut} ${y - 12} L ${xIn} ${y - 12} Z"
+              fill="#7A5A54" opacity="0.32" />
+        <!-- Heavy vinyl upper eyelid covering top ~33% of eye -->
+        <path d="M ${xIn} ${lidYIn} Q ${x} ${y - 6.6} ${xOut} ${lidYOut} L ${xOut} ${y - 13} L ${xIn} ${y - 13} Z"
+              fill="url(#${p}-skin)" />
+      </g>
+      <!-- Soft drooping upper lash + 2 delicate outer downward wisps -->
+      <path d="M ${xIn + dir * 0.6} ${lidYIn} Q ${x} ${y - 6.6} ${xOut} ${lidYOut}"
+            fill="none" stroke="${lashColor}" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M ${xOut - dir * 1.4} ${lidYOut - 0.2} Q ${xOut + dir * 1.4} ${lidYOut + 0.8} ${xOut + dir * 2.6} ${lidYOut + 2.0}"
+            fill="none" stroke="${lashColor}" stroke-width="1.65" stroke-linecap="round" />
+      <path d="M ${xOut - dir * 3.8} ${lidYOut - 1.2} Q ${xOut - dir * 1.0} ${lidYOut - 0.6} ${xOut + dir * 1.0} ${lidYOut + 0.4}"
+            fill="none" stroke="${lashColor}" stroke-width="1.45" stroke-linecap="round" />
+      <!-- Subtle upper lid fold -->
+      <path d="M ${x - 7.5} ${y - 7.2} Q ${x} ${y - 8.8} ${x + 7.5} ${y - 6.8}" fill="none" stroke="#C68470" stroke-width="1.0" stroke-linecap="round" opacity="0.52" />
+    </g>
+  `;
+}
+
+/** 4. Calm-Straight: Cool designer-toy flat-topped half-moon eye + sleek single lash */
+function renderCalmStraightEye(
+  p: string,
+  tag: string,
+  x: number,
+  y: number,
+  side: "left" | "right",
+  irisId: string,
+  gazeX: number,
+  sparkle: IrisSparkleKind,
+  lashColor: string,
+): string {
+  const clipId = `${p}-eyeclip-${tag}`;
+  const dir = side === "left" ? -1 : 1;
+  const eyePath = `
+    M ${x - 11.8} ${y - 6.2}
+    Q ${x} ${y - 7.0} ${x + 11.8} ${y - 6.2}
+    C ${x + 11.4} ${y + 9.4}, ${x - 11.4} ${y + 9.4}, ${x - 11.8} ${y - 6.2} Z
+  `;
+  const ix = x + gazeX;
+  const iy = y + 0.6;
+
+  return `
+    <defs><clipPath id="${clipId}"><path d="${eyePath}" /></clipPath></defs>
+    <g>
+      <ellipse cx="${x}" cy="${y + 5.8}" rx="10.8" ry="4.4" fill="#E0947D" opacity="0.24" />
+      <path d="${eyePath}" fill="#FFFDF9" />
+      <g clip-path="url(#${clipId})">
+        <ellipse cx="${ix}" cy="${iy}" rx="8.6" ry="8.8" fill="url(#${irisId})" />
+        <ellipse cx="${ix}" cy="${iy - 2.8}" rx="7.0" ry="4.0" fill="#182038" opacity="0.28" />
+        <ellipse cx="${ix}" cy="${iy + 4.8}" rx="5.2" ry="2.3" fill="#FFFFFF" opacity="0.52" />
+        ${renderCatchlight(ix, iy, sparkle)}
+        <rect x="${x - 14}" y="${y - 7.4}" width="28" height="4.2" fill="#6F5658" opacity="0.30" />
+      </g>
+      <!-- Sleek flat designer-toy upper liner with clean outer taper -->
+      <path d="M ${x - dir * 11.6} ${y - 6.0} Q ${x} ${y - 6.8} ${x + dir * 13.6} ${y - 6.4}"
+            fill="none" stroke="${lashColor}" stroke-width="3.0" stroke-linecap="round" />
+      <path d="M ${x - 7.8} ${y + 6.4} Q ${x} ${y + 8.4} ${x + 7.8} ${y + 6.4}" fill="none" stroke="#B58373" stroke-width="0.95" stroke-linecap="round" opacity="0.48" />
+    </g>
+  `;
+}
+
+/** 5. Happy-Crescent: Joyful upturned smiling squint (curving UP, not down!) */
+function renderHappyCrescentEye(
+  x: number,
+  y: number,
+  side: "left" | "right",
+  lashColor: string,
+): string {
+  const dir = side === "left" ? -1 : 1;
+  return `
+    <g>
+      <!-- Soft warm lower cheek push-up cushion -->
+      <ellipse cx="${x}" cy="${y + 4.6}" rx="10.8" ry="4.5" fill="#E3947C" opacity="0.28" />
+      <!-- Joyful upturned crescent arch -->
+      <path d="M ${x - 10.2} ${y + 2.8} Q ${x} ${y - 6.8} ${x + 10.2} ${y + 2.8}"
+            fill="none" stroke="${lashColor}" stroke-width="2.9" stroke-linecap="round" />
+      <!-- Tiny cheerful outer flick -->
+      <path d="M ${x + dir * 9.4} ${y + 2.2} Q ${x + dir * 12.0} ${y + 0.6} ${x + dir * 13.2} ${y - 1.0}"
+            fill="none" stroke="${lashColor}" stroke-width="1.8" stroke-linecap="round" />
+    </g>
+  `;
+}
+
+/** 6. Playful-Wink: Lively curved chevron wink (< or >) */
+function renderPlayfulWinkEye(
+  x: number,
+  y: number,
+  side: "left" | "right",
+  lashColor: string,
+): string {
+  // Right wink points inward left (<); left wink points inward right (>)
+  const path = side === "right"
+    ? `M ${x + 9.2} ${y - 4.4} Q ${x - 7.8} ${y + 0.2} ${x + 8.6} ${y + 4.6}`
+    : `M ${x - 9.2} ${y - 4.4} Q ${x + 7.8} ${y + 0.2} ${x - 8.6} ${y + 4.6}`;
+  return `
+    <g>
+      <ellipse cx="${x}" cy="${y + 2.6}" rx="10.5" ry="4.6" fill="#E3947C" opacity="0.26" />
+      <path d="${path}" fill="none" stroke="${lashColor}" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  `;
+}
+
+/** 7. Serene-Closed: Peaceful resting lash in 2 distinct variants (soft-arc vs feathered-3) */
+function renderClosedLash(
+  x: number,
+  y: number,
+  side: "left" | "right",
+  lashColor: string,
+  variant: "soft-arc" | "feathered-3" = "soft-arc",
+): string {
+  const dir = side === "left" ? -1 : 1;
+  if (variant === "feathered-3") {
+    return `
+      <g>
+        <ellipse cx="${x}" cy="${y - 1.2}" rx="11.2" ry="5.2" fill="#E2967E" opacity="0.26" />
+        <path d="M ${x - 10.6} ${y - (side === "left" ? 1.8 : 0.4)}
+                 Q ${x} ${y + 7.4} ${x + 10.6} ${y - (side === "right" ? 1.8 : 0.4)}"
+              fill="none" stroke="${lashColor}" stroke-width="2.6" stroke-linecap="round" />
+        <!-- 3 delicate downward-fanned sleeping lashes -->
+        <path d="M ${x + dir * 4.4} ${y + 3.8} L ${x + dir * 6.0} ${y + 6.4}" fill="none" stroke="${lashColor}" stroke-width="1.45" stroke-linecap="round" />
+        <path d="M ${x + dir * 7.6} ${y + 1.8} L ${x + dir * 10.2} ${y + 3.8}" fill="none" stroke="${lashColor}" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M ${x + dir * 10.0} ${y - 0.8} L ${x + dir * 13.0} ${y + 0.4}" fill="none" stroke="${lashColor}" stroke-width="1.55" stroke-linecap="round" />
+      </g>
+    `;
+  }
   return `
     <g>
       <ellipse cx="${x}" cy="${y - 1.5}" rx="11.5" ry="5.5" fill="#E2967E" opacity="0.28" />
       <path d="M ${x - 11.2} ${y - (side === "left" ? 2.2 : 0.4)}
                Q ${x} ${y + 6.8} ${x + 11.2} ${y - (side === "right" ? 2.2 : 0.4)}"
-            fill="none" stroke="#59372A" stroke-width="2.9" stroke-linecap="round" />
+            fill="none" stroke="${lashColor}" stroke-width="2.8" stroke-linecap="round" />
       <path d="M ${x + dir * 10.2} ${y - 1.5} Q ${x + dir * 13.0} ${y - 3.2} ${x + dir * 13.8} ${y - 4.4}"
-            fill="none" stroke="#59372A" stroke-width="2.0" stroke-linecap="round" />
+            fill="none" stroke="${lashColor}" stroke-width="1.9" stroke-linecap="round" />
     </g>
   `;
 }
 
-/** Complete Sumi-grade sculpted blind-box face */
+function renderOpenEyeByStyle(
+  style: FigurineEyeStyle,
+  p: string,
+  tag: string,
+  x: number,
+  y: number,
+  side: "left" | "right",
+  irisId: string,
+  gazeX: number,
+  sparkle: IrisSparkleKind,
+  lashColor: string,
+): string {
+  if (style === "round-doe") {
+    return renderRoundDoeEye(p, tag, x, y, side, irisId, gazeX, sparkle, lashColor);
+  }
+  if (style === "sleepy-droop") {
+    return renderSleepyDroopEye(p, tag, x, y, side, irisId, gazeX, sparkle, lashColor);
+  }
+  if (style === "calm-straight") {
+    return renderCalmStraightEye(p, tag, x, y, side, irisId, gazeX, sparkle, lashColor);
+  }
+  return renderAlmondWingEye(p, tag, x, y, side, irisId, gazeX, sparkle, lashColor);
+}
+
+/** Complete V4 studio-grade sculpted blind-box face with 7 eye/lash architectures */
 export function sculptedFace(opts: SculptedFaceOptions): string {
   const cx = opts.cx ?? 0;
   const cy = opts.cy ?? 0;
@@ -381,6 +720,15 @@ export function sculptedFace(opts: SculptedFaceOptions): string {
   const irisMid = opts.irisMid ?? "#4CA9F7";
   const irisGlow = opts.irisGlow ?? "#CCF4FF";
   const sparkle = opts.sparkle ?? "star4";
+  const lashColor = opts.lashColor ?? "#533326";
+  const closedVariant = opts.closedVariant ?? "soft-arc";
+  const eyeStyle: FigurineEyeStyle =
+    opts.eyeStyle ??
+    (opts.mood === "serene-closed"
+      ? "serene-closed"
+      : opts.mood === "happy-crescent"
+        ? "happy-crescent"
+        : "almond-wing");
 
   const facePath = `
     M ${cx - rx} ${cy - ry * 0.12}
@@ -396,18 +744,28 @@ export function sculptedFace(opts: SculptedFaceOptions): string {
   const rxPos = cx + eyeSep + turnX;
 
   let eyesMarkup = "";
-  if (opts.mood === "serene-closed") {
-    eyesMarkup = `${renderClosedLash(lx, eyeY + 2.0, "left")}${renderClosedLash(rxPos, eyeY + 2.0, "right")}`;
+  if (eyeStyle === "happy-crescent" || opts.mood === "happy-crescent") {
+    eyesMarkup = `${renderHappyCrescentEye(lx, eyeY + 1.0, "left", lashColor)}${renderHappyCrescentEye(rxPos, eyeY + 1.0, "right", lashColor)}`;
+  } else if (eyeStyle === "serene-closed" || opts.mood === "serene-closed") {
+    eyesMarkup = `${renderClosedLash(lx, eyeY + 2.0, "left", lashColor, closedVariant)}${renderClosedLash(rxPos, eyeY + 2.0, "right", lashColor, closedVariant)}`;
   } else if (opts.mood === "wink-right") {
-    eyesMarkup = `${renderSumiAlmondEye(p, "l", lx, eyeY, "left", irisId, 0.5, sparkle)}${renderClosedLash(rxPos, eyeY + 2.0, "right")}`;
+    const openStyle: FigurineEyeStyle = eyeStyle === "playful-wink" ? "round-doe" : eyeStyle;
+    const closedMarkup = eyeStyle === "playful-wink"
+      ? renderPlayfulWinkEye(rxPos, eyeY + 1.0, "right", lashColor)
+      : renderClosedLash(rxPos, eyeY + 2.0, "right", lashColor, closedVariant);
+    eyesMarkup = `${renderOpenEyeByStyle(openStyle, p, "l", lx, eyeY, "left", irisId, 0.5, sparkle, lashColor)}${closedMarkup}`;
   } else if (opts.mood === "wink-left") {
-    eyesMarkup = `${renderClosedLash(lx, eyeY + 2.0, "left")}${renderSumiAlmondEye(p, "r", rxPos, eyeY, "right", irisId, -0.5, sparkle)}`;
+    const openStyle: FigurineEyeStyle = eyeStyle === "playful-wink" ? "round-doe" : eyeStyle;
+    const closedMarkup = eyeStyle === "playful-wink"
+      ? renderPlayfulWinkEye(lx, eyeY + 1.0, "left", lashColor)
+      : renderClosedLash(lx, eyeY + 2.0, "left", lashColor, closedVariant);
+    eyesMarkup = `${closedMarkup}${renderOpenEyeByStyle(openStyle, p, "r", rxPos, eyeY, "right", irisId, -0.5, sparkle, lashColor)}`;
   } else if (opts.mood === "side-left") {
-    eyesMarkup = `${renderSumiAlmondEye(p, "l", lx, eyeY, "left", irisId, -3.4, sparkle)}${renderSumiAlmondEye(p, "r", rxPos, eyeY, "right", irisId, -3.4, sparkle)}`;
+    eyesMarkup = `${renderOpenEyeByStyle(eyeStyle, p, "l", lx, eyeY, "left", irisId, -3.2, sparkle, lashColor)}${renderOpenEyeByStyle(eyeStyle, p, "r", rxPos, eyeY, "right", irisId, -3.2, sparkle, lashColor)}`;
   } else if (opts.mood === "side-right") {
-    eyesMarkup = `${renderSumiAlmondEye(p, "l", lx, eyeY, "left", irisId, 3.4, sparkle)}${renderSumiAlmondEye(p, "r", rxPos, eyeY, "right", irisId, 3.4, sparkle)}`;
+    eyesMarkup = `${renderOpenEyeByStyle(eyeStyle, p, "l", lx, eyeY, "left", irisId, 3.2, sparkle, lashColor)}${renderOpenEyeByStyle(eyeStyle, p, "r", rxPos, eyeY, "right", irisId, 3.2, sparkle, lashColor)}`;
   } else {
-    eyesMarkup = `${renderSumiAlmondEye(p, "l", lx, eyeY, "left", irisId, 0.4, sparkle)}${renderSumiAlmondEye(p, "r", rxPos, eyeY, "right", irisId, -0.4, sparkle)}`;
+    eyesMarkup = `${renderOpenEyeByStyle(eyeStyle, p, "l", lx, eyeY, "left", irisId, 0.4, sparkle, lashColor)}${renderOpenEyeByStyle(eyeStyle, p, "r", rxPos, eyeY, "right", irisId, -0.4, sparkle, lashColor)}`;
   }
 
   const mx = cx + turnX * 1.05;
@@ -459,10 +817,30 @@ export function sculptedFace(opts: SculptedFaceOptions): string {
   `;
 }
 
+export type BangsVariant =
+  | "classic"
+  | "fluffy"
+  | "parted"
+  | "bob-curve"
+  | "side-sweep"
+  | "wispy-buns"
+  | "spiky-tuft";
+
+function inferHairCreaseColor(hairGradId?: string): string {
+  if (!hairGradId) return "#C0B4A6";
+  if (hairGradId.includes("caramel")) return "#764625";
+  if (hairGradId.includes("espresso")) return "#412518";
+  if (hairGradId.includes("milktea")) return "#96775A";
+  if (hairGradId.includes("mistblue")) return "#6C849A";
+  if (hairGradId.includes("sakura")) return "#B88695";
+  if (hairGradId.includes("butter")) return "#B38E40";
+  return "#C0B4A6";
+}
+
 /**
- * V3.2 SOLID Marshmallow 3D Sculpted Cream-Curl Bangs!
- * Zero hollow loops — 4–5 plump solid overlapping cloud-curl pillows that
- * graze right across the upper lash line just like Sumi originals!
+ * V4 SOLID 3D Sculpted Matte-PVC Hair Bangs (6 distinct silhouettes!)
+ * Every variant uses solid overlapping vinyl pillow volumes + ao-sm contact
+ * shadows + harmonious clay creases & studio specular highlights.
  */
 export function sculptedCreamBangs(
   p: string,
@@ -470,28 +848,118 @@ export function sculptedCreamBangs(
   cy = 0,
   scale = 1,
   hairGradId?: string,
-  variant: "classic" | "fluffy" | "parted" = "classic",
+  variant: BangsVariant = "classic",
 ): string {
   const fill = `url(#${hairGradId ?? `${p}-cream-hair`})`;
+  const crease = inferHairCreaseColor(hairGradId);
+
+  if (variant === "bob-curve") {
+    // 齐刘海柔弧波波头: plush dome-curved blunt bangs split into 3 sculpted segments + cheek-hugging bob locks
+    return `
+      <g transform="translate(${cx}, ${cy}) scale(${scale})">
+        <!-- Cheek-hugging bob side locks -->
+        <path d="M -50 26 C -56 2, -48 -28, -28 -30 C -18 -30, -18 -6, -28 8 C -36 20, -38 30, -46 30 C -50 30, -51 28, -50 26 Z"
+              fill="${fill}" filter="url(#${p}-ao-sm)" />
+        <path d="M 50 26 C 56 2, 48 -28, 28 -30 C 18 -30, 18 -6, 28 8 C 36 20, 38 30, 46 30 C 50 30, 51 28, 50 26 Z"
+              fill="${fill}" filter="url(#${p}-ao-sm)" />
+        <!-- Left & right plump blunt bang blocks -->
+        <path d="M -40 8 C -42 -16, -26 -32, -8 -30 C -2 -29, -4 -4, -10 8 C -20 12, -34 12, -40 8 Z"
+              fill="${fill}" filter="url(#${p}-ao-sm)" />
+        <path d="M 40 8 C 42 -16, 26 -32, 8 -30 C 2 -29, 4 -4, 10 8 C 20 12, 34 12, 40 8 Z"
+              fill="${fill}" filter="url(#${p}-ao-sm)" />
+        <!-- Center plush rounded blunt bang pillow -->
+        <path d="M -16 6 C -18 -18, -8 -34, 0 -34 C 8 -34, 18 -18, 16 6 C 8 12, -8 12, -16 6 Z"
+              fill="${fill}" filter="url(#${p}-ao-sm)" />
+        <!-- Subtle sculpted strand notches & studio specular band -->
+        <path d="M -12 -18 Q -13 -4 -11 6 M 12 -18 Q 13 -4 11 6" fill="none" stroke="${crease}" stroke-width="1.8" stroke-linecap="round" opacity="0.45" />
+        <path d="M -28 -18 Q -16 -24 -6 -20 M 8 -20 Q 18 -24 28 -18" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.38" />
+      </g>
+    `;
+  }
+
+  if (variant === "side-sweep") {
+    // 偏分俏皮微卷: asymmetric 7:3 diagonal sculpted wave + tucked opposite temple curl
+    return `
+      <g transform="translate(${cx}, ${cy}) scale(${scale})">
+        <!-- Left tucked temple curl -->
+        <path d="M -48 18 C -55 -2, -44 -28, -22 -30 C -10 -30, -10 -8, -24 4 C -34 12, -38 22, -46 22 C -50 22, -50 20, -48 18 Z"
+              fill="${fill}" filter="url(#${p}-ao-sm)" />
+        <!-- Right cheek-framing flick -->
+        <path d="M 48 18 C 54 -2, 44 -26, 26 -28 C 14 -28, 14 -6, 26 6 C 36 14, 40 22, 46 22 C 50 22, 50 20, 48 18 Z"
+              fill="${fill}" filter="url(#${p}-ao-sm)" />
+        <!-- Hero 7:3 sweeping diagonal vinyl wave pillow -->
+        <path d="M -26 -14 C -20 -34, 14 -38, 36 -20 C 48 -10, 44 10, 22 12 C 2 14, -20 4, -26 -14 Z"
+              fill="${fill}" filter="url(#${p}-ao-sm)" />
+        <!-- Secondary tucked mid-sweep layer -->
+        <path d="M -32 -4 C -30 -20, -14 -28, -2 -20 C 6 -14, -4 4, -18 8 C -28 10, -34 4, -32 -4 Z"
+              fill="${fill}" filter="url(#${p}-ao-sm)" />
+        <!-- Sculpted sweep crease & specular -->
+        <path d="M -10 -16 Q 12 -18 28 -4" fill="none" stroke="${crease}" stroke-width="2.1" stroke-linecap="round" opacity="0.48" />
+        <path d="M -14 -24 Q 10 -30 30 -16" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.66" />
+      </g>
+    `;
+  }
+
+  if (variant === "wispy-buns") {
+    // 轻盈空气碎刘海: airy 4-tuft feather-pillows with soft center M-part
+    return `
+      <g transform="translate(${cx}, ${cy}) scale(${scale})">
+        <!-- Cheek-framing inward C-curls -->
+        <path d="M -46 18 C -52 0, -44 -24, -26 -26 C -16 -26, -16 -8, -28 4 C -36 12, -38 20, -44 20 Z"
+              fill="${fill}" filter="url(#${p}-ao-sm)" />
+        <path d="M 46 18 C 52 0, 44 -24, 26 -26 C 16 -26, 16 -8, 28 4 C 36 12, 38 20, 44 20 Z"
+              fill="${fill}" filter="url(#${p}-ao-sm)" />
+        <!-- Left airy feather tuft -->
+        <path d="M -30 4 C -32 -14, -18 -28, -4 -26 C 4 -24, 2 -4, -10 6 C -20 12, -28 10, -30 4 Z"
+              fill="${fill}" filter="url(#${p}-ao-sm)" />
+        <!-- Right airy feather tuft -->
+        <path d="M 30 4 C 32 -14, 18 -28, 4 -26 C -4 -24, -2 -4, 10 6 C 20 12, 28 10, 30 4 Z"
+              fill="${fill}" filter="url(#${p}-ao-sm)" />
+        <!-- Small center playful wisp -->
+        <path d="M -8 -16 C -4 -28, 8 -28, 10 -14 C 12 -4, 2 4, -4 0 C -10 -4, -10 -10, -8 -16 Z"
+              fill="${fill}" filter="url(#${p}-ao-sm)" />
+        <path d="M -22 -18 Q -12 -24 -4 -18 M 6 -20 Q 16 -24 24 -16" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.62" />
+      </g>
+    `;
+  }
+
+  if (variant === "spiky-tuft") {
+    // 短发蓬松微翘: sporty plump matte-PVC directional plumes (soft rounded tips, zero sharp anime spikes)
+    return `
+      <g transform="translate(${cx}, ${cy}) scale(${scale})">
+        <!-- Left tousled side plume -->
+        <path d="M -46 12 C -54 -4, -46 -26, -24 -28 C -12 -28, -14 -8, -26 4 C -34 10, -40 16, -46 12 Z"
+              fill="${fill}" filter="url(#${p}-ao-sm)" />
+        <!-- Right upturned side plume -->
+        <path d="M 48 8 C 54 -8, 44 -28, 22 -28 C 12 -28, 14 -6, 26 4 C 36 10, 44 14, 48 8 Z"
+              fill="${fill}" filter="url(#${p}-ao-sm)" />
+        <!-- Center-left angled chunky tuft -->
+        <path d="M -32 4 C -34 -16, -16 -34, 4 -30 C 14 -28, 8 -6, -8 6 C -18 12, -30 12, -32 4 Z"
+              fill="${fill}" filter="url(#${p}-ao-sm)" />
+        <!-- Center-right breezy lifted tuft -->
+        <path d="M -6 -8 C -4 -28, 18 -36, 36 -22 C 44 -14, 34 4, 16 8 C 0 12, -8 2, -6 -8 Z"
+              fill="${fill}" filter="url(#${p}-ao-sm)" />
+        <!-- Subtle top playful ahoge-style soft flip -->
+        <path d="M 4 -26 C 14 -38, 28 -36, 32 -26 C 24 -24, 12 -22, 4 -26 Z"
+              fill="${fill}" opacity="0.96" />
+        <path d="M -18 -18 Q -4 -26 8 -20 M 8 -22 Q 20 -26 30 -16" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.62" />
+      </g>
+    `;
+  }
+
   if (variant === "fluffy") {
     return `
       <g transform="translate(${cx}, ${cy}) scale(${scale})">
-        <!-- Left cheek-hugging curl pillow -->
         <path d="M -46 14 C -54 0, -46 -22, -26 -24 C -12 -25, -10 -4, -22 4 C -30 10, -34 18, -44 18 C -49 18, -49 16, -46 14 Z"
               fill="${fill}" filter="url(#${p}-ao-sm)" />
-        <!-- Right cheek-hugging curl pillow -->
         <path d="M 46 14 C 54 0, 46 -22, 26 -24 C 12 -25, 10 -4, 22 4 C 30 10, 34 18, 44 18 C 49 18, 49 16, 46 14 Z"
               fill="${fill}" filter="url(#${p}-ao-sm)" />
-        <!-- Center-left plump cloud pillow -->
         <path d="M -34 4 C -38 -14, -20 -32, 0 -28 C 12 -26, 12 -4, -2 4 C -16 12, -30 12, -34 4 Z"
               fill="${fill}" filter="url(#${p}-ao-sm)" />
-        <!-- Center-right hero plump C-curl pillow (100% solid marshmallow volume!) -->
         <path d="M -8 -6 C -10 -26, 16 -34, 30 -20 C 40 -10, 34 10, 14 12 C -2 14, -14 4, -8 -6 Z"
               fill="${fill}" filter="url(#${p}-ao-sm)" />
-        <!-- Subtle sculpted curl dimple crease (gives authentic 3D spiral clay feel) -->
-        <path d="M 6 -10 C 12 -14, 20 -10, 18 -2 C 16 4, 8 4, 4 0" fill="none" stroke="#C5B9AB" stroke-width="2.4" stroke-linecap="round" opacity="0.58" />
-        <path d="M -20 -12 C -14 -16, -8 -12, -10 -4" fill="none" stroke="#C5B9AB" stroke-width="2.0" stroke-linecap="round" opacity="0.48" />
-        <!-- Soft studio specular cushions -->
+        <path d="M 6 -10 C 12 -14, 20 -10, 18 -2 C 16 4, 8 4, 4 0" fill="none" stroke="${crease}" stroke-width="2.4" stroke-linecap="round" opacity="0.58" />
+        <path d="M -20 -12 C -14 -16, -8 -12, -10 -4" fill="none" stroke="${crease}" stroke-width="2.0" stroke-linecap="round" opacity="0.48" />
         <path d="M 2 -22 Q 16 -26 26 -16" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.72" />
         <path d="M -26 -16 Q -14 -24 -4 -20" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.62" />
       </g>
@@ -507,38 +975,32 @@ export function sculptedCreamBangs(
               fill="${fill}" filter="url(#${p}-ao-sm)" />
         <path d="M -12 -10 C -8 -28, 16 -30, 22 -14 C 26 -2, 12 10, -2 8 C -14 6, -16 -2, -12 -10 Z"
               fill="${fill}" filter="url(#${p}-ao-sm)" />
-        <path d="M 2 -8 C 8 -12, 14 -6, 10 0" fill="none" stroke="#C5B9AB" stroke-width="2.2" stroke-linecap="round" opacity="0.52" />
+        <path d="M 2 -8 C 8 -12, 14 -6, 10 0" fill="none" stroke="${crease}" stroke-width="2.2" stroke-linecap="round" opacity="0.52" />
         <path d="M -32 -16 Q -18 -26 -4 -22" fill="none" stroke="#FFFFFF" stroke-width="3.0" stroke-linecap="round" opacity="0.68" />
         <path d="M 10 -20 Q 24 -24 36 -12" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.58" />
       </g>
     `;
   }
 
-  // "classic" — iconic Sumi solid plump sweeping left wave + big center-right comma pillow grazing the lashes!
+  // "classic" — solid plump sweeping left wave + big center-right comma pillow grazing the lashes
   return `
     <g transform="translate(${cx}, ${cy}) scale(${scale})">
-      <!-- Left outer cheek-framing flick -->
       <path d="M -48 16 C -54 -2, -44 -26, -24 -28 C -10 -29, -10 -6, -24 4 C -34 12, -36 20, -46 20 C -51 20, -51 18, -48 16 Z"
             fill="${fill}" filter="url(#${p}-ao-sm)" />
-      <!-- Right outer cheek-framing flick -->
       <path d="M 48 14 C 54 -4, 44 -26, 24 -28 C 10 -29, 10 -6, 24 4 C 34 12, 36 18, 46 18 C 51 18, 51 16, 48 14 Z"
             fill="${fill}" filter="url(#${p}-ao-sm)" />
-      <!-- Plump mid-left wave pillow -->
       <path d="M -36 8 C -40 -14, -22 -32, -2 -28 C 12 -25, 10 -2, -6 6 C -20 14, -32 16, -36 8 Z"
             fill="${fill}" filter="url(#${p}-ao-sm)" />
-      <!-- Hero center-right solid sculpted marshmallow C-curl grazing top lash! -->
       <path d="M -6 -6 C -8 -28, 18 -36, 32 -20 C 42 -8, 36 12, 16 14 C -2 16, -14 6, -6 -6 Z"
             fill="${fill}" filter="url(#${p}-ao-sm)" />
-      <!-- Sculpted clay spiral crease shadow inside hero curl -->
-      <path d="M 4 -8 C 10 -15, 22 -12, 20 -2 C 18 5, 8 6, 4 2" fill="none" stroke="#C0B4A6" stroke-width="2.6" stroke-linecap="round" opacity="0.60" />
-      <!-- Soft studio specular highlights -->
+      <path d="M 4 -8 C 10 -15, 22 -12, 20 -2 C 18 5, 8 6, 4 2" fill="none" stroke="${crease}" stroke-width="2.6" stroke-linecap="round" opacity="0.60" />
       <path d="M 2 -24 Q 16 -28 28 -16" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" opacity="0.72" />
       <path d="M -26 -16 Q -14 -24 -2 -20" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.62" />
     </g>
   `;
 }
 
-/** Complete Sumi-inspired blind-box figurine SVG document wrapper */
+/** Complete blind-box figurine SVG document wrapper */
 export function toySvgDoc(inner: string, label: string): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" role="img" aria-label="${label}">${inner}</svg>`;
 }
