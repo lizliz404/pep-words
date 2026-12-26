@@ -1,5 +1,5 @@
 import { CloseIcon } from "@/components/Icons";
-import XiaxueCardArt from "@/components/XiaxueCardArt";
+import MochiCardArt from "@/components/MochiCardArt";
 import type {
   PhraseCardData,
   PhraseGrade,
@@ -130,7 +130,7 @@ export function PhraseCardModal({
         </div>
 
         <div className="mt-4 overflow-hidden rounded-2xl border border-[#d6cbbb] bg-[#fffdf5] max-w-xs mx-auto">
-          <XiaxueCardArt card={previewCard} accentColor={accentColor} />
+          <MochiCardArt card={previewCard} accentColor={accentColor} />
         </div>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2">

@@ -1,5 +1,5 @@
 /* ============================================================================
-   Xiaxue-Inspired Pure-Code SVG Illustration Engine
+   Mochi Pure-Code SVG Illustration Engine
    Zero external raster assets · Zero AI image gen · 100% procedural SVG
 
    Core Craft DNA:
@@ -10,7 +10,7 @@
    5. Restrained, expressive colored pill & graphic micro-faces
    ============================================================================ */
 
-export interface XiaxueCard {
+export interface MochiCard {
   id: string;
   word: string;
   ipa: string;
@@ -171,8 +171,8 @@ export function sceneStage(
   `;
 }
 
-/** Semantic motion primitives defined in src/styles/xiaxue-motion.css */
-export const XIAXUE_MOTION = {
+/** Semantic motion primitives defined in src/styles/mochi-motion.css */
+export const MOCHI_MOTION = {
   breathe: "xx-breathe",
   float: "xx-float",
   bob: "xx-bob",
@@ -244,14 +244,14 @@ export const XIAXUE_MOTION = {
   sproutPerk: "xx-sprout-perk",
 } as const;
 
-export type XiaxueMotionClass = (typeof XIAXUE_MOTION)[keyof typeof XIAXUE_MOTION];
+export type MochiMotionClass = (typeof MOCHI_MOTION)[keyof typeof MOCHI_MOTION];
 
 /**
  * Wrap SVG content in an animated `<g>` nested cleanly inside an optional
  * static transform wrapper so CSS keyframes never clobber SVG transforms.
  */
 export function motionGroup(
-  cls: XiaxueMotionClass | string,
+  cls: MochiMotionClass | string,
   inner: string,
   opts?: { origin?: string; staticTransform?: string; filter?: string; opacity?: number },
 ): string {

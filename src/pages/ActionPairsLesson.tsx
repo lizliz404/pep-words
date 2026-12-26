@@ -11,7 +11,7 @@ import {
 import { NewPackModal, PhraseCardModal } from "@/components/PhrasePackEditorModal";
 import PrintableFlashcards from "@/components/PrintableFlashcards";
 import ShareButton from "@/components/ShareButton";
-import XiaxueCardArt from "@/components/XiaxueCardArt";
+import MochiCardArt from "@/components/MochiCardArt";
 import type {
   PhraseCardData,
   PhrasePack,
@@ -702,7 +702,7 @@ export default function ActionPairsLesson({ routePackId }: ActionPairsLessonProp
               }}
               className="overflow-hidden rounded-[2rem] border border-[#d6cbbb] bg-[#fffdf8] shadow-[0_28px_60px_-42px_rgba(49,42,34,0.48)] transition select-none hover:border-[#b8a893]"
             >
-              <XiaxueCardArt
+              <MochiCardArt
                 card={activeCard}
                 accentColor={activePack.accentColor}
                 className="bg-[#fffdf5]"
@@ -813,7 +813,7 @@ export default function ActionPairsLesson({ routePackId }: ActionPairsLessonProp
                         className="block w-full cursor-pointer"
                         aria-label={`${isFocused ? "取消聚焦" : "聚焦看"} ${card.word}`}
                       >
-                        <XiaxueCardArt
+                        <MochiCardArt
                           card={card}
                           accentColor={activePack.accentColor}
                           className="bg-[#fffdf5]"

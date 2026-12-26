@@ -22,7 +22,7 @@ export const TAKE_PHRASE_PACK: PhrasePack = {
       scene: "飞机起飞：薄荷绿复古双翼小飞机冲过云朵斜向升空",
       grade: "middle",
       tags: ["middle", "phrasal-verb", "polysemy"],
-      art: { kind: "xiaxue-svg", artId: "take-off-plane" },
+      art: { kind: "mochi-svg", artId: "take-off-plane" },
     },
     {
       id: "take-off-hat",
@@ -33,7 +33,7 @@ export const TAKE_PHRASE_PACK: PhrasePack = {
       scene: "脱下帽子：赤陶帽架上的黄色绒球针织帽伴随向上箭头轻轻摘起",
       grade: "middle",
       tags: ["middle", "phrasal-verb", "polysemy"],
-      art: { kind: "xiaxue-svg", artId: "take-off-hat" },
+      art: { kind: "mochi-svg", artId: "take-off-hat" },
     },
     {
       id: "take-up",
@@ -44,7 +44,7 @@ export const TAKE_PHRASE_PACK: PhrasePack = {
       scene: "培养爱好：倚在李子紫靠垫上的蜂蜜色尤克里里飘出音符",
       grade: "middle",
       tags: ["middle", "phrasal-verb"],
-      art: { kind: "xiaxue-svg", artId: "take-up" },
+      art: { kind: "mochi-svg", artId: "take-up" },
     },
     {
       id: "take-care-of",
@@ -55,7 +55,7 @@ export const TAKE_PHRASE_PACK: PhrasePack = {
       scene: "悉心照料：薄荷绿搪瓷洒水壶俯身为红陶盆里的小嫩芽浇水",
       grade: "middle",
       tags: ["middle", "phrasal-verb"],
-      art: { kind: "xiaxue-svg", artId: "take-care-of" },
+      art: { kind: "mochi-svg", artId: "take-care-of" },
     },
     {
       id: "take-out",
@@ -66,7 +66,7 @@ export const TAKE_PHRASE_PACK: PhrasePack = {
       scene: "倒垃圾取出：复古脚踏铁皮桶弹开圆盖，跳出系着蝴蝶结的垃圾袋",
       grade: "middle",
       tags: ["middle", "phrasal-verb"],
-      art: { kind: "xiaxue-svg", artId: "take-out" },
+      art: { kind: "mochi-svg", artId: "take-out" },
     },
     {
       id: "take-in",
@@ -77,7 +77,7 @@ export const TAKE_PHRASE_PACK: PhrasePack = {
       scene: "吸入微风：天蓝色鲸鱼瓷壶张开壶嘴吸入旋转的彩色气流",
       grade: "middle",
       tags: ["middle", "phrasal-verb"],
-      art: { kind: "xiaxue-svg", artId: "take-in" },
+      art: { kind: "mochi-svg", artId: "take-in" },
     },
     {
       id: "take-down",
@@ -88,7 +88,7 @@ export const TAKE_PHRASE_PACK: PhrasePack = {
       scene: "认真记录：青绿色钢笔在黄色抬头螺旋便签本上写下清单",
       grade: "middle",
       tags: ["middle", "phrasal-verb"],
-      art: { kind: "xiaxue-svg", artId: "take-down" },
+      art: { kind: "mochi-svg", artId: "take-down" },
     },
     {
       id: "take-after",
@@ -99,7 +99,7 @@ export const TAKE_PHRASE_PACK: PhrasePack = {
       scene: "长得真像：一大一小两只钴蓝八角摩卡壶并排眨眼",
       grade: "extension",
       tags: ["extension", "phrasal-verb"],
-      art: { kind: "xiaxue-svg", artId: "take-after" },
+      art: { kind: "mochi-svg", artId: "take-after" },
     },
     {
       id: "take-over",
@@ -110,7 +110,7 @@ export const TAKE_PHRASE_PACK: PhrasePack = {
       scene: "接手接管：金色接力棒从左侧犯困方盒飞向右侧清醒的青绿服务铃",
       grade: "extension",
       tags: ["extension", "phrasal-verb"],
-      art: { kind: "xiaxue-svg", artId: "take-over" },
+      art: { kind: "mochi-svg", artId: "take-over" },
     },
     {
       id: "take-back",
@@ -121,7 +121,7 @@ export const TAKE_PHRASE_PACK: PhrasePack = {
       scene: "收回卷回：复古奶油珊瑚磁带伴随倒带箭头把飘出的磁带收回来",
       grade: "extension",
       tags: ["extension", "phrasal-verb"],
-      art: { kind: "xiaxue-svg", artId: "take-back" },
+      art: { kind: "mochi-svg", artId: "take-back" },
     },
     {
       id: "take-apart",
@@ -132,7 +132,7 @@ export const TAKE_PHRASE_PACK: PhrasePack = {
       scene: "拆开查看：珊瑚红顶盖从木盒底座浮起，露出内部彩色小齿轮",
       grade: "extension",
       tags: ["extension", "phrasal-verb"],
-      art: { kind: "xiaxue-svg", artId: "take-apart" },
+      art: { kind: "mochi-svg", artId: "take-apart" },
     },
     {
       id: "take-turns",
@@ -143,7 +143,7 @@ export const TAKE_PHRASE_PACK: PhrasePack = {
       scene: "轮流交替：胡桃木双色沙漏在红绿交换箭头间流淌珊瑚沙与薄荷沙",
       grade: "primary",
       tags: ["primary", "middle", "collocation"],
-      art: { kind: "xiaxue-svg", artId: "take-turns" },
+      art: { kind: "mochi-svg", artId: "take-turns" },
     },
   ],
   recognitionNote: {

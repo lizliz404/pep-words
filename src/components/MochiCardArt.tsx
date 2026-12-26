@@ -1,17 +1,17 @@
-import "@/styles/xiaxue-motion.css";
+import "@/styles/mochi-motion.css";
 import type { PhraseCardData } from "@/data/phrase-packs/types";
 import { getPhraseArtBuilder } from "@/lib/phrase-art/registry";
-import type { XiaxueCard } from "@/lib/xiaxue-engine";
+import type { MochiCard } from "@/lib/mochi-engine";
 import { useId, useMemo } from "react";
 
-interface XiaxueCardArtProps {
-  card: PhraseCardData | XiaxueCard;
+interface MochiCardArtProps {
+  card: PhraseCardData | MochiCard;
   accentColor?: string;
   className?: string;
 }
 
-function hasInlineBuilder(card: PhraseCardData | XiaxueCard): card is XiaxueCard {
-  return typeof (card as XiaxueCard).buildSvg === "function";
+function hasInlineBuilder(card: PhraseCardData | MochiCard): card is MochiCard {
+  return typeof (card as MochiCard).buildSvg === "function";
 }
 
 function TypographicFallbackArt({
@@ -70,11 +70,11 @@ function TypographicFallbackArt({
   );
 }
 
-export default function XiaxueCardArt({
+export default function MochiCardArt({
   card,
   accentColor,
   className = "",
-}: XiaxueCardArtProps) {
+}: MochiCardArtProps) {
   const rawId = useId();
   const safePrefix = useMemo(() => "xx_" + rawId.replace(/[^a-zA-Z0-9_-]/g, ""), [rawId]);
   const svgMarkup = useMemo(() => {

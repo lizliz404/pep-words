@@ -25,17 +25,17 @@ function loadWordSet(relPath) {
 }
 
 /**
- * Scan src/lib/xiaxue-*-cards.ts for registered XIAXUE_*_ART_BUILDERS keys
+ * Scan src/lib/mochi-*-cards.ts for registered MOCHI_*_ART_BUILDERS keys
  * so the audit stays decoupled from SVG/browser imports and auto-discovers new art files.
  */
 function discoverRegisteredArtIds() {
   const libDir = path.join(ROOT, "src/lib");
   const artIds = new Set();
   for (const file of fs.readdirSync(libDir)) {
-    if (!/^xiaxue-.*-cards\.ts$/.test(file)) continue;
+    if (!/^mochi-.*-cards\.ts$/.test(file)) continue;
     const content = fs.readFileSync(path.join(libDir, file), "utf8");
     const blockMatch = content.match(
-      /export const XIAXUE_[A-Z0-9_]+_ART_BUILDERS\s*:\s*Record<[\s\S]*?>\s*=\s*\{([\s\S]*?)\};/,
+      /export const MOCHI_[A-Z0-9_]+_ART_BUILDERS\s*:\s*Record<[\s\S]*?>\s*=\s*\{([\s\S]*?)\};/,
     );
     if (!blockMatch) continue;
     for (const match of blockMatch[1].matchAll(/"([^"]+)"\s*:/g)) {
@@ -72,7 +72,7 @@ const issues = validatePhrasePacks(BASELINE_PHRASE_PACKS, knownArtIds);
 const packReports = BASELINE_PHRASE_PACKS.map((pack) => {
   const artMatched = pack.cards.filter((card) => {
     const artId =
-      card.art?.kind === "xiaxue-svg"
+      card.art?.kind === "mochi-svg"
         ? card.art.artId
         : card.art?.kind === "typographic"
           ? null
@@ -94,7 +94,7 @@ const packReports = BASELINE_PHRASE_PACKS.map((pack) => {
     if (c.inPrimary && c.inMiddle) k12.both += 1;
     if (c.bucket === "extension-only") k12.extensionOnly += 1;
     const artId =
-      card.art?.kind === "xiaxue-svg"
+      card.art?.kind === "mochi-svg"
         ? card.art.artId
         : card.art?.kind === "typographic"
           ? null

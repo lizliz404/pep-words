@@ -4,10 +4,10 @@ import {
   jellyBlob,
   paintedForm,
   sceneStage,
-  type XiaxueCard,
-} from "@/lib/xiaxue-engine";
+  type MochiCard,
+} from "@/lib/mochi-engine";
 
-export type XiaxueTakeCard = XiaxueCard;
+export type MochiTakeCard = MochiCard;
 
 const SVG_OPEN =
   '<svg viewBox="0 0 360 270" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">';
@@ -1064,7 +1064,7 @@ function buildTakeTurns(p: string): string {
   </svg>`;
 }
 
-export const XIAXUE_TAKE_ART_BUILDERS: Record<string, (p: string) => string> = {
+export const MOCHI_TAKE_ART_BUILDERS: Record<string, (p: string) => string> = {
   "take-off-plane": buildTakeOffPlane,
   "take-off-hat": buildTakeOffHat,
   "take-up": buildTakeUp,
@@ -1079,7 +1079,7 @@ export const XIAXUE_TAKE_ART_BUILDERS: Record<string, (p: string) => string> = {
   "take-turns": buildTakeTurns,
 };
 
-export const XIAXUE_TAKE_CARDS: XiaxueTakeCard[] = TAKE_PHRASE_PACK.cards.map((card) => ({
+export const MOCHI_TAKE_CARDS: MochiTakeCard[] = TAKE_PHRASE_PACK.cards.map((card) => ({
   id: card.id,
   word: card.word,
   ipa: card.ipa,
@@ -1087,6 +1087,6 @@ export const XIAXUE_TAKE_CARDS: XiaxueTakeCard[] = TAKE_PHRASE_PACK.cards.map((c
   tip: card.tip,
   scene: card.scene,
   buildSvg:
-    XIAXUE_TAKE_ART_BUILDERS[card.art?.kind === "xiaxue-svg" ? card.art.artId : card.id] ??
+    MOCHI_TAKE_ART_BUILDERS[card.art?.kind === "mochi-svg" ? card.art.artId : card.id] ??
     (() => ""),
 }));

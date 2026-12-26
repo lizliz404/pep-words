@@ -22,7 +22,7 @@ export const LOOK_PHRASE_PACK: PhrasePack = {
       scene: "看向星星：黄铜望远镜猫头鹰凝神盯住前方漂浮的金色折纸星",
       grade: "primary",
       tags: ["primary", "middle", "phrasal-verb"],
-      art: { kind: "xiaxue-svg", artId: "look-at" },
+      art: { kind: "mochi-svg", artId: "look-at" },
     },
     {
       id: "look-for",
@@ -33,7 +33,7 @@ export const LOOK_PHRASE_PACK: PhrasePack = {
       scene: "寻找钥匙：珊瑚红鹅颈复古台灯俯身打光，照亮地面的小金钥匙",
       grade: "primary",
       tags: ["primary", "middle", "phrasal-verb"],
-      art: { kind: "xiaxue-svg", artId: "look-for" },
+      art: { kind: "mochi-svg", artId: "look-for" },
     },
     {
       id: "look-up-dict",
@@ -44,7 +44,7 @@ export const LOOK_PHRASE_PACK: PhrasePack = {
       scene: "查阅词典：戴黄铜眼镜的敞开 A–Z 辞典精灵，用黄色高光扫过词条",
       grade: "primary",
       tags: ["primary", "middle", "phrasal-verb", "polysemy"],
-      art: { kind: "xiaxue-svg", artId: "look-up-dict" },
+      art: { kind: "mochi-svg", artId: "look-up-dict" },
     },
     {
       id: "look-up-sky",
@@ -55,7 +55,7 @@ export const LOOK_PHRASE_PACK: PhrasePack = {
       scene: "抬头看云：云朵茶杯鸭在青瓷杯里惬意仰头，看热气化成漂浮小云朵",
       grade: "primary",
       tags: ["primary", "middle", "phrasal-verb", "polysemy"],
-      art: { kind: "xiaxue-svg", artId: "look-up-sky" },
+      art: { kind: "mochi-svg", artId: "look-up-sky" },
     },
     {
       id: "look-after",
@@ -66,7 +66,7 @@ export const LOOK_PHRASE_PACK: PhrasePack = {
       scene: "细心照顾：波点黄绿雨伞精灵轻倾伞盖，护住番茄窝里的瞌睡小鸡",
       grade: "middle",
       tags: ["middle", "phrasal-verb"],
-      art: { kind: "xiaxue-svg", artId: "look-after" },
+      art: { kind: "mochi-svg", artId: "look-after" },
     },
     {
       id: "look-like",
@@ -77,7 +77,7 @@ export const LOOK_PHRASE_PACK: PhrasePack = {
       scene: "长得真像：草莓奶兔与可可奶熊双子牛奶盒并排站，中间亮起 ≈ 徽章",
       grade: "middle",
       tags: ["middle", "phrasal-verb"],
-      art: { kind: "xiaxue-svg", artId: "look-like" },
+      art: { kind: "mochi-svg", artId: "look-like" },
     },
     {
       id: "look-out",
@@ -88,7 +88,7 @@ export const LOOK_PHRASE_PACK: PhrasePack = {
       scene: "小心当心：橙白条纹路障锥小怪惊得原地跳起悬空，大眼瞪圆",
       grade: "middle",
       tags: ["middle", "phrasal-verb", "warning"],
-      art: { kind: "xiaxue-svg", artId: "look-out" },
+      art: { kind: "mochi-svg", artId: "look-out" },
     },
     {
       id: "look-through",
@@ -99,7 +99,7 @@ export const LOOK_PHRASE_PACK: PhrasePack = {
       scene: "快速浏览：紫蓝风琴色卡本精灵展开薄荷与鹅黄色卡页，快速翻阅",
       grade: "middle",
       tags: ["middle", "phrasal-verb"],
-      art: { kind: "xiaxue-svg", artId: "look-through" },
+      art: { kind: "mochi-svg", artId: "look-through" },
     },
     {
       id: "look-up-to",
@@ -110,7 +110,7 @@ export const LOOK_PHRASE_PACK: PhrasePack = {
       scene: "敬佩仰望：黄铜顶针小芽苗亮起星星眼，仰望发光的红白海岸灯塔",
       grade: "middle",
       tags: ["middle", "phrasal-verb"],
-      art: { kind: "xiaxue-svg", artId: "look-up-to" },
+      art: { kind: "mochi-svg", artId: "look-up-to" },
     },
     {
       id: "look-over",
@@ -121,7 +121,7 @@ export const LOOK_PHRASE_PACK: PhrasePack = {
       scene: "仔细检查：复古黄铜放大镜精灵凑近清单，逐条核对出三个绿勾",
       grade: "extension",
       tags: ["extension", "phrasal-verb"],
-      art: { kind: "xiaxue-svg", artId: "look-over" },
+      art: { kind: "mochi-svg", artId: "look-over" },
     },
     {
       id: "look-forward-to",
@@ -132,7 +132,7 @@ export const LOOK_PHRASE_PACK: PhrasePack = {
       scene: "满怀期待：复古绿邮筒小熊欢快弹起红旗，衔着星标 BIG DAY 信封",
       grade: "extension",
       tags: ["extension", "phrasal-verb"],
-      art: { kind: "xiaxue-svg", artId: "look-forward-to" },
+      art: { kind: "mochi-svg", artId: "look-forward-to" },
     },
     {
       id: "have-a-look",
@@ -143,7 +143,7 @@ export const LOOK_PHRASE_PACK: PhrasePack = {
       scene: "瞧一瞧：奶油薄荷复古拍立得相机小怪睁大镜头，吐出小太阳相纸",
       grade: "primary",
       tags: ["primary", "middle", "collocation"],
-      art: { kind: "xiaxue-svg", artId: "have-a-look" },
+      art: { kind: "mochi-svg", artId: "have-a-look" },
     },
   ],
   recognitionNote: {

@@ -13,7 +13,7 @@ export interface PhraseExample {
 
 export type PhraseArtSpec =
   | {
-      kind: "xiaxue-svg";
+      kind: "mochi-svg";
       /** Lookup key in src/lib/phrase-art/registry.ts */
       artId: string;
     }

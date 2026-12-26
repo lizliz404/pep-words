@@ -268,13 +268,13 @@ export function validatePhrasePacks(
         seenWords.set(normWord, list);
       }
 
-      if (knownArtIds && card.art?.kind === "xiaxue-svg" && !knownArtIds.has(card.art.artId)) {
+      if (knownArtIds && card.art?.kind === "mochi-svg" && !knownArtIds.has(card.art.artId)) {
         issues.push({
           severity: "warning",
           packId: pack.id,
           cardId: card.id,
           code: "missing-art-ref",
-          message: `Card "${card.id}" references missing Xiaxue SVG artId "${card.art.artId}" (will use typographic fallback).`,
+          message: `Card "${card.id}" references missing Mochi SVG artId "${card.art.artId}" (will use typographic fallback).`,
         });
       }
     }

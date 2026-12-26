@@ -4,20 +4,20 @@
  * Cards without a registered SVG builder gracefully render a typographic fallback card.
  */
 
-import { XIAXUE_LOOK_ART_BUILDERS } from "@/lib/xiaxue-look-cards";
-import { XIAXUE_TAKE_ART_BUILDERS } from "@/lib/xiaxue-take-cards";
+import { MOCHI_LOOK_ART_BUILDERS } from "@/lib/mochi-look-cards";
+import { MOCHI_TAKE_ART_BUILDERS } from "@/lib/mochi-take-cards";
 import type { PhraseCardData } from "@/data/phrase-packs/types";
 
 export type PhraseSvgBuilder = (prefix: string) => string;
 
 export const PHRASE_ART_BUILDERS: Readonly<Record<string, PhraseSvgBuilder>> = {
-  ...XIAXUE_LOOK_ART_BUILDERS,
-  ...XIAXUE_TAKE_ART_BUILDERS,
+  ...MOCHI_LOOK_ART_BUILDERS,
+  ...MOCHI_TAKE_ART_BUILDERS,
 };
 
 export function resolveArtId(card: Pick<PhraseCardData, "id" | "art">): string | undefined {
   if (card.art?.kind === "typographic") return undefined;
-  if (card.art?.kind === "xiaxue-svg") return card.art.artId;
+  if (card.art?.kind === "mochi-svg") return card.art.artId;
   return card.id;
 }
 
