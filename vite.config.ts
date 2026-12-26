@@ -5,7 +5,7 @@ import path from "node:path";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  base: "./",
+  base: "/",
   plugins: [react(), Icons({ compiler: "jsx", jsx: "react" }), tailwindcss()],
   resolve: {
     alias: {

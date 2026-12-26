@@ -14,6 +14,7 @@
     "words:enrich-dict": "python3 scripts/enrich-from-dictionaries.py",
     "words:validate": "python3 scripts/validate-word-data.py",
     "words:validate-enrichment": "python3 scripts/validate-enrichment.py",
+    "audit:phrases": "node scripts/audit-phrase-packs.mjs",
     "seo:build": "python3 scripts/build-seo-pages.py"
   },
   "dependencies": {

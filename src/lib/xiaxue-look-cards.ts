@@ -1,19 +1,13 @@
+import { LOOK_PHRASE_PACK } from "@/data/phrase-packs/packs/look";
 import {
   groundShadow,
   jellyBlob,
   paintedForm,
   sceneStage,
+  type XiaxueCard,
 } from "@/lib/xiaxue-engine";
 
-export interface XiaxueLookCard {
-  id: string;
-  word: string;
-  ipa: string;
-  zh: string;
-  tip: string;
-  scene: string;
-  buildSvg: (p: string) => string;
-}
+export type XiaxueLookCard = XiaxueCard;
 
 const SVG_OPEN =
   '<svg viewBox="0 0 360 270" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">';
@@ -1067,113 +1061,29 @@ function buildHaveALook(p: string): string {
   </svg>`;
 }
 
-export const XIAXUE_LOOK_CARDS: XiaxueLookCard[] = [
-  {
-    id: "look-at",
-    word: "look at",
-    ipa: "/lʊk æt/",
-    zh: "看向",
-    tip: "望远镜猫头鹰稳稳举起双筒镜，紧紧盯住前方发光的小星星。",
-    scene: "看向星星：黄铜望远镜猫头鹰凝神盯住前方漂浮的金色折纸星",
-    buildSvg: buildLookAt,
-  },
-  {
-    id: "look-for",
-    word: "look for",
-    ipa: "/lʊk fɔː(r)/",
-    zh: "寻找",
-    tip: "鹅颈台灯小精灵弯腰探头，暖黄光锥照亮地上藏着的小金钥匙。",
-    scene: "寻找钥匙：珊瑚红鹅颈复古台灯俯身打光，照亮地面的小金钥匙",
-    buildSvg: buildLookFor,
-  },
-  {
-    id: "look-up-dict",
-    word: "look up",
-    ipa: "/lʊk ʌp/",
-    zh: "查阅",
-    tip: "敞开的 A–Z 辞典精灵瞪大眼镜，荧光黄光条精准扫过目标词条。",
-    scene: "查阅词典：戴黄铜眼镜的敞开 A–Z 辞典精灵，用黄色高光扫过词条",
-    buildSvg: buildLookUpDict,
-  },
-  {
-    id: "look-up-sky",
-    word: "look up",
-    ipa: "/lʊk ʌp/",
-    zh: "抬头看",
-    tip: "青瓷茶杯里的奶油小鸭高高仰头，望着热气化成的蓬松小云朵升空。",
-    scene: "抬头看云：云朵茶杯鸭在青瓷杯里惬意仰头，看热气化成漂浮小云朵",
-    buildSvg: buildLookUpSky,
-  },
-  {
-    id: "look-after",
-    word: "look after",
-    ipa: "/lʊk ˈɑːftə(r)/",
-    zh: "照顾",
-    tip: "微笑的波点伞精灵温柔倾身，替红番茄窝里的瞌睡小鸡挡住细雨。",
-    scene: "细心照顾：波点黄绿雨伞精灵轻倾伞盖，护住番茄窝里的瞌睡小鸡",
-    buildSvg: buildLookAfter,
-  },
-  {
-    id: "look-like",
-    word: "look like",
-    ipa: "/lʊk laɪk/",
-    zh: "看起来像",
-    tip: "草莓奶小兔盒与可可奶小熊盒排排站，头顶浮出 ≈ 果冻徽章。",
-    scene: "长得真像：草莓奶兔与可可奶熊双子牛奶盒并排站，中间亮起 ≈ 徽章",
-    buildSvg: buildLookLike,
-  },
-  {
-    id: "look-out",
-    word: "look out",
-    ipa: "/lʊk aʊt/",
-    zh: "小心！",
-    tip: "条纹路障锥小怪吓得腾空跳起、瞪大圆眼，一眼看懂「当心！」",
-    scene: "小心当心：橙白条纹路障锥小怪惊得原地跳起悬空，大眼瞪圆",
-    buildSvg: buildLookOut,
-  },
-  {
-    id: "look-through",
-    word: "look through",
-    ipa: "/lʊk θruː/",
-    zh: "翻看 / 浏览",
-    tip: "风琴色卡本精灵背后彩色卡页如羽毛般连续翻开，目光快速扫过。",
-    scene: "快速浏览：紫蓝风琴色卡本精灵展开薄荷与鹅黄色卡页，快速翻阅",
-    buildSvg: buildLookThrough,
-  },
-  {
-    id: "look-up-to",
-    word: "look up to",
-    ipa: "/lʊk ʌp tuː/",
-    zh: "敬佩 / 仰望",
-    tip: "黄铜顶针里的小芽苗冒出金色星星眼，仰望高大温暖的红白灯塔。",
-    scene: "敬佩仰望：黄铜顶针小芽苗亮起星星眼，仰望发光的红白海岸灯塔",
-    buildSvg: buildLookUpTo,
-  },
-  {
-    id: "look-over",
-    word: "look over",
-    ipa: "/lʊk ˈəʊvə(r)/",
-    zh: "检查",
-    tip: "复古黄铜单镜精灵凑近清单卡片，逐行核对并点亮 3 个清脆绿勾。",
-    scene: "仔细检查：复古黄铜放大镜精灵凑近清单，逐条核对出三个绿勾",
-    buildSvg: buildLookOver,
-  },
-  {
-    id: "look-forward-to",
-    word: "look forward to",
-    ipa: "/lʊk ˈfɔːwəd tuː/",
-    zh: "期待",
-    tip: "复古绿邮筒小熊弹起小红旗、衔着金色星标 BIG DAY 信封满怀期待。",
-    scene: "满怀期待：复古绿邮筒小熊欢快弹起红旗，衔着星标 BIG DAY 信封",
-    buildSvg: buildLookForwardTo,
-  },
-  {
-    id: "have-a-look",
-    word: "have a look",
-    ipa: "/hæv ə lʊk/",
-    zh: "看一看",
-    tip: "复古拍立得相机小怪睁大圆镜头，咔嚓吐出一张带小太阳的相纸。",
-    scene: "瞧一瞧：奶油薄荷复古拍立得相机小怪睁大镜头，吐出小太阳相纸",
-    buildSvg: buildHaveALook,
-  },
-];
+export const XIAXUE_LOOK_ART_BUILDERS: Record<string, (p: string) => string> = {
+  "look-at": buildLookAt,
+  "look-for": buildLookFor,
+  "look-up-dict": buildLookUpDict,
+  "look-up-sky": buildLookUpSky,
+  "look-after": buildLookAfter,
+  "look-like": buildLookLike,
+  "look-out": buildLookOut,
+  "look-through": buildLookThrough,
+  "look-up-to": buildLookUpTo,
+  "look-over": buildLookOver,
+  "look-forward-to": buildLookForwardTo,
+  "have-a-look": buildHaveALook,
+};
+
+export const XIAXUE_LOOK_CARDS: XiaxueLookCard[] = LOOK_PHRASE_PACK.cards.map((card) => ({
+  id: card.id,
+  word: card.word,
+  ipa: card.ipa,
+  zh: card.zh,
+  tip: card.tip,
+  scene: card.scene,
+  buildSvg:
+    XIAXUE_LOOK_ART_BUILDERS[card.art?.kind === "xiaxue-svg" ? card.art.artId : card.id] ??
+    (() => ""),
+}));

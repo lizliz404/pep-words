@@ -13,7 +13,9 @@ import "./styles/premium-one-pager.css";
 const cleanPath = window.location.pathname.replace(/\/+$/, "");
 const isLegacyBluePage = cleanPath === "/legacy-blue";
 const isLookLessonPage = cleanPath === "/lesson-look/previous";
-const isActionPairsPage = cleanPath === "/lesson-look";
+const phraseRouteMatch = cleanPath.match(/^\/phrases(?:\/([^/]+))?$/);
+const isActionPairsPage = cleanPath === "/lesson-look" || phraseRouteMatch !== null;
+const routePackId = phraseRouteMatch?.[1] ? decodeURIComponent(phraseRouteMatch[1]) : undefined;
 document.body.classList.toggle("legacy-blue", isLegacyBluePage);
 
 function LessonFallback() {
@@ -30,7 +32,7 @@ function LessonFallback() {
 createRoot(document.getElementById("root")!).render(
   isActionPairsPage ? (
     <Suspense fallback={<LessonFallback />}>
-      <ActionPairsLesson />
+      <ActionPairsLesson routePackId={routePackId} />
     </Suspense>
   ) : isLookLessonPage ? (
     <Suspense fallback={<LessonFallback />}>

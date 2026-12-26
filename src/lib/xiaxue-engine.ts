@@ -10,6 +10,16 @@
    5. Restrained, expressive colored pill & graphic micro-faces
    ============================================================================ */
 
+export interface XiaxueCard {
+  id: string;
+  word: string;
+  ipa: string;
+  zh: string;
+  tip: string;
+  scene: string;
+  buildSvg: (p: string) => string;
+}
+
 let uidCounter = 0;
 
 export function makeUid(prefix: string): string {

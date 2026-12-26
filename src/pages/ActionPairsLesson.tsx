@@ -5,60 +5,191 @@ import {
   GridIcon,
   LayersIcon,
   LogoIcon,
+  PlusIcon,
   PrinterIcon,
 } from "@/components/Icons";
+import { NewPackModal, PhraseCardModal } from "@/components/PhrasePackEditorModal";
 import PrintableFlashcards from "@/components/PrintableFlashcards";
 import ShareButton from "@/components/ShareButton";
 import XiaxueCardArt from "@/components/XiaxueCardArt";
-import HeroiconsEye from "~icons/heroicons/eye";
-import HeroiconsSpeakerWave from "~icons/heroicons/speaker-wave";
+import type {
+  PhraseCardData,
+  PhrasePack,
+  PhrasePackOverlay,
+  ResolvedPhraseCard,
+  ResolvedPhrasePack,
+} from "@/data/phrase-packs/types";
+import { getDefaultPackId, resolveAllPacks } from "@/data/phrase-packs/registry";
 import { getDictionary, getStoredLocale } from "@/i18n";
 import { playWordAudio } from "@/lib/audio";
 import type { FlashcardItem } from "@/lib/custom-decks";
-import { XIAXUE_LOOK_CARDS } from "@/lib/xiaxue-look-cards";
+import {
+  addCard,
+  addCustomPack,
+  countOverlayChanges,
+  createPhraseId,
+  downloadOverlayJson,
+  loadPhraseOverlay,
+  moveCardInOrder,
+  parseOverlayJson,
+  patchCard,
+  removeOrSoftDeleteCard,
+  revertAll,
+  revertCard,
+  revertPack,
+  savePhraseOverlay,
+  toggleHideCard,
+} from "@/lib/phrase-packs/overlay-store";
 import { secondaryButtonClass, speakerButtonClass } from "@/pages/VocabularyLearner";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import HeroiconsEye from "~icons/heroicons/eye";
+import HeroiconsSpeakerWave from "~icons/heroicons/speaker-wave";
+import HeroiconsWrenchScrewdriver from "~icons/heroicons/wrench-screwdriver";
 
 type LessonMode = "grid" | "cards";
 
-const LOOK_UPON_CARD: FlashcardItem = {
-  id: "look-upon",
-  word: "look upon",
-  phonetic: "/lʊk əˈpɒn/",
-  meaning: "把…看作，认为（正式用语）",
-  exampleEn: "I look upon him as a friend.",
-  exampleCn: "我把他看作朋友。",
-};
+interface ActionPairsLessonProps {
+  /** Optional pack ID extracted from route path (e.g. /phrases/:packId). */
+  routePackId?: string;
+}
 
-export default function ActionPairsLesson() {
+function readInitialPackId(packs: ResolvedPhrasePack[], routePackId?: string): string {
+  const fallback = packs[0]?.id ?? getDefaultPackId();
+  if (routePackId) {
+    const match = packs.find((p) => p.id.toLowerCase() === routePackId.toLowerCase());
+    if (match) return match.id;
+  }
+  if (typeof window !== "undefined") {
+    const raw = new URLSearchParams(window.location.search).get("set");
+    if (raw) {
+      const match = packs.find((p) => p.id.toLowerCase() === raw.toLowerCase());
+      if (match) return match.id;
+    }
+  }
+  return fallback;
+}
+
+function syncPackUrl(nextPackId: string, defaultPackId: string) {
+  if (typeof window === "undefined") return;
+  const url = new URL(window.location.href);
+  const path = url.pathname.replace(/\/+$/, "");
+  if (path === "/phrases" || path.startsWith("/phrases/")) {
+    url.pathname = `/phrases/${encodeURIComponent(nextPackId)}`;
+    url.searchParams.delete("set");
+  } else {
+    if (nextPackId === defaultPackId) {
+      url.searchParams.delete("set");
+    } else {
+      url.searchParams.set("set", nextPackId);
+    }
+  }
+  url.searchParams.delete("focus");
+  window.history.replaceState({}, "", url.toString());
+}
+
+export default function ActionPairsLesson({ routePackId }: ActionPairsLessonProps) {
   const locale = getStoredLocale();
   const isZh = locale === "zh";
   const dictionary = getDictionary(locale);
 
-  const verbs = XIAXUE_LOOK_CARDS;
+  const [overlay, setOverlay] = useState<PhrasePackOverlay>(() => loadPhraseOverlay());
+  const packs = useMemo(() => resolveAllPacks(overlay), [overlay]);
+  const defaultPackId = packs[0]?.id ?? getDefaultPackId();
+
+  const [activePackId, setActivePackId] = useState<string>(() =>
+    readInitialPackId(packs, routePackId),
+  );
+  const activePack = useMemo(
+    () => packs.find((p) => p.id === activePackId) ?? packs[0],
+    [activePackId, packs],
+  );
+
+  // Keep activePackId valid if a custom pack is reverted or removed.
+  useEffect(() => {
+    if (activePack && activePack.id !== activePackId) {
+      setActivePackId(activePack.id);
+    }
+  }, [activePack, activePackId]);
+
+  const [manageMode, setManageMode] = useState(false);
+  const [showHidden, setShowHidden] = useState(true);
+  const [editorState, setEditorState] = useState<
+    | { kind: "closed" }
+    | { kind: "add-card" }
+    | { kind: "edit-card"; card: ResolvedPhraseCard }
+    | { kind: "add-pack" }
+  >({ kind: "closed" });
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const importInputRef = useRef<HTMLInputElement | null>(null);
+  const touchStartXRef = useRef<number | null>(null);
+
+  const visibleCards = useMemo(() => {
+    if (!activePack) return [];
+    if (manageMode && showHidden) {
+      return activePack.allCards;
+    }
+    return activePack.cards;
+  }, [activePack, manageMode, showHidden]);
 
   const [mode, setMode] = useState<LessonMode>(() => {
     if (typeof window === "undefined") return "grid";
     return new URLSearchParams(window.location.search).get("mode") === "cards" ? "cards" : "grid";
   });
+
   const [focusId, setFocusId] = useState<string | null>(() => {
-    if (typeof window === "undefined") return null;
+    if (typeof window === "undefined" || !activePack) return null;
     const focusParam = new URLSearchParams(window.location.search).get("focus");
     if (!focusParam) return null;
-    const matchIdx = verbs.findIndex((v) => v.word.toLowerCase() === focusParam.toLowerCase());
-    return matchIdx >= 0 ? `verb-${matchIdx}` : null;
+    const match = activePack.cards.find(
+      (c) => c.word.toLowerCase() === focusParam.toLowerCase() || c.id === focusParam,
+    );
+    return match ? match.id : null;
   });
+
   const [cardIndex, setCardIndex] = useState(() => {
-    if (typeof window === "undefined") return 0;
+    if (typeof window === "undefined" || !activePack) return 0;
     const focusParam = new URLSearchParams(window.location.search).get("focus");
     if (!focusParam) return 0;
-    const matchIdx = verbs.findIndex((v) => v.word.toLowerCase() === focusParam.toLowerCase());
+    const matchIdx = activePack.cards.findIndex(
+      (c) => c.word.toLowerCase() === focusParam.toLowerCase() || c.id === focusParam,
+    );
     return matchIdx >= 0 ? matchIdx : 0;
   });
   const [isFlipped, setIsFlipped] = useState(false);
   const [showPrint, setShowPrint] = useState(false);
 
-  const touchStartXRef = useRef<number | null>(null);
+  const commitOverlay = useCallback((next: PhrasePackOverlay, message?: string) => {
+    setOverlay(next);
+    savePhraseOverlay(next);
+    if (message) {
+      setNotice(message);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(() => setNotice(null), 2800);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
+
+  useEffect(() => {
+    if (!activePack) return;
+    if (cardIndex >= activePack.cards.length) {
+      setCardIndex(Math.max(0, activePack.cards.length - 1));
+    }
+  }, [activePack, cardIndex]);
+
+  const handleSelectPack = useCallback(
+    (nextId: string) => {
+      setActivePackId(nextId);
+      setFocusId(null);
+      setCardIndex(0);
+      setIsFlipped(false);
+      syncPackUrl(nextId, defaultPackId);
+    },
+    [defaultPackId],
+  );
 
   useEffect(() => {
     if (focusId === null) return;
@@ -78,19 +209,20 @@ export default function ActionPairsLesson() {
     };
   }, [focusId]);
 
+  const studyCards = activePack?.cards ?? [];
+
   const moveCard = useCallback(
     (dir: "prev" | "next") => {
       setCardIndex((idx) =>
-        dir === "prev" ? Math.max(0, idx - 1) : Math.min(verbs.length - 1, idx + 1),
+        dir === "prev" ? Math.max(0, idx - 1) : Math.min(Math.max(0, studyCards.length - 1), idx + 1),
       );
       setIsFlipped(false);
     },
-    [verbs.length],
+    [studyCards.length],
   );
 
-  // Keyboard shortcuts in flip-card mode
   useEffect(() => {
-    if (mode !== "cards" || showPrint) return;
+    if (mode !== "cards" || showPrint || editorState.kind !== "closed") return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "ArrowLeft") {
         moveCard("prev");
@@ -103,39 +235,174 @@ export default function ActionPairsLesson() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [mode, showPrint, moveCard]);
+  }, [mode, showPrint, editorState.kind, moveCard]);
 
   const toggleFocus = useCallback((id: string) => {
     setFocusId((current) => (current === id ? null : id));
   }, []);
 
   const printableCards: FlashcardItem[] = useMemo(() => {
-    const list: FlashcardItem[] = verbs.map((verb, idx) => ({
-      id: `look-${idx + 1}`,
-      word: verb.word,
-      phonetic: verb.ipa,
-      meaning: verb.zh || "",
-      exampleEn: verb.tip || verb.scene,
+    if (!activePack) return [];
+    const list: FlashcardItem[] = activePack.cards.map((card) => ({
+      id: card.id,
+      word: card.word,
+      phonetic: card.ipa,
+      meaning: card.zh || "",
+      exampleEn: card.tip || card.scene,
     }));
-    list.push(LOOK_UPON_CARD);
+    if (activePack.recognitionNote) {
+      const note = activePack.recognitionNote.card;
+      list.push({
+        id: note.id,
+        word: note.word,
+        phonetic: note.phonetic,
+        meaning: note.meaning,
+        exampleEn: note.exampleEn,
+        exampleCn: note.exampleCn,
+      });
+    }
     return list;
-  }, [verbs]);
+  }, [activePack]);
 
   const getShareUrl = () => {
     const url = new URL(window.location.href);
+    const path = url.pathname.replace(/\/+$/, "");
     url.search = "";
+    if (activePack && path !== "/phrases" && !path.startsWith("/phrases/")) {
+      if (activePack.id !== defaultPackId) {
+        url.searchParams.set("set", activePack.id);
+      }
+    }
     if (mode === "cards") {
       url.searchParams.set("mode", "cards");
-    } else if (focusId) {
-      const idx = Number(focusId.replace("verb-", ""));
-      if (!Number.isNaN(idx) && verbs[idx]) {
-        url.searchParams.set("focus", verbs[idx].word);
+    } else if (focusId && activePack) {
+      const matched = activePack.cards.find((c) => c.id === focusId);
+      if (matched) {
+        url.searchParams.set("focus", matched.word);
       }
     }
     return url.toString();
   };
 
-  const activeVerb = verbs[cardIndex] ?? verbs[0];
+  const handleSaveCard = useCallback(
+    (cardInput: Omit<PhraseCardData, "id">, existingId?: string) => {
+      if (!activePack) return;
+      if (existingId) {
+        const next = patchCard(overlay, activePack.id, existingId, cardInput);
+        commitOverlay(next, isZh ? `已保存「${cardInput.word}」的本地修改` : `Saved local edit for "${cardInput.word}"`);
+      } else {
+        const existingIds = new Set(packs.flatMap((p) => p.allCards.map((c) => c.id)));
+        const id = createPhraseId(activePack.id, cardInput.word, existingIds);
+        const next = addCard(overlay, activePack.id, { ...cardInput, id });
+        commitOverlay(next, isZh ? `已新增「${cardInput.word}」` : `Added "${cardInput.word}"`);
+      }
+      setEditorState({ kind: "closed" });
+    },
+    [activePack, commitOverlay, isZh, overlay, packs],
+  );
+
+  const handleRevertCard = useCallback(
+    (cardId: string) => {
+      if (!activePack) return;
+      const next = revertCard(overlay, activePack.id, cardId);
+      commitOverlay(next, isZh ? "已还原该卡片到默认版本" : "Card reverted to baseline");
+      setEditorState({ kind: "closed" });
+    },
+    [activePack, commitOverlay, isZh, overlay],
+  );
+
+  const handleToggleHide = useCallback(
+    (cardId: string, nextHidden: boolean) => {
+      if (!activePack) return;
+      const next = toggleHideCard(overlay, activePack.id, cardId, nextHidden);
+      commitOverlay(
+        next,
+        nextHidden
+          ? isZh
+            ? "已隐藏该卡片（可随时恢复）"
+            : "Card hidden (reversible)"
+          : isZh
+            ? "已重新显示该卡片"
+            : "Card visible again",
+      );
+      setEditorState({ kind: "closed" });
+    },
+    [activePack, commitOverlay, isZh, overlay],
+  );
+
+  const handleDeleteOrRemove = useCallback(
+    (cardId: string) => {
+      if (!activePack) return;
+      const next = removeOrSoftDeleteCard(overlay, activePack.id, cardId);
+      commitOverlay(next, isZh ? "已移除该卡片（默认卡可随时还原）" : "Card removed");
+      setEditorState({ kind: "closed" });
+    },
+    [activePack, commitOverlay, isZh, overlay],
+  );
+
+  const handleMoveOrder = useCallback(
+    (cardId: string, dir: "up" | "down") => {
+      if (!activePack) return;
+      const orderedIds = visibleCards.map((c) => c.id);
+      const next = moveCardInOrder(overlay, activePack.id, orderedIds, cardId, dir);
+      commitOverlay(next, isZh ? "已调整卡片顺序" : "Card reordered");
+    },
+    [activePack, commitOverlay, isZh, overlay, visibleCards],
+  );
+
+  const handleRevertPack = useCallback(() => {
+    if (!activePack) return;
+    const next = revertPack(overlay, activePack.id);
+    commitOverlay(next, isZh ? `已将「${activePack.headword}」全部还原为默认` : `Reverted "${activePack.headword}"`);
+  }, [activePack, commitOverlay, isZh, overlay]);
+
+  const handleRevertAll = useCallback(() => {
+    commitOverlay(revertAll(), isZh ? "已清空所有本地覆写，恢复默认词包" : "All overrides cleared");
+  }, [commitOverlay, isZh]);
+
+  const handleCreatePack = useCallback(
+    (pack: PhrasePack) => {
+      const next = addCustomPack(overlay, pack);
+      commitOverlay(next, isZh ? `已创建短语包「${pack.tabZh}」` : `Created pack "${pack.id}"`);
+      setActivePackId(pack.id);
+      syncPackUrl(pack.id, defaultPackId);
+      setEditorState({ kind: "closed" });
+      setManageMode(true);
+    },
+    [commitOverlay, defaultPackId, isZh, overlay],
+  );
+
+  const handleImportFile = useCallback(
+    async (event: React.ChangeEvent<HTMLInputElement>) => {
+      const file = event.target.files?.[0];
+      event.target.value = "";
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const result = parseOverlayJson(text);
+        if (!result.ok) {
+          setNotice(isZh ? `导入失败：${result.error}` : `Import failed: ${result.error}`);
+          return;
+        }
+        commitOverlay(result.overlay, isZh ? "已导入本地覆写配置" : "Imported overlay JSON");
+      } catch {
+        setNotice(isZh ? "读取文件失败" : "Failed to read file");
+      }
+    },
+    [commitOverlay, isZh],
+  );
+
+  const totalOverlayChanges = countOverlayChanges(overlay);
+  const activeCard = studyCards[cardIndex] ?? studyCards[0];
+  const noteInfo = activePack?.recognitionNote;
+
+  if (!activePack) {
+    return (
+      <main className="container py-12">
+        <p className="text-sm text-[#6c6258]">{isZh ? "暂无可用短语包。" : "No phrase packs registered."}</p>
+      </main>
+    );
+  }
 
   return (
     <div className="min-h-screen">
@@ -193,8 +460,48 @@ export default function ActionPairsLesson() {
             <h1 className="mt-1 text-2xl font-semibold text-[#241f1a] sm:text-3xl">
               {isZh ? "短语小课堂" : "Phrase Studio"}
             </h1>
-            <p className="mt-1 text-sm font-semibold text-[#6c6258]">
-              {isZh ? "look · 看的短语（12 张手绘风动态卡）" : "look · 12 Illustrated Phrase Cards"}
+
+            <div
+              role="tablist"
+              aria-label={isZh ? "选择动词家族" : "Choose verb family"}
+              className="mt-3 inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#d6cbbb] bg-[#efe4d3]/80 p-1"
+            >
+              {packs.map((pack) => {
+                const isActive = pack.id === activePack.id;
+                return (
+                  <button
+                    key={pack.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => handleSelectPack(pack.id)}
+                    className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition sm:text-sm ${
+                      isActive
+                        ? "bg-[#312a22] text-[#f8f2e7] shadow-sm"
+                        : "text-[#6c6258] hover:text-[#312a22]"
+                    }`}
+                  >
+                    <span>{isZh ? pack.tabZh : pack.tabEn}</span>
+                    {pack.hasOverrides ? (
+                      <span
+                        className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full bg-amber-400 align-middle"
+                        aria-label={isZh ? "含本地修改" : "Modified locally"}
+                      />
+                    ) : null}
+                  </button>
+                );
+              })}
+            </div>
+
+            <p className="mt-2.5 text-sm font-semibold text-[#6c6258]">
+              {isZh ? activePack.subtitleZh : activePack.subtitleEn}
+              {activePack.hasOverrides ? (
+                <span className="ml-2 inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-900">
+                  {isZh
+                    ? `已修改 ${activePack.modifiedCardCount} · 新增 ${activePack.addedCardCount}`
+                    : `${activePack.modifiedCardCount} edited · ${activePack.addedCardCount} added`}
+                </span>
+              ) : null}
             </p>
             <p className="mt-1.5 text-sm leading-6 text-[#6c6258]">
               {mode === "grid"
@@ -253,10 +560,122 @@ export default function ActionPairsLesson() {
               <PrinterIcon className="h-[18px] w-[18px]" />
               <span>{isZh ? "打印双面卡" : "Print"}</span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => setManageMode((v) => !v)}
+              aria-pressed={manageMode}
+              className={`inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+                manageMode
+                  ? "border-[#312a22] bg-[#312a22] text-[#f8f2e7]"
+                  : "border-[#d6cbbb] bg-[#f8f2e7]/92 text-[#312a22] hover:bg-[#f3eadc]"
+              }`}
+            >
+              <HeroiconsWrenchScrewdriver className="h-4 w-4" />
+              <span>{manageMode ? (isZh ? "完成编辑" : "Done") : isZh ? "管理" : "Edit"}</span>
+            </button>
           </div>
         </div>
 
-        {mode === "cards" && activeVerb ? (
+        {notice ? (
+          <div
+            role="status"
+            className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50/90 px-4 py-2.5 text-xs font-semibold text-emerald-900 sm:text-sm"
+          >
+            {notice}
+          </div>
+        ) : null}
+
+        {manageMode ? (
+          <section
+            aria-label={isZh ? "词包本地管理" : "Phrase pack management"}
+            className="mb-5 flex flex-wrap items-center gap-2 rounded-[1.25rem] border border-[#c3b5a0] bg-[#f3eadc]/90 px-4 py-3"
+          >
+            <button
+              type="button"
+              onClick={() => setEditorState({ kind: "add-card" })}
+              className="inline-flex min-h-9 items-center gap-1 rounded-full bg-[#312a22] px-3.5 py-1.5 text-xs font-semibold text-[#f8f2e7] transition hover:bg-[#241f1a]"
+            >
+              <PlusIcon className="h-3.5 w-3.5" />
+              <span>{isZh ? "新增短语" : "Add phrase"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setEditorState({ kind: "add-pack" })}
+              className="inline-flex min-h-9 items-center gap-1 rounded-full border border-[#d6cbbb] bg-[#fffdf8] px-3.5 py-1.5 text-xs font-semibold text-[#312a22] transition hover:bg-[#efe4d3]"
+            >
+              <PlusIcon className="h-3.5 w-3.5" />
+              <span>{isZh ? "新建词包" : "New pack"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowHidden((v) => !v)}
+              aria-pressed={showHidden}
+              className="inline-flex min-h-9 items-center rounded-full border border-[#d6cbbb] bg-[#fffdf8] px-3.5 py-1.5 text-xs font-semibold text-[#5f564d] transition hover:text-[#241f1a]"
+            >
+              {showHidden
+                ? isZh
+                  ? "显示隐藏/已删"
+                  : "Showing hidden"
+                : isZh
+                  ? "仅看启用中"
+                  : "Active only"}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => downloadOverlayJson(overlay)}
+              className="inline-flex min-h-9 items-center rounded-full border border-[#d6cbbb] bg-[#fffdf8] px-3.5 py-1.5 text-xs font-semibold text-[#5f564d] transition hover:text-[#241f1a]"
+            >
+              {isZh ? "导出 JSON" : "Export JSON"}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => importInputRef.current?.click()}
+              className="inline-flex min-h-9 items-center rounded-full border border-[#d6cbbb] bg-[#fffdf8] px-3.5 py-1.5 text-xs font-semibold text-[#5f564d] transition hover:text-[#241f1a]"
+            >
+              {isZh ? "导入 JSON" : "Import JSON"}
+            </button>
+            <input
+              ref={importInputRef}
+              type="file"
+              accept="application/json,.json"
+              onChange={handleImportFile}
+              className="hidden"
+            />
+
+            {activePack.hasOverrides ? (
+              <button
+                type="button"
+                onClick={handleRevertPack}
+                className="inline-flex min-h-9 items-center rounded-full border border-amber-300 bg-amber-50 px-3.5 py-1.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-100"
+              >
+                {isZh ? `↺ 还原「${activePack.headword}」` : `↺ Reset "${activePack.headword}"`}
+              </button>
+            ) : null}
+
+            {totalOverlayChanges > 1 ? (
+              <button
+                type="button"
+                onClick={handleRevertAll}
+                className="inline-flex min-h-9 items-center rounded-full border border-rose-200 bg-rose-50 px-3.5 py-1.5 text-xs font-semibold text-rose-800 transition hover:bg-rose-100"
+              >
+                {isZh ? "↺ 还原全部词包" : "↺ Reset all"}
+              </button>
+            ) : null}
+
+            <span className="ml-auto text-[11px] font-medium text-[#7c7164]">
+              {isZh
+                ? `可见 ${activePack.cards.length} / 总计 ${activePack.allCards.length}`
+                : `${activePack.cards.length} visible / ${activePack.allCards.length} total`}
+            </span>
+          </section>
+        ) : null}
+
+        {mode === "cards" && activeCard ? (
           <section className="mx-auto max-w-2xl space-y-5">
             <div
               role="button"
@@ -283,27 +702,31 @@ export default function ActionPairsLesson() {
               }}
               className="overflow-hidden rounded-[2rem] border border-[#d6cbbb] bg-[#fffdf8] shadow-[0_28px_60px_-42px_rgba(49,42,34,0.48)] transition select-none hover:border-[#b8a893]"
             >
-              <XiaxueCardArt card={activeVerb} className="bg-[#fffdf5]" />
+              <XiaxueCardArt
+                card={activeCard}
+                accentColor={activePack.accentColor}
+                className="bg-[#fffdf5]"
+              />
               <div className="border-t border-[#ece2d2] px-6 py-6 text-center">
                 {!isFlipped ? (
                   <div className="space-y-1.5">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8a7f72]">
                       {isZh ? "正面 · 轻点或按空格翻看释义" : "FRONT · Tap or Space to flip"}
                     </p>
-                    <p className="text-3xl font-semibold text-[#241f1a]">{activeVerb.word}</p>
-                    {activeVerb.ipa ? (
-                      <p className="text-sm text-[#8a7f72]">{activeVerb.ipa}</p>
+                    <p className="text-3xl font-semibold text-[#241f1a]">{activeCard.word}</p>
+                    {activeCard.ipa ? (
+                      <p className="text-sm text-[#8a7f72]">{activeCard.ipa}</p>
                     ) : null}
                   </div>
                 ) : (
                   <div className="space-y-2">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-sky-700/80">
-                      {activeVerb.word} · {activeVerb.ipa}
+                      {activeCard.word} · {activeCard.ipa}
                     </p>
-                    <p className="text-2xl font-semibold text-[#241f1a]">{activeVerb.zh}</p>
-                    {activeVerb.tip ? (
+                    <p className="text-2xl font-semibold text-[#241f1a]">{activeCard.zh}</p>
+                    {activeCard.tip ? (
                       <p className="mx-auto max-w-md text-sm leading-6 text-[#6c6258]">
-                        {activeVerb.tip}
+                        {activeCard.tip}
                       </p>
                     ) : null}
                   </div>
@@ -325,21 +748,21 @@ export default function ActionPairsLesson() {
               <div className="flex items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => playWordAudio(activeVerb.word)}
+                  onClick={() => playWordAudio(activeCard.word)}
                   className={speakerButtonClass}
-                  aria-label={isZh ? `朗读 ${activeVerb.word}` : `Pronounce ${activeVerb.word}`}
+                  aria-label={isZh ? `朗读 ${activeCard.word}` : `Pronounce ${activeCard.word}`}
                 >
                   <HeroiconsSpeakerWave className="h-5 w-5" />
                 </button>
                 <span className="text-sm font-medium tabular-nums text-[#6c6258]">
-                  {cardIndex + 1} / {verbs.length}
+                  {cardIndex + 1} / {studyCards.length}
                 </span>
               </div>
 
               <button
                 type="button"
                 onClick={() => moveCard("next")}
-                disabled={cardIndex === verbs.length - 1}
+                disabled={cardIndex === studyCards.length - 1}
                 className={secondaryButtonClass + " disabled:opacity-40"}
               >
                 <span>{isZh ? "下一张" : "Next"}</span>
@@ -348,99 +771,231 @@ export default function ActionPairsLesson() {
             </div>
 
             <p className="text-center text-xs text-[#8a7f72]">
-              {isZh ? "快捷键：空格翻卡 · ← → 切卡 · 手机左右滑切卡" : "Shortcuts: Space to flip · ← → or swipe to navigate"}
+              {isZh
+                ? "快捷键：空格翻卡 · ← → 切卡 · 手机左右滑切卡"
+                : "Shortcuts: Space to flip · ← → or swipe to navigate"}
             </p>
           </section>
         ) : (
           <>
-            <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3" aria-label="look 短语列表">
-              {verbs.map((verb, index) => (
-                <li
-                  key={verb.id}
-                  data-focus-card={focusId === `verb-${index}` ? "focused" : undefined}
-                  className={`overflow-hidden rounded-[1.25rem] bg-[#f8f2e7]/92 transition ${
-                    focusId === `verb-${index}`
-                      ? "relative z-10 scale-[1.02] border-2 border-[#312a22] shadow-[0_28px_56px_-24px_rgba(49,42,34,0.6)]"
-                      : "border border-[#d6cbbb] shadow-[0_18px_42px_-36px_rgba(49,42,34,0.4)]"
-                  } ${focusId !== null && focusId !== `verb-${index}` ? "opacity-35 saturate-50" : ""}`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => toggleFocus(`verb-${index}`)}
-                    aria-pressed={focusId === `verb-${index}`}
-                    className="block w-full cursor-pointer"
-                    aria-label={`${focusId === `verb-${index}` ? "取消聚焦" : "聚焦看"} ${verb.word}`}
-                  >
-                    <XiaxueCardArt card={verb} className="bg-[#fffdf5]" />
-                  </button>
-                  <div
-                    className="cursor-pointer px-3 py-3 sm:px-4"
-                    onClick={() => toggleFocus(`verb-${index}`)}
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <p className="text-base font-semibold leading-6 text-[#241f1a] sm:text-lg">
-                          {verb.word}
-                        </p>
-                        {verb.ipa ? (
-                          <p className="text-xs leading-5 text-[#8a7f72]">{verb.ipa}</p>
-                        ) : null}
-                        {verb.zh ? (
-                          <p className="mt-0.5 text-sm leading-6 text-[#6c6258]">{verb.zh}</p>
-                        ) : null}
-                      </div>
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          playWordAudio(verb.word);
-                        }}
-                        className={`${speakerButtonClass} shrink-0`}
-                        aria-label={`朗读 ${verb.word}`}
-                      >
-                        <HeroiconsSpeakerWave className="h-5 w-5" />
-                      </button>
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
-
-            {/* Balanced compact reference note below the 3x4 grid */}
-            <aside className="mt-5 flex flex-col gap-2 rounded-[1.25rem] border border-dashed border-[#c3b5a0] bg-[#f3eadc]/65 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8a7f72]">
-                  {isZh ? "拓展辨认（中小学词表未收，了解即可）" : "Recognition note (formal)"}
-                </p>
-                <p className="mt-1 text-sm text-[#241f1a]">
-                  <span className="font-semibold">look upon</span>{" "}
-                  <span className="text-xs text-[#8a7f72]">/lʊk əˈpɒn/</span>
-                  <span className="mx-2 text-[#b8a893]">·</span>
-                  <span className="text-[#5e5449]">把…看作</span>
-                  <span className="ml-2 text-xs text-[#7c7164]">
-                    I look upon him as a friend. (我把他看作朋友。)
-                  </span>
+            {visibleCards.length === 0 ? (
+              <div className="rounded-[1.5rem] border border-dashed border-[#c3b5a0] bg-[#f8f2e7]/80 px-6 py-10 text-center">
+                <p className="text-sm font-semibold text-[#5f564d]">
+                  {isZh
+                    ? "这个词包还没有可见短语，点「管理 → 新增短语」开始添加。"
+                    : "No visible phrases in this pack yet. Use Edit → Add phrase."}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => playWordAudio("look upon")}
-                className={`${speakerButtonClass} shrink-0 self-start sm:self-center`}
-                aria-label="朗读 look upon"
+            ) : (
+              <ul
+                className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3"
+                aria-label={activePack.ariaListLabel}
               >
-                <HeroiconsSpeakerWave className="h-5 w-5" />
-              </button>
-            </aside>
+                {visibleCards.map((card, index) => {
+                  const isFocused = focusId === card.id;
+                  const isDimmed = card.isHidden || card.isDeleted;
+                  return (
+                    <li
+                      key={card.id}
+                      data-focus-card={isFocused ? "focused" : undefined}
+                      className={`overflow-hidden rounded-[1.25rem] bg-[#f8f2e7]/92 transition ${
+                        isFocused
+                          ? "relative z-10 scale-[1.02] border-2 border-[#312a22] shadow-[0_28px_56px_-24px_rgba(49,42,34,0.6)]"
+                          : isDimmed
+                            ? "border border-dashed border-[#b8a893] opacity-55"
+                            : "border border-[#d6cbbb] shadow-[0_18px_42px_-36px_rgba(49,42,34,0.4)]"
+                      } ${focusId !== null && !isFocused ? "opacity-35 saturate-50" : ""}`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => toggleFocus(card.id)}
+                        aria-pressed={isFocused}
+                        className="block w-full cursor-pointer"
+                        aria-label={`${isFocused ? "取消聚焦" : "聚焦看"} ${card.word}`}
+                      >
+                        <XiaxueCardArt
+                          card={card}
+                          accentColor={activePack.accentColor}
+                          className="bg-[#fffdf5]"
+                        />
+                      </button>
+                      <div
+                        className="cursor-pointer px-3 py-3 sm:px-4"
+                        onClick={() => toggleFocus(card.id)}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <p className="text-base font-semibold leading-6 text-[#241f1a] sm:text-lg">
+                              {card.word}
+                              {card.source === "edited" ? (
+                                <span className="ml-1.5 inline-flex items-center rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900 align-middle">
+                                  {isZh ? "已改" : "edited"}
+                                </span>
+                              ) : card.source === "custom" ? (
+                                <span className="ml-1.5 inline-flex items-center rounded bg-sky-100 px-1.5 py-0.5 text-[10px] font-semibold text-sky-900 align-middle">
+                                  {isZh ? "新增" : "new"}
+                                </span>
+                              ) : null}
+                              {card.isDeleted ? (
+                                <span className="ml-1.5 inline-flex items-center rounded bg-rose-100 px-1.5 py-0.5 text-[10px] font-semibold text-rose-800 align-middle">
+                                  {isZh ? "已移除" : "removed"}
+                                </span>
+                              ) : card.isHidden ? (
+                                <span className="ml-1.5 inline-flex items-center rounded bg-[#e8dfd1] px-1.5 py-0.5 text-[10px] font-semibold text-[#5f564d] align-middle">
+                                  {isZh ? "隐藏" : "hidden"}
+                                </span>
+                              ) : null}
+                            </p>
+                            {card.ipa ? (
+                              <p className="text-xs leading-5 text-[#8a7f72]">{card.ipa}</p>
+                            ) : null}
+                            {card.zh ? (
+                              <p className="mt-0.5 text-sm leading-6 text-[#6c6258]">{card.zh}</p>
+                            ) : null}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              playWordAudio(card.word);
+                            }}
+                            className={`${speakerButtonClass} shrink-0`}
+                            aria-label={`朗读 ${card.word}`}
+                          >
+                            <HeroiconsSpeakerWave className="h-5 w-5" />
+                          </button>
+                        </div>
+
+                        {manageMode ? (
+                          <div
+                            className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-[#e8dfd1] pt-2.5"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => setEditorState({ kind: "edit-card", card })}
+                              className="rounded-full border border-[#d6cbbb] bg-[#fffdf8] px-2.5 py-1 text-[11px] font-semibold text-[#312a22] hover:bg-[#efe4d3]"
+                            >
+                              {isZh ? "编辑" : "Edit"}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={index === 0}
+                              onClick={() => handleMoveOrder(card.id, "up")}
+                              aria-label={isZh ? `上移 ${card.word}` : `Move ${card.word} up`}
+                              className="rounded-full border border-[#d6cbbb] bg-[#fffdf8] px-2 py-1 text-[11px] font-semibold text-[#5f564d] disabled:opacity-35"
+                            >
+                              ↑
+                            </button>
+                            <button
+                              type="button"
+                              disabled={index === visibleCards.length - 1}
+                              onClick={() => handleMoveOrder(card.id, "down")}
+                              aria-label={isZh ? `下移 ${card.word}` : `Move ${card.word} down`}
+                              className="rounded-full border border-[#d6cbbb] bg-[#fffdf8] px-2 py-1 text-[11px] font-semibold text-[#5f564d] disabled:opacity-35"
+                            >
+                              ↓
+                            </button>
+                            {card.hasPatch || card.isDeleted ? (
+                              <button
+                                type="button"
+                                onClick={() => handleRevertCard(card.id)}
+                                className="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-900 hover:bg-amber-100"
+                              >
+                                {isZh ? "↺ 还原" : "↺ Revert"}
+                              </button>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => handleToggleHide(card.id, !card.isHidden)}
+                                className="rounded-full border border-[#d6cbbb] bg-[#fffdf8] px-2.5 py-1 text-[11px] font-semibold text-[#5f564d] hover:bg-[#efe4d3]"
+                              >
+                                {card.isHidden ? (isZh ? "显示" : "Show") : isZh ? "隐藏" : "Hide"}
+                              </button>
+                            )}
+                          </div>
+                        ) : null}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+
+            {noteInfo ? (
+              <aside className="mt-5 flex flex-col gap-2 rounded-[1.25rem] border border-dashed border-[#c3b5a0] bg-[#f3eadc]/65 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8a7f72]">
+                    {isZh ? noteInfo.labelZh : noteInfo.labelEn}
+                  </p>
+                  <p className="mt-1 text-sm text-[#241f1a]">
+                    <span className="font-semibold">{noteInfo.card.word}</span>{" "}
+                    <span className="text-xs text-[#8a7f72]">{noteInfo.card.phonetic}</span>
+                    <span className="mx-2 text-[#b8a893]">·</span>
+                    <span className="text-[#5e5449]">{noteInfo.card.meaning}</span>
+                    {noteInfo.card.exampleEn ? (
+                      <span className="ml-2 text-xs text-[#7c7164]">
+                        {noteInfo.card.exampleEn}
+                        {noteInfo.card.exampleCn ? ` (${noteInfo.card.exampleCn})` : ""}
+                      </span>
+                    ) : null}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => playWordAudio(noteInfo.card.word)}
+                  className={`${speakerButtonClass} shrink-0 self-start sm:self-center`}
+                  aria-label={`朗读 ${noteInfo.card.word}`}
+                >
+                  <HeroiconsSpeakerWave className="h-5 w-5" />
+                </button>
+              </aside>
+            ) : null}
           </>
         )}
       </main>
 
       {showPrint && printableCards.length > 0 ? (
         <PrintableFlashcards
-          title={isZh ? "Look 短语小课堂（13 词）" : "Look Phrase Family (13)"}
+          title={isZh ? activePack.printTitleZh : activePack.printTitleEn}
           cards={printableCards}
           locale={locale}
           onClose={() => setShowPrint(false)}
+        />
+      ) : null}
+
+      {editorState.kind === "add-card" ? (
+        <PhraseCardModal
+          mode="add"
+          packId={activePack.id}
+          accentColor={activePack.accentColor}
+          isZh={isZh}
+          onSave={handleSaveCard}
+          onClose={() => setEditorState({ kind: "closed" })}
+        />
+      ) : null}
+
+      {editorState.kind === "edit-card" ? (
+        <PhraseCardModal
+          mode="edit"
+          packId={activePack.id}
+          accentColor={activePack.accentColor}
+          initialCard={editorState.card}
+          isZh={isZh}
+          onSave={handleSaveCard}
+          onRevert={handleRevertCard}
+          onToggleHide={handleToggleHide}
+          onDelete={handleDeleteOrRemove}
+          onClose={() => setEditorState({ kind: "closed" })}
+        />
+      ) : null}
+
+      {editorState.kind === "add-pack" ? (
+        <NewPackModal
+          existingPackIds={packs.map((p) => p.id)}
+          isZh={isZh}
+          onCreate={handleCreatePack}
+          onClose={() => setEditorState({ kind: "closed" })}
         />
       ) : null}
     </div>
