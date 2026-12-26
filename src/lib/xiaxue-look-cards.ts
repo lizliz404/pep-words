@@ -19,1200 +19,1051 @@ const SVG_OPEN =
   '<svg viewBox="0 0 360 270" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">';
 
 /* ============================================================================
-   1. look at (看向) — Cream Duckling pointing & staring at a glowing Blueberry Bird
+   1. look at (看向) — Brass Binocular-Lens Owl locked onto a glowing Origami Star
+   Silhouette: 3/4 plump pear owl + oversized dual brass binocular barrels
+   Base: Short rust-orange owl claws (only bird-feet card in the entire 12-set!)
    ============================================================================ */
 function buildLookAt(p: string): string {
   return `${SVG_OPEN}
-    ${sceneStage(p, "#F7FAF5", "#E4EFE0", 224)}
-    ${groundShadow(116, 232, 46, 9, "#B6C9B0")}
+    ${sceneStage(p, "#F7F6FC", "#EAE7F4", 228)}
+    ${groundShadow(136, 236, 56, 10, "#C2BCD0")}
 
-    <!-- Leafy curved twig entering from right -->
-    <g filter="url(#${p}-crayon)">
-      <path d="M 366 122 C 324 128, 286 122, 234 134" fill="none" stroke="#6E4422" stroke-width="11" stroke-linecap="round" />
-      <path d="M 366 122 C 324 128, 286 122, 234 134" fill="none" stroke="#B67B44" stroke-width="4.5" stroke-linecap="round" />
-      <!-- Plump gouache leaves -->
-      <path d="M 318 122 C 316 100, 342 94, 348 112 C 350 120, 332 126, 318 122 Z" fill="#5D9E4A" stroke="#2D5A24" stroke-width="4.4" stroke-linejoin="round" />
-      <path d="M 294 126 C 296 146, 322 152, 326 136 C 328 128, 308 122, 294 126 Z" fill="#4D8A3E" stroke="#264D1E" stroke-width="4.4" stroke-linejoin="round" />
-    </g>
-
-    <!-- Glowing Blueberry Bird perched on twig -->
-    <g class="xx-bob">
-      <!-- Tiny orange bird feet gripping branch -->
-      <path d="M 256 124 L 254 134 M 268 122 L 268 132" stroke="#9A5318" stroke-width="4" stroke-linecap="round" filter="url(#${p}-crayon-fine)" />
+    <!-- Glowing Golden Firefly / Origami Star floating ahead -->
+    <g class="xx-float">
+      <circle cx="282" cy="116" r="28" fill="#FCEAA8" opacity="0.52" filter="url(#${p}-gouache)" />
       ${paintedForm({
-        prefix: p,
-        strokeWidth: 4.8,
-        d: "M 238 102 C 236 80, 254 68, 272 72 C 290 76, 296 94, 292 110 C 302 104, 314 108, 312 118 C 308 124, 292 124, 282 124 C 258 128, 240 120, 238 102 Z",
-        base: "#538CE0",
-        lightColor: "#7AB4F8",
-        lightPath: "M 234 66 L 316 66 L 316 98 Q 272 108 234 96 Z",
-        shadowColor: "#3864B0",
-        shadowPath: "M 234 108 Q 272 118 316 106 L 316 134 L 234 134 Z",
-        extraInside: `
-          <path d="M 244 104 C 246 118, 260 124, 274 122 C 282 120, 284 110, 276 104 Z" fill="#E8F2FC" />
-          ${jellyBlob(268, 82, 8.5, 4.5, "#D9F6FF", -14, 0.92, p)}
-        `,
-        strokeLight: "#3C6CB8",
-        stroke: "#233C72",
+        prefix: p, strokeWidth: 4.2, fine: true,
+        d: "M 282 88 L 289 107 L 309 110 L 294 123 L 298 143 L 282 133 L 266 143 L 270 123 L 255 110 L 275 107 Z",
+        base: "#F8CE48",
+        lightColor: "#FFF2A4",
+        lightPath: "M 250 84 L 314 84 L 314 114 L 250 114 Z",
+        shadowColor: "#DF9C1E",
+        shadowPath: "M 250 124 L 314 124 L 314 148 L 250 148 Z",
+        stroke: "#8F5414",
       })}
-      <!-- Bird face looking back at duck -->
-      <g filter="url(#${p}-crayon-fine)">
-        <circle cx="254" cy="92" r="4.2" fill="#1F3462" />
-        <path d="M 238 94 L 228 98 L 239 103 Z" fill="#F4B636" stroke="#8C5414" stroke-width="3.2" stroke-linejoin="round" />
-      </g>
-      <!-- Little sparkle aura around bird -->
-      <path class="xx-pulse" d="M 284 50 L 286.5 57 L 293.5 59.5 L 286.5 62 L 284 69 L 281.5 62 L 274.5 59.5 L 281.5 57 Z" fill="#F7C948" stroke="#9A6216" stroke-width="2" filter="url(#${p}-crayon-fine)" />
+      <circle class="xx-pulse" cx="256" cy="90" r="3.5" fill="#F294C8" />
+      <circle class="xx-pulse" cx="308" cy="138" r="3" fill="#8CD4F4" />
     </g>
 
-    <!-- Dotted golden sightline locking eyes onto the bird -->
-    <path d="M 152 130 Q 192 112 222 102" fill="none" stroke="#E69B3A" stroke-width="3.6" stroke-dasharray="6 7" stroke-linecap="round" opacity="0.82" />
+    <!-- Subtle dotted focus beam from binocular lenses to star -->
+    <path d="M 206 116 L 246 116" fill="none" stroke="#E5A238" stroke-width="3.6" stroke-dasharray="5 7" stroke-linecap="round" opacity="0.82" />
 
-    <!-- Protagonist: Plump Sky-Hood Cream Duckling pointing straight at the bird -->
+    <!-- Protagonist: 3/4 Brass Binocular-Lens Owl (upgraded hit OC!) -->
     <g class="xx-breathe">
+      <!-- Far mustard wing tucked behind -->
       ${paintedForm({
-        prefix: p, strokeWidth: 4.6, fine: true,
-        d: "M 88 214 C 78 222, 78 232, 92 234 C 102 235, 110 230, 110 220 L 106 212 Z",
-        base: "#EE9C34", stroke: "#7C4312",
-      })}
-      ${paintedForm({
-        prefix: p, strokeWidth: 4.6, fine: true,
-        d: "M 128 214 C 124 224, 130 234, 144 234 C 156 234, 158 224, 148 218 L 140 212 Z",
-        base: "#EE9C34", stroke: "#7C4312",
+        prefix: p, strokeWidth: 4.8,
+        d: "M 184 134 C 202 146, 208 170, 196 180 C 188 186, 178 176, 176 164 Z",
+        base: "#D49628", shadowColor: "#B37418", shadowPath: "M 172 156 L 210 156 L 210 188 L 172 188 Z",
+        stroke: "#693E0D",
       })}
 
-      <!-- Cozy sky-blue overalls body -->
-      ${paintedForm({
-        prefix: p, strokeWidth: 5.4,
-        d: "M 74 166 C 68 202, 88 222, 122 222 C 156 222, 168 198, 162 164 C 156 136, 140 124, 116 124 C 92 124, 78 140, 74 166 Z",
-        base: "#5E90C8",
-        lightColor: "#84B2E4",
-        lightPath: "M 66 120 L 170 120 L 168 168 Q 118 178 68 166 Z",
-        shadowColor: "#426CA0",
-        shadowPath: "M 66 190 Q 118 206 170 188 L 172 228 L 64 228 Z",
-        extraInside: `
-          <path d="M 80 156 Q 118 168 160 154 L 162 170 Q 118 182 78 168 Z" fill="#F4C446" />
-          ${jellyBlob(100, 184, 10, 5, "#D2E8FF", -14, 0.85, p)}
-        `,
-        strokeLight: "#4B7AB2", stroke: "#28466E",
-      })}
-
-      <!-- Outstretched pointing flipper aiming right at the bird -->
+      <!-- Short rust-orange owl claws -->
       ${paintedForm({
         prefix: p, strokeWidth: 4.8, fine: true,
-        d: "M 148 162 C 166 146, 186 134, 194 140 C 200 146, 188 162, 166 174 L 148 174 Z",
-        base: "#FAF4E1", shadowColor: "#DDD0B6", shadowPath: "M 146 156 L 200 156 L 200 180 L 146 180 Z",
-        stroke: "#88541E",
+        d: "M 96 214 C 86 222, 86 234, 96 238 C 103 240, 108 234, 114 238 C 121 241, 128 234, 122 224 L 114 212 Z",
+        base: "#E7823B", stroke: "#6B2D12",
       })}
-
-      <!-- Plump cream duck head gazing intently at bird -->
       ${paintedForm({
-        prefix: p, strokeWidth: 5.4,
-        d: "M 76 142 C 70 124, 80 100, 102 94 C 122 88, 146 96, 152 118 C 158 136, 148 154, 126 158 C 102 162, 82 156, 76 142 Z",
-        base: "#FAF4E1",
-        lightColor: "#FFFDF7",
-        lightPath: "M 68 86 L 160 86 L 158 128 Q 114 138 70 126 Z",
-        shadowColor: "#DED2B8",
-        shadowPath: "M 68 138 Q 116 152 160 136 L 162 166 L 66 166 Z",
-        extraInside: jellyBlob(106, 104, 10, 4.8, "#FFFFFF", -12, 0.92, p),
-        strokeLight: "#A66E2E", stroke: "#7A4A1B",
+        prefix: p, strokeWidth: 4.8, fine: true,
+        d: "M 148 212 C 144 224, 148 236, 158 239 C 166 240, 172 234, 178 237 C 185 240, 192 232, 182 220 L 172 212 Z",
+        base: "#E7823B", stroke: "#6B2D12",
       })}
 
-      <!-- Focused eyes + happy beak directed right -->
+      <!-- Plump 3/4 slate-indigo owl body -->
+      ${paintedForm({
+        prefix: p, strokeWidth: 5.6,
+        d: "M 68 144 C 58 190, 82 226, 138 226 C 188 226, 206 188, 196 140 C 188 92, 168 68, 134 68 C 96 68, 76 96, 68 144 Z",
+        base: "#59638A",
+        lightColor: "#808CB8",
+        lightPath: "M 62 62 L 204 62 L 204 146 Q 136 164 64 144 Z",
+        sssColor: "#484F78",
+        sssPath: "M 58 176 Q 136 196 206 174 L 208 198 Q 136 214 58 196 Z",
+        shadowColor: "#353A5C",
+        shadowPath: "M 56 194 Q 136 214 208 190 L 210 232 L 54 232 Z",
+        extraInside: `
+          <path d="M 104 152 C 100 196, 114 222, 146 222 C 174 222, 188 196, 184 152 C 168 140, 120 140, 104 152 Z" fill="#F2E6D0" />
+          <path d="M 100 190 Q 146 208 188 186 L 190 226 L 98 226 Z" fill="#DFC9AE" filter="url(#${p}-gouache)" />
+          <path d="M 124 170 Q 130 177 136 170 M 150 170 Q 156 177 162 170 M 137 188 Q 144 195 151 188" fill="none" stroke="#B69274" stroke-width="3.8" stroke-linecap="round" />
+          ${jellyBlob(148, 156, 10, 4.8, "#D9ECFF", 0, 0.85, p)}
+        `,
+        strokeLight: "#767EA8", stroke: "#24273D",
+      })}
+
+      <!-- Near scalloped mustard wing-cape -->
+      ${paintedForm({
+        prefix: p, strokeWidth: 5.2,
+        d: "M 66 128 C 48 148, 46 182, 62 192 C 72 198, 82 186, 86 192 C 94 198, 102 184, 102 170 C 102 154, 90 132, 82 126 Z",
+        base: "#EBB33C",
+        lightColor: "#F6CE5E",
+        lightPath: "M 44 122 L 106 122 L 106 160 Q 76 168 44 158 Z",
+        shadowColor: "#C58320",
+        shadowPath: "M 44 168 Q 76 178 106 166 L 106 202 L 44 202 Z",
+        extraInside: jellyBlob(68, 146, 5.5, 10, "#FCE994", 18, 0.86, p),
+        strokeLight: "#A66F1D", stroke: "#693E0D",
+      })}
+
+      <!-- Asymmetric ear tufts -->
+      <g filter="url(#${p}-crayon)">
+        <path d="M 84 82 C 70 58, 86 48, 106 68 Z" fill="#636E96" stroke="#363B59" stroke-width="5" stroke-linejoin="round" />
+        <path d="M 176 80 C 190 60, 178 50, 160 68 Z" fill="#59638A" stroke="#363B59" stroke-width="5" stroke-linejoin="round" />
+      </g>
+
+      <!-- Dual Vintage Brass Binocular-Lens Eyes aimed right at the star -->
+      <g filter="url(#${p}-crayon)">
+        <rect x="134" y="102" width="22" height="14" rx="5" fill="#C98A2E" stroke="#6B4212" stroke-width="4.4" />
+        <ellipse cx="114" cy="112" rx="26" ry="27" fill="#EBB344" stroke="#6B4212" stroke-width="5.2" />
+        <ellipse cx="116" cy="112" rx="18" ry="19" fill="#56B7BA" stroke="#2D5A62" stroke-width="4" />
+        <ellipse cx="174" cy="112" rx="24" ry="26" fill="#DF9F36" stroke="#6B4212" stroke-width="5.2" />
+        <ellipse cx="176" cy="112" rx="16" ry="18" fill="#4BA8AC" stroke="#2D5A62" stroke-width="4" />
+      </g>
       <g filter="url(#${p}-crayon-fine)">
-        <ellipse cx="120" cy="122" rx="4.5" ry="7.4" fill="#D58A20" />
-        <ellipse cx="140" cy="121" rx="4.5" ry="7.4" fill="#D58A20" />
-        <ellipse cx="109" cy="133" rx="6" ry="3.4" fill="#F5AC96" opacity="0.7" />
-        <path d="M 142 128 C 153 124, 164 128, 163 135 C 161 141, 148 142, 140 138 Z" fill="#F1B836" stroke="#965D18" stroke-width="3.8" stroke-linejoin="round" />
+        <rect x="112" y="105" width="14" height="11" rx="3" fill="#253E54" opacity="0.9" />
+        <rect x="172" y="105" width="13" height="11" rx="3" fill="#253E54" opacity="0.9" />
+        ${jellyBlob(124, 102, 5.5, 3.6, "#E8F9FF", -25, 0.92, p)}
+        ${jellyBlob(182, 102, 5, 3.2, "#E8F9FF", -25, 0.92, p)}
+        ${jellyBlob(108, 122, 4, 2.4, "#F5B8EE", 15, 0.85, p)}
+        ${jellyBlob(168, 122, 3.6, 2.2, "#F5B8EE", 15, 0.85, p)}
+        <path d="M 140 128 L 154 128 L 148 140 Z" fill="#EE9136" stroke="#7A3C12" stroke-width="3.8" stroke-linejoin="round" />
       </g>
     </g>
   </svg>`;
 }
 
 /* ============================================================================
-   2. look for (寻找) — Persimmon-Beret Detective Duck searching under stool for golden key
+   2. look for (寻找) — Gooseneck Vintage Lamp-Bird sweeping a warm spotlight over a tiny gold key
+   Silhouette: Graceful S-curved brass neck + flared coral lamp-head + heavy enamel dome base
+   Base: Round enameled desk-lamp base (ZERO feet, ZERO wooden desk!)
    ============================================================================ */
 function buildLookFor(p: string): string {
   return `${SVG_OPEN}
-    ${sceneStage(p, "#FBF5EC", "#EFE4D2", 224)}
-    ${groundShadow(112, 232, 50, 9, "#CDBDA6")}
-    ${groundShadow(272, 234, 48, 8, "#CDBDA6")}
+    ${sceneStage(p, "#FBF6EE", "#EFE3D0", 228)}
+    ${groundShadow(116, 236, 54, 10, "#CBBBA2")}
+    ${groundShadow(262, 236, 48, 9, "#CBBBA2")}
 
-    <!-- Cozy wooden low stool on the right + potted sprout -->
+    <!-- Soft Warm Spotlight Cone cast down onto the floor -->
+    <g class="xx-lens">
+      <path d="M 206 138 L 318 228 Q 262 246 196 226 L 178 156 Z" fill="#FCE694" opacity="0.46" filter="url(#${p}-gouache)" />
+      <ellipse cx="258" cy="228" rx="56" ry="12" fill="#FBE282" opacity="0.58" />
+    </g>
+
+    <!-- Tiny gleaming Golden Star-Key discovered in the light pool -->
+    <g class="xx-pulse" filter="url(#${p}-crayon-fine)">
+      <circle cx="242" cy="226" r="10.5" fill="#F6C844" stroke="#8C5414" stroke-width="4" />
+      <circle cx="242" cy="226" r="4" fill="#FBE282" stroke="#8C5414" stroke-width="2.8" />
+      <path d="M 253 226 L 284 226 M 272 226 L 272 234 M 280 226 L 280 232" stroke="#8C5414" stroke-width="7.4" stroke-linecap="round" />
+      <path d="M 253 226 L 284 226 M 272 226 L 272 234 M 280 226 L 280 232" stroke="#F6C844" stroke-width="3" stroke-linecap="round" />
+      <path d="M 278 194 L 280.5 201 L 287.5 203.5 L 280.5 206 L 278 213 L 275.5 206 L 268.5 203.5 L 275.5 201 Z" fill="#F7CA44" stroke="#9A5E14" stroke-width="2" />
+    </g>
+
+    <!-- Protagonist: Gooseneck Vintage Lamp-Bird -->
+    <!-- Heavy Enamel Dome Base (zero feet!) -->
     ${paintedForm({
-      prefix: p, strokeWidth: 4.8,
-      d: "M 222 152 L 330 152 C 334 152, 334 166, 330 166 L 222 166 C 218 166, 218 152, 222 152 Z",
-      base: "#C88A52", shadowColor: "#9E6334", shadowPath: "M 216 160 L 336 160 L 336 172 L 216 172 Z",
-      stroke: "#663B1D",
+      prefix: p, strokeWidth: 5.4,
+      d: "M 64 226 C 64 198, 86 184, 116 184 C 146 184, 168 198, 168 226 C 168 234, 64 234, 64 226 Z",
+      base: "#DE6854",
+      lightColor: "#F28B76",
+      lightPath: "M 60 180 L 172 180 L 172 208 Q 116 216 60 206 Z",
+      shadowColor: "#B24234",
+      shadowPath: "M 58 216 Q 116 226 172 214 L 172 240 L 58 240 Z",
+      extraInside: `
+        <!-- Cute brass power button on base -->
+        <circle cx="140" cy="212" r="7" fill="#F2C24B" stroke="#7A4814" stroke-width="3.2" />
+        ${jellyBlob(94, 198, 11, 5.5, "#F6B4EC", -18, 0.85, p)}
+      `,
+      strokeLight: "#A63E34", stroke: "#6E231D",
     })}
-    <g filter="url(#${p}-crayon)">
-      <path d="M 238 166 L 234 228" stroke="#663B1D" stroke-width="11" stroke-linecap="round" />
-      <path d="M 238 166 L 234 228" stroke="#B67742" stroke-width="4.5" stroke-linecap="round" />
-      <path d="M 314 166 L 318 228" stroke="#663B1D" stroke-width="11" stroke-linecap="round" />
-      <path d="M 314 166 L 318 228" stroke="#B67742" stroke-width="4.5" stroke-linecap="round" />
-    </g>
-    <g filter="url(#${p}-crayon-fine)">
-      <path d="M 270 152 L 273 132 L 291 132 L 294 152 Z" fill="#D97E54" stroke="#7A3C22" stroke-width="3.6" stroke-linejoin="round" />
-      <path d="M 282 132 Q 280 116 268 114 C 276 108, 284 114, 282 132 Z" fill="#5A9A48" stroke="#2D5A24" stroke-width="3" />
-      <path d="M 282 132 Q 286 114 298 112 C 292 106, 282 112, 282 132 Z" fill="#6EB058" stroke="#2D5A24" stroke-width="3" />
-    </g>
 
-    <!-- Gleaming Golden Key tucked under the stool -->
-    <g class="xx-pulse">
-      <g filter="url(#${p}-crayon-fine)">
-        <circle cx="260" cy="216" r="11.5" fill="#F6C844" stroke="#8C5814" stroke-width="4.2" />
-        <circle cx="260" cy="216" r="4.4" fill="#EFE4D2" stroke="#8C5814" stroke-width="3" />
-        <path d="M 272 216 L 304 216 M 291 216 L 291 225 M 300 216 L 300 223" stroke="#8C5814" stroke-width="7.8" stroke-linecap="round" />
-        <path d="M 272 216 L 304 216 M 291 216 L 291 225 M 300 216 L 300 223" stroke="#F6C844" stroke-width="3.2" stroke-linecap="round" />
-        <path d="M 282 182 L 285 190 L 293 193 L 285 196 L 282 204 L 279 196 L 271 193 L 279 190 Z" fill="#F6C438" stroke="#9B6216" stroke-width="2" />
+    <!-- Flexible S-Curved Brass Gooseneck + Flared Lamp-Bird Head -->
+    <g class="xx-lens">
+      <g filter="url(#${p}-crayon)">
+        <path d="M 114 186 C 102 124, 118 66, 164 66 C 192 66, 204 82, 206 102" fill="none" stroke="#6E4416" stroke-width="17" stroke-linecap="round" />
+        <path d="M 114 186 C 102 124, 118 66, 164 66 C 192 66, 204 82, 206 102" fill="none" stroke="#E8B44C" stroke-width="7.5" stroke-linecap="round" />
       </g>
-    </g>
 
-    <!-- Floating curious "?" badge above detective cap -->
-    <g class="xx-float" filter="url(#${p}-crayon-fine)">
-      <circle cx="152" cy="64" r="15" fill="#FCE7B8" stroke="#A66A1E" stroke-width="3.6" />
-      <text x="152" y="71" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="19" fill="#9A4E16">?</text>
-    </g>
-
-    <!-- Detective Duck with capelet collar -->
-    <g class="xx-breathe">
+      <!-- Flared Coral Bell Lamp-Shade Head (with cute curious eyes on the shade!) -->
       ${paintedForm({
-        prefix: p, strokeWidth: 4.6, fine: true,
-        d: "M 76 216 C 66 222, 66 232, 80 234 C 90 235, 98 230, 98 220 L 94 214 Z",
-        base: "#EB9B34", stroke: "#7A4214",
-      })}
-      ${paintedForm({
-        prefix: p, strokeWidth: 4.6, fine: true,
-        d: "M 118 216 C 114 226, 122 234, 136 234 C 148 234, 150 224, 140 218 L 132 214 Z",
-        base: "#EB9B34", stroke: "#7A4214",
-      })}
-
-      ${paintedForm({
-        prefix: p, strokeWidth: 5.4,
-        d: "M 64 176 C 58 206, 80 224, 118 222 C 154 220, 168 198, 162 164 C 156 132, 134 114, 108 118 C 82 122, 70 146, 64 176 Z",
-        base: "#F5F1E6",
-        lightColor: "#FFFDF9",
-        lightPath: "M 58 112 L 168 112 L 166 168 Q 112 178 60 166 Z",
-        shadowColor: "#CFC2B4",
-        shadowPath: "M 54 200 Q 114 216 170 198 L 172 228 L 52 228 Z",
+        prefix: p, strokeWidth: 5.2,
+        d: "M 176 92 C 192 78, 222 86, 232 110 L 244 148 C 228 164, 186 168, 164 152 L 170 112 C 170 102, 172 96, 176 92 Z",
+        base: "#DE6854",
+        lightColor: "#F28D78",
+        lightPath: "M 160 76 L 248 76 L 248 124 Q 204 134 160 122 Z",
+        shadowColor: "#B24234",
+        shadowPath: "M 158 134 Q 204 148 248 132 L 248 172 L 158 172 Z",
         extraInside: `
-          <path d="M 64 164 Q 114 178 164 162 L 168 212 Q 116 226 62 210 Z" fill="#5D7496" />
-          <path d="M 62 192 Q 114 206 166 190 L 168 222 L 60 222 Z" fill="#465978" filter="url(#${p}-gouache)" />
-          <path d="M 66 162 Q 114 178 162 160 L 164 174 Q 114 192 64 176 Z" fill="#E3AA44" stroke="#80531A" stroke-width="3.6" />
-          ${jellyBlob(96, 192, 9, 4.5, "#C7DCF4", -12, 0.82, p)}
+          ${jellyBlob(192, 98, 9, 4.5, "#F8B6F0", -20, 0.88, p)}
         `,
-        strokeLight: "#6E6E8A", stroke: "#323042",
+        strokeLight: "#A63E34", stroke: "#6E231D",
       })}
+      <!-- Glowing warm bulb peeking out underside -->
+      <ellipse cx="206" cy="154" rx="20" ry="10" fill="#FFF4B8" stroke="#A66E1E" stroke-width="3.8" transform="rotate(-8 206 154)" filter="url(#${p}-crayon-fine)" />
 
-      <!-- Persimmon-Red Cap -->
-      ${paintedForm({
-        prefix: p, strokeWidth: 4.8,
-        d: "M 76 122 C 78 96, 106 86, 136 92 C 158 96, 170 112, 162 124 C 146 128, 94 128, 76 122 Z",
-        base: "#D84D42",
-        lightColor: "#EE6B5E",
-        lightPath: "M 74 86 L 170 86 L 168 108 Q 120 114 74 106 Z",
-        shadowColor: "#A6322C",
-        shadowPath: "M 72 112 Q 120 120 170 110 L 170 132 L 72 132 Z",
-        extraInside: jellyBlob(110, 100, 8.5, 4.5, "#F28AE8", -15, 0.88, p),
-        strokeLight: "#962834", stroke: "#6B201C",
-      })}
-      <path d="M 148 118 C 164 116, 178 120, 176 128 C 172 132, 154 130, 144 126 Z" fill="#4C8A3C" stroke="#285220" stroke-width="4" filter="url(#${p}-crayon-fine)" />
-      <path d="M 118 89 Q 120 79 126 78" fill="none" stroke="#366E28" stroke-width="4.5" stroke-linecap="round" filter="url(#${p}-crayon-fine)" />
-
+      <!-- Curious pill eyes right on the lamp shade! -->
       <g filter="url(#${p}-crayon-fine)">
-        <ellipse cx="126" cy="142" rx="4.4" ry="6.6" fill="#3B3548" />
-        <ellipse cx="146" cy="143" rx="4.4" ry="6.6" fill="#3B3548" />
-        <ellipse cx="115" cy="152" rx="5.5" ry="3.2" fill="#F2A494" opacity="0.65" />
-        <path d="M 152 148 C 163 146, 172 151, 170 158 C 167 163, 155 163, 149 158 Z" fill="#F0B134" stroke="#8C5416" stroke-width="3.8" />
-      </g>
-
-      <!-- Mint Magnifying Glass -->
-      <g class="xx-lens">
-        <path d="M 160 178 L 192 194" stroke="#6E441A" stroke-width="11" stroke-linecap="round" filter="url(#${p}-crayon-fine)" />
-        <path d="M 160 178 L 192 194" stroke="#DC9E48" stroke-width="4.5" stroke-linecap="round" />
-        <circle cx="214" cy="198" r="24" fill="#E2F6F8" fill-opacity="0.74" stroke="#3B8279" stroke-width="6.5" filter="url(#${p}-crayon)" />
-        ${jellyBlob(206, 188, 8, 4.5, "#FFFFFF", -32, 0.94, p)}
-        ${jellyBlob(222, 208, 5.5, 3, "#EBB8F6", -20, 0.82, p)}
+        <ellipse cx="192" cy="126" rx="4.8" ry="7.4" fill="#4A1A18" transform="rotate(14 192 126)" />
+        <ellipse cx="216" cy="122" rx="4.8" ry="7.4" fill="#4A1A18" transform="rotate(14 216 122)" />
+        <ellipse cx="182" cy="136" rx="6" ry="3.4" fill="#F9B49E" opacity="0.72" />
       </g>
     </g>
   </svg>`;
 }
 
 /* ============================================================================
-   3. look up (查阅) — Brass-Glasses Owl scanning an open A-Z Cream Dictionary
+   3. look up (查阅) — Living Open A-Z Dictionary Creature (the book IS the creature!)
+   Silhouette: Wide V-winged open hardcover book with peeking eyes & ribbon bookmark tongue
+   Base: Thick resting book-spine & cream pages (ZERO feet!)
    ============================================================================ */
 function buildLookUpDict(p: string): string {
   return `${SVG_OPEN}
-    ${sceneStage(p, "#FBF7F0", "#EDE4D3", 224)}
-    ${groundShadow(180, 234, 108, 12, "#C8BAA4")}
+    ${sceneStage(p, "#FBF7F0", "#EDE3D2", 228)}
+    ${groundShadow(180, 234, 118, 12, "#C8B8A2")}
 
-    <!-- Plump Slate-Indigo Owl Scholar perched behind dictionary -->
+    <!-- Living Open Dictionary Creature -->
     <g class="xx-breathe">
-      <g filter="url(#${p}-crayon)">
-        <path d="M 120 72 C 106 48, 124 40, 144 58 Z" fill="#636E96" stroke="#363B59" stroke-width="5" stroke-linejoin="round" />
-        <path d="M 240 72 C 254 48, 236 40, 216 58 Z" fill="#59638A" stroke="#363B59" stroke-width="5" stroke-linejoin="round" />
-      </g>
-
+      <!-- Burgundy Hardcover Wings -->
       ${paintedForm({
         prefix: p, strokeWidth: 5.4,
-        d: "M 102 154 C 98 110, 122 58, 180 58 C 238 58, 262 110, 258 154 C 256 186, 230 202, 180 202 C 130 202, 104 186, 102 154 Z",
-        base: "#5E6992",
-        lightColor: "#8490BC",
-        lightPath: "M 96 52 L 264 52 L 262 126 Q 180 140 98 124 Z",
-        shadowColor: "#3D4468",
-        shadowPath: "M 96 164 Q 180 180 264 162 L 264 210 L 96 210 Z",
+        d: "M 50 184 L 180 228 L 310 184 L 318 118 C 280 106, 224 114, 180 138 C 136 114, 80 106, 42 118 Z",
+        base: "#C84B4E",
+        lightColor: "#E26C6E",
+        lightPath: "M 36 102 L 324 102 L 324 156 L 36 156 Z",
+        shadowColor: "#922B32",
+        shadowPath: "M 36 184 L 324 184 L 324 236 L 36 236 Z",
+        strokeLight: "#8E2836", stroke: "#5C1922",
+      })}
+
+      <!-- Thick Sculpted Cream Left Page -->
+      ${paintedForm({
+        prefix: p, strokeWidth: 4.8,
+        d: "M 60 112 C 102 98, 148 106, 180 132 L 180 212 C 144 190, 100 182, 60 192 Z",
+        base: "#FFFDF6",
+        shadowColor: "#E8DCC6",
+        shadowPath: "M 54 176 Q 118 178 184 196 L 184 218 L 54 218 Z",
         extraInside: `
-          <path d="M 134 134 C 132 174, 148 196, 180 196 C 212 196, 228 174, 226 134 C 206 124, 154 124, 134 134 Z" fill="#F2E6D0" />
-          ${jellyBlob(180, 74, 13, 5, "#D2E2FF", 0, 0.72, p)}
+          <text x="116" y="148" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="22" fill="#B84044" filter="url(#${p}-crayon-fine)">A–Z</text>
+          <path d="M 84 166 L 150 172 M 84 180 L 140 186" stroke="#D2C2AC" stroke-width="4.2" stroke-linecap="round" filter="url(#${p}-crayon-fine)" />
         `,
-        strokeLight: "#767EA8", stroke: "#282C45",
+        strokeLight: "#A68664", stroke: "#735438",
       })}
 
-      <!-- Mustard feather wings resting on sides of book -->
+      <!-- Thick Sculpted Cream Right Page with glowing highlighter bar -->
       ${paintedForm({
         prefix: p, strokeWidth: 4.8,
-        d: "M 98 134 C 76 148, 74 176, 92 184 C 104 188, 114 176, 114 162 Z",
-        base: "#EBB33C", shadowColor: "#C58320", shadowPath: "M 70 164 L 120 164 L 120 192 L 70 192 Z",
-        stroke: "#6E4110",
-      })}
-      ${paintedForm({
-        prefix: p, strokeWidth: 4.8,
-        d: "M 262 134 C 284 148, 286 176, 268 184 C 256 188, 246 176, 246 162 Z",
-        base: "#EBB33C", shadowColor: "#C58320", shadowPath: "M 240 164 L 290 164 L 290 192 L 240 192 Z",
-        stroke: "#6E4110",
+        d: "M 300 112 C 258 98, 212 106, 180 132 L 180 212 C 216 190, 260 182, 300 192 Z",
+        base: "#FBF4E4",
+        shadowColor: "#E3D5BC",
+        shadowPath: "M 176 196 Q 242 178 306 176 L 306 218 L 176 218 Z",
+        extraInside: `
+          <path d="M 204 140 L 274 132" stroke="#D2C2AC" stroke-width="4.2" stroke-linecap="round" filter="url(#${p}-crayon-fine)" />
+          <rect class="xx-pulse" x="198" y="148" width="80" height="15" rx="6" fill="#FAE062" transform="rotate(-6 238 155)" filter="url(#${p}-crayon-fine)" />
+          <path d="M 204 157 L 272 150" stroke="#8C5618" stroke-width="4" stroke-linecap="round" filter="url(#${p}-crayon-fine)" />
+          <path d="M 204 174 L 258 168" stroke="#D2C2AC" stroke-width="4.2" stroke-linecap="round" filter="url(#${p}-crayon-fine)" />
+        `,
+        strokeLight: "#A68664", stroke: "#735438",
       })}
 
-      <!-- Round Vintage Brass Reading Glasses -->
+      <!-- Adorable Creature Eyes & Brass Glasses popping right out of the top spine! -->
       <g filter="url(#${p}-crayon)">
-        <line x1="168" y1="104" x2="192" y2="104" stroke="#7A4C14" stroke-width="5" />
-        <circle cx="148" cy="104" r="22" fill="#E8F6FA" fill-opacity="0.72" stroke="#D9982E" stroke-width="5.2" />
-        <circle cx="212" cy="104" r="22" fill="#E8F6FA" fill-opacity="0.72" stroke="#D9982E" stroke-width="5.2" />
+        <circle cx="152" cy="88" r="24" fill="#FAF4E6" stroke="#7A4C1E" stroke-width="5.2" />
+        <circle cx="208" cy="88" r="24" fill="#FAF4E6" stroke="#7A4C1E" stroke-width="5.2" />
+        <!-- Brass eyeglass rim bridge -->
+        <line x1="172" y1="88" x2="188" y2="88" stroke="#C98A28" stroke-width="5.4" />
+        <circle cx="152" cy="88" r="21" fill="none" stroke="#E8B23C" stroke-width="4.4" />
+        <circle cx="208" cy="88" r="21" fill="none" stroke="#E8B23C" stroke-width="4.4" />
       </g>
       <g filter="url(#${p}-crayon-fine)">
-        <!-- Eyes looking down at dictionary -->
-        <ellipse cx="148" cy="109" rx="5.5" ry="6.8" fill="#2A324D" />
-        <ellipse cx="212" cy="109" rx="5.5" ry="6.8" fill="#2A324D" />
-        ${jellyBlob(156, 95, 5.5, 3, "#FFFFFF", -25, 0.92, p)}
-        ${jellyBlob(220, 95, 5.5, 3, "#FFFFFF", -25, 0.92, p)}
-        <path d="M 173 116 L 187 116 L 180 128 Z" fill="#EE9136" stroke="#7A3C12" stroke-width="3.8" stroke-linejoin="round" />
+        <!-- Pupils looking down-right at the highlighted entry -->
+        <ellipse cx="158" cy="94" rx="6.2" ry="7.4" fill="#3B2A22" />
+        <ellipse cx="214" cy="94" rx="6.2" ry="7.4" fill="#3B2A22" />
+        ${jellyBlob(144, 79, 5.5, 3.2, "#D9F2FF", -25, 0.92, p)}
+        ${jellyBlob(200, 79, 5.5, 3.2, "#D9F2FF", -25, 0.92, p)}
+        <ellipse cx="132" cy="108" rx="6.5" ry="3.4" fill="#F4A296" opacity="0.65" />
+        <ellipse cx="228" cy="108" rx="6.5" ry="3.4" fill="#F4A296" opacity="0.65" />
       </g>
-    </g>
 
-    <!-- Thick Open Cream A-Z Dictionary in foreground -->
-    <g filter="url(#${p}-crayon)">
-      <!-- Terracotta hardcover base -->
-      <path d="M 68 214 L 180 232 L 292 214 L 298 164 L 180 178 L 62 164 Z" fill="#C95248" stroke="#6E2422" stroke-width="5" stroke-linejoin="round" />
-      <!-- Left cream page -->
-      <path d="M 74 156 C 110 148, 152 154, 180 172 L 180 222 C 148 206, 108 202, 74 208 Z" fill="#FFFDF6" stroke="#8C6A4A" stroke-width="4.4" stroke-linejoin="round" />
-      <!-- Right cream page -->
-      <path d="M 286 156 C 250 148, 208 154, 180 172 L 180 222 C 212 206, 252 202, 286 208 Z" fill="#FBF4E4" stroke="#8C6A4A" stroke-width="4.4" stroke-linejoin="round" />
-    </g>
-
-    <!-- Dictionary "A–Z" label + glowing yellow highlighter scanning entry! -->
-    <g filter="url(#${p}-crayon-fine)">
-      <text x="124" y="182" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="18" fill="#B8443A">A–Z</text>
-      <path d="M 98 194 L 154 198" stroke="#C8B69E" stroke-width="4" stroke-linecap="round" />
-      <!-- Right page lines + glowing highlighter bar -->
-      <path d="M 200 176 L 262 170" stroke="#C8B69E" stroke-width="4" stroke-linecap="round" />
-      <rect class="xx-pulse" x="196" y="181" width="70" height="12" rx="5" fill="#F9DC5C" opacity="0.92" transform="rotate(-4 231 187)" />
-      <path d="M 200 189 L 260 184" stroke="#8A5A1A" stroke-width="3.6" stroke-linecap="round" />
-      <path d="M 200 202 L 248 198" stroke="#C8B69E" stroke-width="4" stroke-linecap="round" />
+      <!-- Playful Satin Red Bookmark Ribbon Tongue peeking out the bottom spine! -->
+      ${paintedForm({
+        prefix: p, strokeWidth: 4.2, fine: true,
+        d: "M 171 206 L 171 244 L 180 236 L 189 244 L 189 206 Z",
+        base: "#E35262", stroke: "#7A1E2C",
+      })}
     </g>
   </svg>`;
 }
 
 /* ============================================================================
-   4. look up (抬头看) — Mustard Bell-Cloak Duckling gazing way up at Strawberry Kite
+   4. look up (抬头看) — Teacup-Cloud Duck (Liz's favorite OC!) gazing up at its rising steam-cloud
+   Silhouette: Wide glazed celadon teacup + fluffy mochi cream duck
+   Base: Curved ceramic teacup ring-base (ZERO feet, ZERO creepy raincoat!)
    ============================================================================ */
 function buildLookUpSky(p: string): string {
   return `${SVG_OPEN}
-    ${sceneStage(p, "#FBF6EC", "#EFE6D5", 224)}
-    ${groundShadow(122, 232, 48, 9, "#CDBFA8")}
+    ${sceneStage(p, "#FBF7F0", "#EFE5D5", 228)}
+    ${groundShadow(164, 236, 70, 11, "#C6BAAA")}
 
-    <!-- Soft painted clouds -->
-    <g filter="url(#${p}-crayon)" opacity="0.9">
-      <path d="M 34 74 C 32 58, 50 52, 60 60 C 70 48, 94 52, 96 66 C 108 68, 108 84, 92 86 L 44 86 C 30 86, 28 76, 34 74 Z" fill="#FFFFFF" stroke="#D5DFEC" stroke-width="3.4" />
-      <path d="M 262 158 C 260 148, 274 144, 282 150 C 290 142, 308 146, 308 156 C 316 158, 314 168, 304 170 L 268 170 C 258 170, 256 160, 262 158 Z" fill="#FFFFFF" stroke="#D5DFEC" stroke-width="3.2" />
-    </g>
-
-    <!-- Floating Strawberry Kite -->
+    <!-- Floating Steam-Cloud Balloon drifting high above -->
     <g class="xx-float">
-      <path d="M 156 168 C 198 154, 218 112, 260 80" fill="none" stroke="#B68B56" stroke-width="3.4" stroke-linecap="round" filter="url(#${p}-crayon-fine)" />
-      <path d="M 288 102 C 308 122, 298 144, 318 160" fill="none" stroke="#8E2B42" stroke-width="3.8" stroke-linecap="round" filter="url(#${p}-crayon-fine)" />
-      <ellipse cx="304" cy="126" rx="6.5" ry="3.8" fill="#4B8E38" stroke="#2B5920" stroke-width="2.6" transform="rotate(-35 304 126)" filter="url(#${p}-crayon-fine)" />
-      <ellipse cx="312" cy="146" rx="6" ry="3.4" fill="#F2B836" stroke="#8F5B16" stroke-width="2.6" transform="rotate(20 312 146)" filter="url(#${p}-crayon-fine)" />
-
+      <path d="M 192 98 C 190 86, 206 82, 204 70" fill="none" stroke="#C8BCB0" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="4 6" filter="url(#${p}-crayon-fine)" opacity="0.72" />
       ${paintedForm({
-        prefix: p, strokeWidth: 4.8,
-        d: "M 274 34 C 294 46, 312 64, 300 90 C 292 106, 266 110, 252 96 C 236 78, 252 46, 274 34 Z",
-        base: "#DC444B",
-        lightColor: "#EE686E",
-        lightPath: "M 238 28 L 312 28 L 310 68 Q 274 78 240 66 Z",
-        shadowColor: "#B2303C",
-        shadowPath: "M 238 80 Q 276 90 310 76 L 312 114 L 236 114 Z",
-        extraInside: `
-          <circle cx="262" cy="60" r="3.5" fill="#F3E5CE" />
-          <circle cx="286" cy="56" r="3.2" fill="#F3E5CE" />
-          <circle cx="276" cy="82" r="3.7" fill="#F3E5CE" />
-          <circle cx="258" cy="86" r="3" fill="#F3E5CE" />
-          ${jellyBlob(271, 47, 7.8, 4.6, "#F77CB5", -12, 0.92, p)}
-        `,
-        strokeLight: "#982848", stroke: "#691E2A",
+        prefix: p, strokeWidth: 4.6,
+        d: "M 206 58 C 202 42, 220 32, 234 40 C 244 26, 272 30, 276 48 C 290 50, 290 68, 274 72 L 218 72 C 204 72, 200 62, 206 58 Z",
+        base: "#FFFFFF",
+        shadowColor: "#DDE8F4",
+        shadowPath: "M 198 60 L 294 60 L 294 78 L 198 78 Z",
+        extraInside: jellyBlob(246, 44, 10, 4.5, "#FCE0F2", -8, 0.78, p),
+        strokeLight: "#A6BCD6", stroke: "#7690B2",
       })}
-      <path d="M 264 38 C 260 27, 270 25, 274 32 C 278 23, 289 26, 284 37 C 278 40, 270 40, 264 38 Z" fill="#4C8E38" stroke="#28521E" stroke-width="3.6" stroke-linejoin="round" filter="url(#${p}-crayon-fine)" />
+      <path class="xx-pulse" d="M 294 28 L 296.5 34 L 302.5 36.5 L 296.5 39 L 294 45 L 291.5 39 L 285.5 36.5 L 291.5 34 Z" fill="#F6C844" stroke="#9A5E14" stroke-width="1.8" filter="url(#${p}-crayon-fine)" />
     </g>
 
-    <!-- Upward dotted sightline -->
-    <path d="M 158 94 Q 198 72 236 62" fill="none" stroke="#E29D48" stroke-width="3.4" stroke-dasharray="5 7" stroke-linecap="round" opacity="0.72" />
-
-    <!-- Mustard-Cloak Duckling craning way up -->
+    <!-- Glazed Celadon Teacup (sleek ceramic ring base — ZERO feet!) -->
     <g class="xx-breathe">
+      <!-- Ceramic foot ring -->
       ${paintedForm({
-        prefix: p, strokeWidth: 4.8,
-        d: "M 100 206 L 96 228 C 96 234, 112 234, 113 228 L 114 206 Z",
-        base: "#4A4346", shadowColor: "#2F2A2D", shadowPath: "M 92 218 L 118 218 L 118 238 L 92 238 Z",
-        stroke: "#241C1B",
-      })}
-      ${paintedForm({
-        prefix: p, strokeWidth: 4.8,
-        d: "M 132 206 L 134 228 C 135 234, 151 234, 150 228 L 146 206 Z",
-        base: "#4A4346", shadowColor: "#2F2A2D", shadowPath: "M 128 218 L 156 218 L 156 238 L 128 238 Z",
-        stroke: "#241C1B",
+        prefix: p, strokeWidth: 4.8, fine: true,
+        d: "M 118 220 L 208 220 C 210 232, 198 236, 163 236 C 128 236, 116 232, 118 220 Z",
+        base: "#539B8F", shadowColor: "#3A746C", shadowPath: "M 114 226 L 212 226 L 212 240 L 114 240 Z",
+        stroke: "#264C4A",
       })}
 
+      <!-- Curved teacup handle on right -->
+      <g filter="url(#${p}-crayon)">
+        <path d="M 232 154 C 272 148, 278 194, 238 200 C 228 202, 222 198, 222 192" fill="none" stroke="#346B64" stroke-width="16" stroke-linecap="round" />
+        <path d="M 232 154 C 272 148, 278 194, 238 200 C 228 202, 222 198, 222 192" fill="none" stroke="#9DD6C6" stroke-width="6.5" stroke-linecap="round" />
+      </g>
+
+      <!-- Plump celadon teacup body -->
       ${paintedForm({
-        prefix: p, strokeWidth: 5.4,
-        d: "M 82 152 C 72 176, 64 204, 78 213 C 96 220, 150 220, 168 212 C 179 204, 168 174, 156 150 C 140 140, 98 140, 82 152 Z",
-        base: "#ECAE2C",
-        lightColor: "#F6C846",
-        lightPath: "M 64 138 L 178 138 L 178 184 Q 122 194 64 182 Z",
-        sssColor: "#E09720",
-        sssPath: "M 62 192 Q 122 204 178 190 L 180 206 Q 122 216 62 204 Z",
-        shadowColor: "#CC821A",
-        shadowPath: "M 60 204 Q 122 216 180 202 L 182 224 L 58 224 Z",
+        prefix: p, strokeWidth: 5.6,
+        d: "M 86 142 C 82 186, 98 226, 163 228 C 228 228, 242 186, 238 142 C 237 132, 87 132, 86 142 Z",
+        base: "#8BCDBB",
+        lightColor: "#C2EBDF",
+        lightPath: "M 82 130 L 242 130 L 240 172 Q 163 186 84 170 Z",
+        sssColor: "#5BB2A1",
+        sssPath: "M 82 186 Q 164 206 242 182 L 244 206 Q 163 222 80 204 Z",
+        shadowColor: "#488F84",
+        shadowPath: "M 80 200 Q 164 222 244 196 L 246 236 L 78 236 Z",
         extraInside: `
-          <path d="M 124 152 Q 126 184 122 214" fill="none" stroke="#9B631B" stroke-width="4.2" stroke-linecap="round" />
-          ${jellyBlob(96, 204, 12, 3.6, "#FCE878", 2, 0.92, p)}
-          ${jellyBlob(148, 204, 11, 3.6, "#FCE878", -3, 0.92, p)}
+          <path d="M 80 148 Q 163 160 244 148 L 244 135 Q 163 147 80 135 Z" fill="#E9AE48" />
+          <ellipse cx="130" cy="188" rx="8" ry="4.4" fill="#DDF6EC" opacity="0.68" transform="rotate(-18 130 188)" />
+          <circle cx="148" cy="199" r="3.4" fill="#F2C864" opacity="0.88" />
+          ${jellyBlob(118, 168, 12, 7, "#F4C2F8", -14, 0.9, p)}
+          ${jellyBlob(200, 208, 13, 4.5, "#CBEFE6", -6, 0.55, p)}
         `,
-        strokeLight: "#A66A1E", stroke: "#6E4314",
+        strokeLight: "#559688", stroke: "#28504E",
       })}
 
-      ${paintedForm({
-        prefix: p, strokeWidth: 4.6, fine: true,
-        d: "M 142 162 C 156 156, 170 160, 168 171 C 166 179, 150 179, 140 173",
-        base: "#F6C846", shadowColor: "#D8941E", shadowPath: "M 138 171 L 172 171 L 172 184 L 138 184 Z",
-        stroke: "#7C4C16",
-      })}
+      <!-- Warm amber tea inside rim -->
+      <ellipse cx="162" cy="140" rx="73" ry="13.5" fill="#D98B32" stroke="#8C521A" stroke-width="4.2" filter="url(#${p}-crayon-fine)" />
 
+      <!-- Fluffy Cream Duck tilting head happily UPWARD toward the floating steam-cloud! -->
       <g class="xx-head-up">
-        <g transform="rotate(-24 120 136)">
-          ${paintedForm({
-            prefix: p, strokeWidth: 5.4,
-            d: "M 86 140 C 78 128, 84 108, 100 102 C 102 82, 118 72, 136 76 C 154 80, 162 98, 158 118 C 168 126, 166 144, 152 150 C 134 156, 100 154, 86 140 Z",
-            base: "#FAF4E2",
-            lightColor: "#FFFDF6",
-            lightPath: "M 78 70 L 168 70 L 166 122 Q 124 132 80 120 Z",
-            shadowColor: "#DED2B8",
-            shadowPath: "M 76 132 Q 126 148 170 132 L 172 160 L 74 160 Z",
-            extraInside: `
-              ${jellyBlob(118, 86, 9.5, 4.6, "#FFFFFF", -10, 0.92, p)}
-              ${jellyBlob(120, 132, 11.5, 5.5, "#F0FBF6", 0, 0.85, p)}
-            `,
-            strokeLight: "#A66E2E", stroke: "#7A4A1B",
-          })}
-          <g filter="url(#${p}-crayon-fine)">
-            <ellipse cx="124" cy="98" rx="4.4" ry="7.2" fill="#D58A20" />
-            <ellipse cx="144" cy="100" rx="4.2" ry="7" fill="#D58A20" />
-            <ellipse cx="112" cy="110" rx="5.8" ry="3.4" fill="#F5AC96" opacity="0.72" />
-            <path d="M 142 104 C 154 96, 166 99, 168 107 C 169 114, 156 118, 144 114 Z" fill="#F0B532" stroke="#965D18" stroke-width="4" stroke-linejoin="round" />
-          </g>
+        ${paintedForm({
+          prefix: p, strokeWidth: 5.4,
+          d: "M 104 138 C 96 122, 104 102, 122 96 C 122 72, 138 56, 162 56 C 186 56, 200 74, 200 96 C 218 102, 224 122, 214 138 C 196 148, 122 148, 104 138 Z",
+          base: "#FAF4E1",
+          lightColor: "#FFFDF7",
+          lightPath: "M 100 52 L 220 52 L 220 108 Q 162 120 102 106 Z",
+          sssColor: "#F5D49B",
+          sssPath: "M 98 118 Q 162 134 224 116 L 226 134 Q 162 148 96 134 Z",
+          shadowColor: "#DDD0B6",
+          shadowPath: "M 96 128 Q 162 146 226 126 L 228 154 L 94 154 Z",
+          extraInside: `
+            ${jellyBlob(156, 68, 12, 5.5, "#FFFFFF", -12, 0.92, p)}
+            ${jellyBlob(158, 118, 16, 7.2, "#F2FBF8", 0, 0.86, p)}
+          `,
+          strokeLight: "#A66E2E", stroke: "#7A4A1A",
+        })}
+
+        <!-- Upward-gazing eyes & joyful tilted beak -->
+        <g filter="url(#${p}-crayon-fine)">
+          <ellipse cx="152" cy="80" rx="4.6" ry="7.6" fill="#D58A20" transform="rotate(-18 152 80)" />
+          <ellipse cx="180" cy="78" rx="4.6" ry="7.6" fill="#D58A20" transform="rotate(-18 180 78)" />
+          <ellipse cx="140" cy="92" rx="6.4" ry="3.6" fill="#F6B29C" opacity="0.7" />
+          <path d="M 168 85 C 180 76, 196 78, 199 86 C 200 94, 186 98, 170 94 Z" fill="#F1B836" stroke="#9B6118" stroke-width="4" stroke-linejoin="round" />
         </g>
       </g>
+
+      <!-- Cozy resting flipper on cup rim -->
+      ${paintedForm({
+        prefix: p, strokeWidth: 4.6, fine: true,
+        d: "M 186 118 C 202 116, 214 128, 207 140 C 200 148, 184 144, 180 132",
+        base: "#FAF4E1", shadowColor: "#DDD0B6", shadowPath: "M 178 132 Q 196 138 212 132 L 212 150 L 176 150 Z",
+        stroke: "#8A5620",
+      })}
     </g>
   </svg>`;
 }
 
 /* ============================================================================
-   5. look after (照顾) — Sage Leaf-Hood Duck holding dotted umbrella over baby chick
+   5. look after (照顾) — Living Dotted-Umbrella Creature sheltering a tiny Tomato-Cup Sprout
+   Silhouette: Wide scalloped golden/dotted-green dome canopy IS the creature + curved J-hook stem
+   Base: Curved umbrella J-hook + red tomato cup (ZERO egg body, ZERO penguin feet!)
    ============================================================================ */
 function buildLookAfter(p: string): string {
   return `${SVG_OPEN}
-    ${sceneStage(p, "#F5F7F3", "#E4ECE0", 224)}
-    <ellipse cx="290" cy="236" rx="34" ry="7.5" fill="#B8D7E8" opacity="0.65" filter="url(#${p}-crayon-fine)" />
-    ${groundShadow(130, 232, 48, 8.5, "#BAC8B4")}
-    ${groundShadow(224, 234, 32, 7.5, "#BAC8B4")}
+    ${sceneStage(p, "#F4F8F4", "#E2ECE1", 228)}
+    <ellipse cx="288" cy="238" rx="34" ry="7.5" fill="#B8D7E8" opacity="0.65" filter="url(#${p}-crayon-fine)" />
+    ${groundShadow(168, 236, 78, 9, "#B6C6B2")}
 
+    <!-- Gentle falling raindrops -->
     <g class="xx-rain" stroke="#8EB6D4" stroke-width="3.2" stroke-linecap="round" opacity="0.62" filter="url(#${p}-crayon-fine)">
-      <line x1="42" y1="42" x2="36" y2="58" />
-      <line x1="68" y1="90" x2="62" y2="106" />
+      <line x1="44" y1="42" x2="38" y2="58" />
+      <line x1="68" y1="108" x2="62" y2="124" />
       <line x1="308" y1="46" x2="302" y2="62" />
-      <line x1="332" y1="100" x2="326" y2="116" />
-      <line x1="38" y1="154" x2="32" y2="170" />
-      <line x1="322" y1="166" x2="316" y2="180" />
+      <line x1="330" y1="110" x2="324" y2="126" />
+      <line x1="314" y1="172" x2="308" y2="188" />
     </g>
 
+    <!-- Living Dotted-Umbrella Creature leaning warmly to shelter the little sprout -->
     <g class="xx-sway">
-      <path d="M 182 94 L 180 206 C 180 216, 168 216, 168 208" fill="none" stroke="#9A641E" stroke-width="6.8" stroke-linecap="round" filter="url(#${p}-crayon-fine)" />
-      <path d="M 182 94 L 180 206 C 180 216, 168 216, 168 208" fill="none" stroke="#E5B03B" stroke-width="3" stroke-linecap="round" />
+      <!-- Curved wooden J-hook stem -->
+      <path d="M 156 120 L 146 218 C 144 234, 120 234, 122 216" fill="none" stroke="#8C5616" stroke-width="11" stroke-linecap="round" filter="url(#${p}-crayon)" />
+      <path d="M 156 120 L 146 218 C 144 234, 120 234, 122 216" fill="none" stroke="#E5B03B" stroke-width="4.6" stroke-linecap="round" />
 
+      <!-- Wide Scalloped Canopy Body -->
       ${paintedForm({
-        prefix: p, strokeWidth: 5.2,
-        d: "M 86 112 C 102 60, 156 48, 186 48 C 218 48, 268 62, 282 112 C 262 104, 242 106, 228 114 C 210 104, 188 106, 178 115 C 162 105, 140 106, 126 114 C 110 106, 96 106, 86 112 Z",
+        prefix: p, strokeWidth: 5.4,
+        d: "M 56 134 C 72 64, 126 48, 174 50 C 222 52, 274 72, 286 134 C 264 122, 240 124, 224 136 C 202 122, 178 124, 162 138 C 144 124, 118 124, 100 136 C 84 124, 68 124, 56 134 Z",
         base: "#EBC23C",
-        lightColor: "#F6DA5E",
-        lightPath: "M 84 44 L 286 44 L 284 86 Q 184 96 84 84 Z",
-        shadowColor: "#D3A12A",
-        shadowPath: "M 82 90 Q 184 102 286 88 L 288 122 L 80 122 Z",
+        lightColor: "#F8DE64",
+        lightPath: "M 50 44 L 292 44 L 290 96 Q 172 108 52 94 Z",
+        shadowColor: "#D39F28",
+        shadowPath: "M 50 104 Q 172 118 292 102 L 294 146 L 48 146 Z",
         extraInside: `
-          <path d="M 178 48 C 152 60, 130 82, 126 114 C 142 106, 162 106, 178 115 Z" fill="#4B8638" />
-          <circle cx="154" cy="80" r="3.4" fill="#E8B93A" />
-          <circle cx="166" cy="68" r="2.8" fill="#E8B93A" />
-          <circle cx="142" cy="96" r="3.2" fill="#E8B93A" />
-          <circle cx="164" cy="94" r="3" fill="#E8B93A" />
-          <path d="M 180 48 L 178 115 M 186 48 Q 218 74 228 114" fill="none" stroke="#9A641E" stroke-width="3.2" />
-          ${jellyBlob(220, 72, 16, 6, "#FAF2A6", 12, 0.85, p)}
+          <!-- Signature dotted forest-green panel -->
+          <path d="M 164 50 C 134 66, 108 96, 100 136 C 118 124, 144 124, 162 138 Z" fill="#4B8638" />
+          <circle cx="136" cy="86" r="4" fill="#E8B93A" />
+          <circle cx="150" cy="70" r="3.2" fill="#E8B93A" />
+          <circle cx="122" cy="108" r="3.8" fill="#E8B93A" />
+          <circle cx="148" cy="108" r="3.4" fill="#E8B93A" />
+          <path d="M 168 50 L 162 138 M 176 50 Q 214 86 224 136" fill="none" stroke="#9A641E" stroke-width="3.2" />
+          ${jellyBlob(218, 76, 18, 6.5, "#FAF2A6", 14, 0.86, p)}
         `,
         strokeLight: "#A66E1F", stroke: "#754714",
       })}
-      <circle cx="184" cy="45" r="6.4" fill="#FAF0CA" stroke="#8C591A" stroke-width="3.8" filter="url(#${p}-crayon-fine)" />
-    </g>
 
-    <g class="xx-breathe">
-      ${paintedForm({
-        prefix: p, strokeWidth: 4.6, fine: true,
-        d: "M 102 214 C 92 222, 90 232, 102 234 C 110 235, 120 232, 122 222 L 120 212 Z",
-        base: "#EA9834", stroke: "#7C4212",
-      })}
-      ${paintedForm({
-        prefix: p, strokeWidth: 4.6, fine: true,
-        d: "M 136 214 C 132 224, 136 234, 148 234 C 158 234, 162 224, 154 218 L 148 212 Z",
-        base: "#EA9834", stroke: "#7C4212",
-      })}
-
-      ${paintedForm({
-        prefix: p, strokeWidth: 5.2,
-        d: "M 90 176 C 86 206, 102 222, 132 222 C 162 222, 174 202, 170 174 C 166 144, 152 124, 128 124 C 104 124, 94 146, 90 176 Z",
-        base: "#FAF2DE",
-        shadowColor: "#E0D0B4",
-        shadowPath: "M 84 196 Q 130 210 174 194 L 176 228 L 82 228 Z",
-        extraInside: jellyBlob(132, 184, 10, 4.8, "#DCF2F8", 0, 0.85, p),
-        strokeLight: "#8E7048", stroke: "#5A4228",
-      })}
-
-      ${paintedForm({
-        prefix: p, strokeWidth: 5.2,
-        d: "M 78 170 C 78 136, 100 118, 130 118 C 156 118, 174 136, 176 166 C 168 174, 158 172, 154 162 C 142 156, 114 156, 100 164 C 94 174, 82 178, 78 170 Z",
-        base: "#6EA065",
-        lightColor: "#8FC282",
-        lightPath: "M 74 114 L 180 114 L 178 148 Q 128 158 76 146 Z",
-        shadowColor: "#4D7A47",
-        shadowPath: "M 74 154 Q 128 164 180 152 L 182 182 L 72 182 Z",
-        extraInside: `
-          <circle cx="104" cy="132" r="2.8" fill="#E8F4CE" />
-          <circle cx="152" cy="134" r="2.8" fill="#E8F4CE" />
-          ${jellyBlob(128, 126, 8.5, 4, "#BCE89A", 0, 0.85, p)}
-        `,
-        strokeLight: "#4B7A43", stroke: "#284B24",
-      })}
-
-      <path d="M 160 172 C 172 166, 186 168, 184 178 C 182 185, 168 185, 158 181" fill="#6EA065" stroke="#2D5229" stroke-width="4.6" stroke-linecap="round" filter="url(#${p}-crayon-fine)" />
-
+      <!-- Gentle smiling eyes right on the umbrella canopy! -->
       <g filter="url(#${p}-crayon-fine)">
-        <path d="M 122 142 Q 128 136 134 142" fill="none" stroke="#294826" stroke-width="3.8" stroke-linecap="round" />
-        <path d="M 146 143 Q 152 137 158 143" fill="none" stroke="#294826" stroke-width="3.8" stroke-linecap="round" />
-        <ellipse cx="115" cy="150" rx="5.5" ry="3.2" fill="#F2A494" opacity="0.72" />
-        <ellipse cx="162" cy="151" rx="5.5" ry="3.2" fill="#F2A494" opacity="0.72" />
-        <path d="M 133 149 C 138 144, 146 144, 150 149 C 152 154, 145 158, 141 158 C 135 158, 131 154, 133 149 Z" fill="#F0B134" stroke="#8F5718" stroke-width="3.5" />
+        <path d="M 176 92 Q 184 84 192 92" fill="none" stroke="#6E3E12" stroke-width="4.2" stroke-linecap="round" />
+        <path d="M 206 94 Q 214 86 222 94" fill="none" stroke="#6E3E12" stroke-width="4.2" stroke-linecap="round" />
+        <ellipse cx="170" cy="102" rx="6" ry="3.4" fill="#F29486" opacity="0.72" />
+        <ellipse cx="226" cy="104" rx="6" ry="3.4" fill="#F29486" opacity="0.72" />
+        <path d="M 192 102 Q 198 108 204 102" fill="none" stroke="#6E3E12" stroke-width="3.6" stroke-linecap="round" />
       </g>
+
+      <!-- Tiny finial duck-nub on top of umbrella -->
+      <circle cx="172" cy="46" r="7.5" fill="#FAF0CA" stroke="#8C591A" stroke-width="4" filter="url(#${p}-crayon-fine)" />
     </g>
 
+    <!-- Sheltered Baby Chick nestled cozily in a plump Red Tomato Cup (ref_02 homage!) -->
     <g class="xx-bob">
       ${paintedForm({
-        prefix: p, strokeWidth: 4.8,
-        d: "M 194 204 C 192 224, 206 234, 226 234 C 246 234, 258 224, 256 204 C 246 192, 204 192, 194 204 Z",
-        base: "#D8504C", shadowColor: "#A63434", shadowPath: "M 190 218 Q 225 228 260 216 L 262 240 L 188 240 Z",
-        extraInside: jellyBlob(212, 206, 6.5, 3.8, "#F492E8", -12, 0.88, p),
+        prefix: p, strokeWidth: 5,
+        d: "M 176 196 C 174 222, 192 236, 218 236 C 244 236, 260 222, 258 196 C 246 180, 188 180, 176 196 Z",
+        base: "#D84D48",
+        lightColor: "#EC6A62",
+        lightPath: "M 170 176 L 264 176 L 262 204 Q 218 214 172 202 Z",
+        shadowColor: "#A6322E",
+        shadowPath: "M 170 214 Q 218 226 264 212 L 266 242 L 168 242 Z",
+        extraInside: jellyBlob(198, 198, 7.5, 4.2, "#F492E8", -14, 0.88, p),
         strokeLight: "#8E2836", stroke: "#6B221A",
       })}
+      <!-- Leafy green calyx collar -->
+      <path d="M 188 190 C 192 180, 206 182, 218 186 C 230 182, 244 180, 248 190 C 236 198, 200 198, 188 190 Z" fill="#4C8A3A" stroke="#28521E" stroke-width="3.8" filter="url(#${p}-crayon-fine)" />
+      <!-- Tiny sleepy golden chick popping out -->
       ${paintedForm({
         prefix: p, strokeWidth: 4.6, fine: true,
-        d: "M 206 200 C 200 192, 204 182, 212 180 C 212 164, 218 158, 227 158 C 236 158, 242 164, 242 180 C 250 182, 252 192, 246 200 C 236 206, 216 206, 206 200 Z",
-        base: "#F5DC6A", shadowColor: "#DFB844", shadowPath: "M 202 192 Q 226 200 250 192 L 252 210 L 200 210 Z",
+        d: "M 196 186 C 190 178, 194 166, 204 164 C 204 148, 210 140, 219 140 C 228 140, 234 148, 234 164 C 244 166, 246 178, 240 186 C 228 192, 208 192, 196 186 Z",
+        base: "#F5DC6A", shadowColor: "#DFB844", shadowPath: "M 192 176 Q 218 184 244 176 L 246 196 L 190 196 Z",
         stroke: "#8C621A",
       })}
       <g filter="url(#${p}-crayon-fine)">
-        <line x1="216" y1="173" x2="221" y2="173" stroke="#6E4A14" stroke-width="3.2" stroke-linecap="round" />
-        <line x1="233" y1="173" x2="238" y2="173" stroke="#6E4A14" stroke-width="3.2" stroke-linecap="round" />
-        <ellipse cx="227" cy="179" rx="4.2" ry="3.2" fill="#E88F36" stroke="#8C4B16" stroke-width="2.4" />
+        <line x1="208" y1="158" x2="213" y2="158" stroke="#6E4A14" stroke-width="3.2" stroke-linecap="round" />
+        <line x1="225" y1="158" x2="230" y2="158" stroke="#6E4A14" stroke-width="3.2" stroke-linecap="round" />
+        <ellipse cx="219" cy="164" rx="4.4" ry="3.2" fill="#E88F36" stroke="#8C4B16" stroke-width="2.4" />
       </g>
-      <path class="xx-pulse" d="M 218 136 C 218 130, 211 129, 209 134 C 207 129, 200 130, 200 136 C 200 142, 209 148, 209 148 C 209 148, 218 142, 218 136 Z" fill="#EC6E7C" stroke="#963448" stroke-width="2.8" filter="url(#${p}-crayon-fine)" />
+      <!-- Tiny warm floating heart -->
+      <path class="xx-pulse" d="M 184 150 C 184 144, 177 143, 175 148 C 173 143, 166 144, 166 150 C 166 156, 175 162, 175 162 C 175 162, 184 156, 184 150 Z" fill="#EC6E7C" stroke="#963448" stroke-width="2.6" filter="url(#${p}-crayon-fine)" />
     </g>
   </svg>`;
 }
 
 /* ============================================================================
-   6. look like (看起来像) — Cream Puppy & Honey Teddy Bear sitting side by side with ≈ badge
+   6. look like (看起来像) — Twin Milk-Carton Pets (Strawberry Bunny Carton & Cocoa Bear Carton)
+   Silhouette: Two 3D gabled milk-carton boxes with cute ears
+   Base: Flat square carton bottoms (ZERO feet!)
    ============================================================================ */
 function buildLookLike(p: string): string {
   return `${SVG_OPEN}
-    ${sceneStage(p, "#FCF7F2", "#F1E5D8", 224)}
-    ${groundShadow(106, 232, 46, 8.5, "#D2C0AE")}
-    ${groundShadow(254, 232, 46, 8.5, "#D2C0AE")}
+    ${sceneStage(p, "#FCF7F3", "#F0E4D8", 228)}
+    ${groundShadow(106, 236, 48, 9, "#D2C0AE")}
+    ${groundShadow(254, 236, 48, 9, "#D2C0AE")}
 
-    <!-- Floating Jelly "≈" Similarity Badge right between them -->
+    <!-- Floating Soft Jelly "≈" Bubble -->
     <g class="xx-pulse">
       ${paintedForm({
         prefix: p, strokeWidth: 4.4, fine: true,
-        d: "M 150 66 C 150 48, 164 40, 180 40 C 196 40, 210 48, 210 66 C 210 84, 196 92, 180 92 C 164 92, 150 84, 150 66 Z",
-        base: "#F9D66B",
-        shadowColor: "#E5B03B",
-        shadowPath: "M 146 74 L 214 74 L 214 96 L 146 96 Z",
-        extraInside: jellyBlob(168, 52, 7.5, 3.8, "#FFF8D2", -18, 0.9, p),
+        d: "M 152 64 C 152 46, 164 38, 180 38 C 196 38, 208 46, 208 64 C 208 82, 196 90, 180 90 C 164 90, 152 82, 152 64 Z",
+        base: "#F9D66B", shadowColor: "#E5B03B", shadowPath: "M 148 72 L 212 72 L 212 94 L 148 94 Z",
+        extraInside: jellyBlob(168, 50, 7.5, 3.8, "#FFF8D2", -18, 0.9, p),
         strokeLight: "#B67A20", stroke: "#7C4C12",
       })}
       <g filter="url(#${p}-crayon-fine)">
-        <path d="M 164 60 Q 172 54 180 60 T 196 60" fill="none" stroke="#6E3E12" stroke-width="4.4" stroke-linecap="round" />
-        <path d="M 164 73 Q 172 67 180 73 T 196 73" fill="none" stroke="#6E3E12" stroke-width="4.4" stroke-linecap="round" />
+        <path d="M 164 58 Q 172 52 180 58 T 196 58" fill="none" stroke="#6E3E12" stroke-width="4.4" stroke-linecap="round" />
+        <path d="M 164 71 Q 172 65 180 71 T 196 71" fill="none" stroke="#6E3E12" stroke-width="4.4" stroke-linecap="round" />
       </g>
     </g>
 
-    <!-- LEFT: Fluffy Cream Puppy -->
+    <!-- LEFT: Strawberry Milk Bunny Carton -->
     <g class="xx-breathe">
-      <!-- Floppy caramel ears -->
-      ${paintedForm({
-        prefix: p, strokeWidth: 4.8,
-        d: "M 64 114 C 46 122, 42 152, 56 158 C 66 162, 74 148, 76 134 Z",
-        base: "#D49A62", shadowColor: "#B07442", shadowPath: "M 40 140 L 82 140 L 82 166 L 40 166 Z",
-        stroke: "#6E4222",
-      })}
-      ${paintedForm({
-        prefix: p, strokeWidth: 4.8,
-        d: "M 144 114 C 162 122, 166 152, 152 158 C 142 162, 134 148, 132 134 Z",
-        base: "#D49A62", shadowColor: "#B07442", shadowPath: "M 128 140 L 170 140 L 170 166 L 128 166 Z",
-        stroke: "#6E4222",
-      })}
-
-      <!-- Plump puppy body -->
+      <!-- Bunny ears on gable top -->
+      <g filter="url(#${p}-crayon)">
+        <path d="M 86 96 C 78 66, 94 56, 102 74 L 106 94 Z" fill="#F4A8BC" stroke="#8C3652" stroke-width="4.8" stroke-linejoin="round" />
+        <path d="M 116 94 C 122 66, 138 62, 136 82 L 130 98 Z" fill="#F4A8BC" stroke="#8C3652" stroke-width="4.8" stroke-linejoin="round" />
+      </g>
+      <!-- 3D Gabled Milk Carton Body -->
       ${paintedForm({
         prefix: p, strokeWidth: 5.2,
-        d: "M 70 178 C 66 212, 82 228, 106 228 C 130 228, 146 212, 142 178 C 138 156, 124 148, 106 148 C 88 148, 74 156, 70 178 Z",
-        base: "#FAF0DC", shadowColor: "#E0CEB0", shadowPath: "M 64 198 Q 106 212 148 196 L 150 234 L 62 234 Z",
+        d: "M 64 128 L 84 96 L 132 96 L 148 128 L 148 224 C 148 230, 142 232, 134 232 L 74 232 C 68 232, 64 228, 64 222 Z",
+        base: "#FFF8F6",
+        shadowColor: "#EED6DC",
+        shadowPath: "M 124 94 L 154 94 L 154 236 L 122 236 Z",
         extraInside: `
-          <path d="M 78 166 Q 106 176 134 166 L 134 176 Q 106 186 78 176 Z" fill="#E05C5C" />
-          <circle cx="106" cy="182" r="5" fill="#F4C446" stroke="#8A5816" stroke-width="2.5" />
+          <!-- Strawberry-pink lower carton band -->
+          <path d="M 60 170 L 152 170 L 152 236 L 60 236 Z" fill="#F4A8BC" />
+          <path d="M 124 170 L 152 170 L 152 236 L 122 236 Z" fill="#DC849C" />
+          <path d="M 62 128 L 148 128" stroke="#D990A4" stroke-width="3.4" />
+          ${jellyBlob(82, 186, 8, 4.5, "#FCE4F6", -15, 0.88, p)}
         `,
-        strokeLight: "#9E7248", stroke: "#6B4526",
+        strokeLight: "#A64B6C", stroke: "#6E2842",
       })}
-
-      <!-- Round puppy head -->
-      ${paintedForm({
-        prefix: p, strokeWidth: 5.4,
-        d: "M 62 128 C 60 98, 80 82, 106 82 C 132 82, 150 98, 148 128 C 146 154, 128 166, 106 166 C 84 166, 64 154, 62 128 Z",
-        base: "#FAF0DC",
-        lightColor: "#FFFDF7",
-        lightPath: "M 58 78 L 152 78 L 150 120 Q 106 130 60 118 Z",
-        shadowColor: "#E0CEB0",
-        shadowPath: "M 58 142 Q 106 156 152 140 L 154 172 L 56 172 Z",
-        extraInside: jellyBlob(94, 96, 10, 5, "#FFFFFF", -14, 0.9, p),
-        strokeLight: "#9E7248", stroke: "#6B4526",
-      })}
-
       <g filter="url(#${p}-crayon-fine)">
-        <ellipse cx="90" cy="124" rx="4.6" ry="6.2" fill="#5A3620" />
-        <ellipse cx="122" cy="124" rx="4.6" ry="6.2" fill="#5A3620" />
-        <ellipse cx="78" cy="134" rx="6" ry="3.4" fill="#F4A698" opacity="0.72" />
-        <ellipse cx="134" cy="134" rx="6" ry="3.4" fill="#F4A698" opacity="0.72" />
-        <ellipse cx="106" cy="133" rx="5.5" ry="3.8" fill="#5A3620" />
-        <path d="M 99 140 Q 106 146 113 140" fill="none" stroke="#5A3620" stroke-width="3.2" stroke-linecap="round" />
+        <ellipse cx="86" cy="148" rx="4.5" ry="6.2" fill="#6E2842" />
+        <ellipse cx="114" cy="148" rx="4.5" ry="6.2" fill="#6E2842" />
+        <ellipse cx="75" cy="158" rx="5.5" ry="3.2" fill="#F492A8" opacity="0.72" />
+        <ellipse cx="124" cy="158" rx="5.5" ry="3.2" fill="#F492A8" opacity="0.72" />
+        <path d="M 95 157 Q 100 163 105 157" fill="none" stroke="#6E2842" stroke-width="3.2" stroke-linecap="round" />
       </g>
     </g>
 
-    <!-- RIGHT: Plush Honey Teddy Bear (mirror silhouette & matching charm!) -->
+    <!-- RIGHT: Cocoa Milk Bear Carton (twin silhouette!) -->
     <g class="xx-breathe">
       <g filter="url(#${p}-crayon)">
-        <circle cx="218" cy="96" r="16" fill="#D49456" stroke="#6B3F1E" stroke-width="5" />
-        <circle cx="218" cy="96" r="8" fill="#F4CFA2" />
-        <circle cx="290" cy="96" r="16" fill="#D49456" stroke="#6B3F1E" stroke-width="5" />
-        <circle cx="290" cy="96" r="8" fill="#F4CFA2" />
+        <circle cx="232" cy="86" r="14" fill="#D89A60" stroke="#6E3E1C" stroke-width="4.8" />
+        <circle cx="278" cy="86" r="14" fill="#D89A60" stroke="#6E3E1C" stroke-width="4.8" />
       </g>
-
       ${paintedForm({
         prefix: p, strokeWidth: 5.2,
-        d: "M 218 178 C 214 212, 230 228, 254 228 C 278 228, 294 212, 290 178 C 286 156, 272 148, 254 148 C 236 148, 222 156, 218 178 Z",
-        base: "#DDA062", shadowColor: "#B8783E", shadowPath: "M 212 198 Q 254 212 296 196 L 298 234 L 210 234 Z",
+        d: "M 212 128 L 228 96 L 276 96 L 296 128 L 296 222 C 296 228, 292 232, 286 232 L 226 232 C 218 232, 212 230, 212 224 Z",
+        base: "#FFFBF2",
+        shadowColor: "#E8D8C2",
+        shadowPath: "M 272 94 L 302 94 L 302 236 L 270 236 Z",
         extraInside: `
-          <ellipse cx="254" cy="196" rx="20" ry="18" fill="#F7E2C2" />
-          <path d="M 226 166 Q 254 176 282 166 L 282 176 Q 254 186 226 176 Z" fill="#5D8EC4" />
+          <!-- Cocoa-caramel lower carton band -->
+          <path d="M 208 170 L 300 170 L 300 236 L 208 236 Z" fill="#D89A60" />
+          <path d="M 272 170 L 300 170 L 300 236 L 270 236 Z" fill="#B87A42" />
+          <path d="M 212 128 L 296 128" stroke="#C68E58" stroke-width="3.4" />
+          ${jellyBlob(232, 186, 8, 4.5, "#F9E6C8", -15, 0.85, p)}
         `,
-        strokeLight: "#965A2B", stroke: "#633818",
+        strokeLight: "#965A2B", stroke: "#5E3416",
       })}
-
-      ${paintedForm({
-        prefix: p, strokeWidth: 5.4,
-        d: "M 210 128 C 208 98, 228 82, 254 82 C 280 82, 298 98, 296 128 C 294 154, 276 166, 254 166 C 232 166, 212 154, 210 128 Z",
-        base: "#DDA062",
-        lightColor: "#EEBC82",
-        lightPath: "M 206 78 L 300 78 L 298 120 Q 254 130 208 118 Z",
-        shadowColor: "#B8783E",
-        shadowPath: "M 206 142 Q 254 156 300 140 L 302 172 L 204 172 Z",
-        extraInside: `
-          <ellipse cx="254" cy="138" rx="18" ry="13" fill="#F7E2C2" />
-          ${jellyBlob(242, 96, 10, 5, "#FCE6C8", -14, 0.85, p)}
-        `,
-        strokeLight: "#965A2B", stroke: "#633818",
-      })}
-
       <g filter="url(#${p}-crayon-fine)">
-        <ellipse cx="238" cy="124" rx="4.6" ry="6.2" fill="#543018" />
-        <ellipse cx="270" cy="124" rx="4.6" ry="6.2" fill="#543018" />
-        <ellipse cx="226" cy="134" rx="6" ry="3.4" fill="#F29486" opacity="0.72" />
-        <ellipse cx="282" cy="134" rx="6" ry="3.4" fill="#F29486" opacity="0.72" />
-        <ellipse cx="254" cy="133" rx="5.5" ry="3.8" fill="#543018" />
-        <path d="M 247 140 Q 254 146 261 140" fill="none" stroke="#543018" stroke-width="3.2" stroke-linecap="round" />
+        <ellipse cx="236" cy="148" rx="4.5" ry="6.2" fill="#5E3416" />
+        <ellipse cx="264" cy="148" rx="4.5" ry="6.2" fill="#5E3416" />
+        <ellipse cx="225" cy="158" rx="5.5" ry="3.2" fill="#F29E86" opacity="0.72" />
+        <ellipse cx="274" cy="158" rx="5.5" ry="3.2" fill="#F29E86" opacity="0.72" />
+        <path d="M 245 157 Q 250 163 255 157" fill="none" stroke="#5E3416" stroke-width="3.2" stroke-linecap="round" />
       </g>
     </g>
   </svg>`;
 }
 
 /* ============================================================================
-   7. look out (小心！) — Startled Duckling braking hard before a banana peel + "!" sign
+   7. look out (小心！) — Startled Striped Traffic-Cone Creature springing mid-air!
+   Silhouette: Tapered orange-and-cream traffic cone jumping off the ground in shock
+   Base: Wide square rubber cone base hovering mid-hop (ZERO feet, ZERO tacky road sign!)
    ============================================================================ */
 function buildLookOut(p: string): string {
   return `${SVG_OPEN}
-    ${sceneStage(p, "#FDF6EE", "#F0E2D0", 224)}
-    ${groundShadow(116, 232, 48, 9, "#D4BEA8")}
-    ${groundShadow(262, 232, 38, 7.5, "#D4BEA8")}
+    ${sceneStage(p, "#FDF6EE", "#EFE1CE", 228)}
+    ${groundShadow(180, 240, 62, 9, "#D0BA9E")}
 
-    <!-- Trembling Amber Warning Triangle "!" -->
-    <g class="xx-warn">
-      ${paintedForm({
-        prefix: p, strokeWidth: 4.8,
-        d: "M 262 54 L 298 118 C 301 124, 297 130, 290 130 L 234 130 C 227 130, 223 124, 226 118 Z",
-        base: "#F7C844",
-        lightColor: "#FCE07A",
-        lightPath: "M 222 50 L 304 50 L 304 94 L 222 94 Z",
-        shadowColor: "#DF9E20",
-        shadowPath: "M 222 108 L 304 108 L 304 136 L 222 136 Z",
-        strokeLight: "#B66E14", stroke: "#7A3E0C",
-      })}
-      <g filter="url(#${p}-crayon-fine)">
-        <line x1="262" y1="80" x2="262" y2="104" stroke="#7A2418" stroke-width="6.5" stroke-linecap="round" />
-        <circle cx="262" cy="117" r="4" fill="#7A2418" />
-      </g>
+    <!-- Crisp comic alarm arcs around jumping cone -->
+    <g stroke="#DE5A38" stroke-width="4" stroke-linecap="round" opacity="0.82" filter="url(#${p}-crayon-fine)">
+      <path d="M 88 86 L 104 94 M 76 112 L 96 114 M 272 86 L 256 94 M 284 112 L 264 114" />
+      <!-- Tiny spring lines under hovering base -->
+      <path d="M 134 232 L 138 222 M 226 232 L 222 222" stroke="#C8945C" stroke-width="3.4" />
     </g>
 
-    <!-- Slippery Banana Peel on ground right ahead -->
-    ${paintedForm({
-      prefix: p, strokeWidth: 4.6,
-      d: "M 262 192 C 260 206, 240 218, 226 226 C 238 232, 254 226, 264 218 C 272 228, 290 232, 302 224 C 288 214, 274 206, 270 192 Z",
-      base: "#F7D448",
-      shadowColor: "#D9A422",
-      shadowPath: "M 220 214 L 306 214 L 306 236 L 220 236 Z",
-      extraInside: jellyBlob(265, 206, 6, 3.2, "#FFF7B8", 0, 0.9, p),
-      strokeLight: "#A67618", stroke: "#6E460E",
-    })}
-
-    <!-- Motion alarm lines behind duckling -->
-    <g stroke="#E06448" stroke-width="3.6" stroke-linecap="round" opacity="0.78" filter="url(#${p}-crayon-fine)">
-      <line x1="46" y1="108" x2="62" y2="116" />
-      <line x1="40" y1="130" x2="58" y2="132" />
-      <line x1="50" y1="152" x2="64" y2="146" />
-    </g>
-
-    <!-- Startled Duckling leaning back & waving flippers in alarm -->
-    <g class="xx-lean-back">
+    <!-- Startled Jumping Traffic-Cone Creature -->
+    <g class="xx-hop">
+      <!-- Square 3/4 rubber base plate hovering mid-air -->
       ${paintedForm({
-        prefix: p, strokeWidth: 4.6, fine: true,
-        d: "M 92 216 C 82 222, 82 232, 96 234 C 106 235, 114 230, 114 220 L 110 214 Z",
-        base: "#EE9C34", stroke: "#7C4312",
-      })}
-      ${paintedForm({
-        prefix: p, strokeWidth: 4.6, fine: true,
-        d: "M 136 214 C 138 224, 148 232, 160 228 C 170 224, 170 214, 158 212 L 146 210 Z",
-        base: "#EE9C34", stroke: "#7C4312",
+        prefix: p, strokeWidth: 5.2,
+        d: "M 98 206 C 96 196, 108 188, 128 188 L 232 188 C 252 188, 264 196, 262 206 C 260 218, 236 222, 180 222 C 124 222, 100 218, 98 206 Z",
+        base: "#D85E2B",
+        lightColor: "#EE7D46",
+        lightPath: "M 94 184 L 266 184 L 266 204 L 94 204 Z",
+        shadowColor: "#A63E18",
+        shadowPath: "M 94 208 L 266 208 L 266 228 L 94 228 Z",
+        strokeLight: "#8E3414", stroke: "#5A1F0C",
       })}
 
-      <!-- Raised alarm flippers -->
+      <!-- Tapered Striped Cone Body -->
       ${paintedForm({
-        prefix: p, strokeWidth: 4.6, fine: true,
-        d: "M 152 156 C 172 140, 184 128, 190 136 C 194 144, 182 162, 162 170 Z",
-        base: "#FAF4E1", stroke: "#7E4C1B",
-      })}
-
-      ${paintedForm({
-        prefix: p, strokeWidth: 5.4,
-        d: "M 74 166 C 68 202, 88 222, 124 222 C 156 222, 170 198, 164 164 C 158 128, 138 98, 110 100 C 82 102, 78 134, 74 166 Z",
-        base: "#FAF4E1",
-        lightColor: "#FFFDF7",
-        lightPath: "M 66 96 L 170 96 L 168 152 Q 118 164 68 150 Z",
-        shadowColor: "#DED2B8",
-        shadowPath: "M 66 188 Q 118 204 170 186 L 172 228 L 64 228 Z",
+        prefix: p, strokeWidth: 5.6,
+        d: "M 164 52 C 172 46, 188 46, 196 52 L 238 198 C 216 208, 144 208, 122 198 Z",
+        base: "#F07E36",
+        lightColor: "#FA9E54",
+        lightPath: "M 118 44 L 182 44 L 176 210 L 118 210 Z",
+        shadowColor: "#C8561C",
+        shadowPath: "M 196 44 L 244 44 L 244 210 L 194 210 Z",
         extraInside: `
-          <!-- Coral-red safety hoodie -->
-          <path d="M 70 162 Q 120 176 168 160 L 172 216 Q 120 228 68 214 Z" fill="#E05A4C" />
-          <path d="M 68 192 Q 120 206 172 190 L 174 224 L 66 224 Z" fill="#B63C32" filter="url(#${p}-gouache)" />
-          ${jellyBlob(100, 178, 10, 5, "#F7A2BE", -14, 0.85, p)}
+          <!-- Reflective cream safety stripes curving around cone -->
+          <path d="M 144 96 Q 180 106 216 96 L 222 122 Q 180 132 138 122 Z" fill="#FFF8E8" />
+          <path d="M 128 152 Q 180 164 232 152 L 238 176 Q 180 188 122 176 Z" fill="#FFF8E8" />
+          ${jellyBlob(164, 72, 7.5, 4.2, "#FFE6B2", -18, 0.9, p)}
         `,
-        strokeLight: "#A65A32", stroke: "#6E2822",
+        strokeLight: "#A64416", stroke: "#68240C",
       })}
 
-      <!-- Wide-eyed startled expression -->
+      <!-- Wide-eyed startled face right on the reflective band! -->
       <g filter="url(#${p}-crayon-fine)">
-        <circle cx="116" cy="128" r="8.5" fill="#FFFFFF" stroke="#5A3018" stroke-width="3.6" />
-        <circle cx="118" cy="129" r="3.4" fill="#3A2014" />
-        <circle cx="139" cy="127" r="8.5" fill="#FFFFFF" stroke="#5A3018" stroke-width="3.6" />
-        <circle cx="141" cy="128" r="3.4" fill="#3A2014" />
-        <!-- Open O-beak shouting -->
-        <ellipse cx="148" cy="144" rx="9" ry="7.5" fill="#F0B532" stroke="#925614" stroke-width="3.8" />
-        <ellipse cx="149" cy="145" rx="4.5" ry="3.8" fill="#B83E34" />
+        <circle cx="162" cy="112" r="11" fill="#FFFFFF" stroke="#5A2410" stroke-width="4" />
+        <circle cx="164" cy="112" r="4.2" fill="#3B1A0E" />
+        <circle cx="198" cy="112" r="11" fill="#FFFFFF" stroke="#5A2410" stroke-width="4" />
+        <circle cx="200" cy="112" r="4.2" fill="#3B1A0E" />
+        <!-- Surprised open O-mouth -->
+        <ellipse cx="180" cy="138" rx="9" ry="10.5" fill="#7A2418" stroke="#4A140E" stroke-width="3.4" />
+        <ellipse cx="180" cy="142" rx="4.5" ry="3.5" fill="#E8646C" />
       </g>
     </g>
   </svg>`;
 }
 
 /* ============================================================================
-   8. look through (翻看) — Mint-Sweater Bear flipping through an album with flying pages
+   8. look through (翻看 / 浏览) — Fanning Pastel Swatch-Book Creature
+   Silhouette: Stacked colorful swatch cards fanning out from a brass corner ring
+   Base: Angled hardcover deck resting on bottom edge (ZERO feet!)
    ============================================================================ */
 function buildLookThrough(p: string): string {
   return `${SVG_OPEN}
-    ${sceneStage(p, "#F5F9F7", "#E2ECE8", 224)}
-    ${groundShadow(180, 234, 102, 11, "#B2C6BE")}
+    ${sceneStage(p, "#F5F7FC", "#E4E8F4", 228)}
+    ${groundShadow(180, 236, 98, 11, "#B8BED4")}
 
-    <!-- Plump Honey-Cream Bear in Mint Sweater behind book -->
-    <g class="xx-breathe">
-      <g filter="url(#${p}-crayon)">
-        <circle cx="128" cy="72" r="18" fill="#E4B278" stroke="#7A4B24" stroke-width="5.2" />
-        <circle cx="128" cy="72" r="9" fill="#F7D8B0" />
-        <circle cx="232" cy="72" r="18" fill="#E4B278" stroke="#7A4B24" stroke-width="5.2" />
-        <circle cx="232" cy="72" r="9" fill="#F7D8B0" />
+    <!-- Fanning Pastel Swatch Cards in Back (Mint, Butter, Coral) -->
+    <g class="xx-page">
+      <!-- Coral-pink 3rd swatch card fanning furthest right -->
+      <g transform="rotate(35 152 212)">
+        ${paintedForm({
+          prefix: p, strokeWidth: 4.6,
+          d: "M 126 76 C 126 66, 134 60, 144 60 L 234 60 C 244 60, 250 66, 250 76 L 250 208 C 250 218, 242 224, 232 224 L 142 224 C 132 224, 126 218, 126 208 Z",
+          base: "#F294A8", shadowColor: "#D26882", shadowPath: "M 122 192 L 256 192 L 256 230 L 122 230 Z",
+          strokeLight: "#A64662", stroke: "#6E243C",
+        })}
       </g>
+      <!-- Butter yellow swatch card fanning right -->
+      <g transform="rotate(24 148 212)">
+        ${paintedForm({
+          prefix: p, strokeWidth: 4.8,
+          d: "M 122 72 C 122 62, 130 56, 140 56 L 234 56 C 244 56, 250 62, 250 72 L 250 210 C 250 220, 242 226, 232 226 L 138 226 C 128 226, 122 220, 122 210 Z",
+          base: "#F7D560", shadowColor: "#DFAF32", shadowPath: "M 118 192 L 256 192 L 256 232 L 118 232 Z",
+          extraInside: jellyBlob(224, 80, 8, 4.5, "#FFF9CE", 20, 0.9, p),
+          strokeLight: "#A6761A", stroke: "#6E4810",
+        })}
+      </g>
+      <!-- Mint green swatch card fanning mid-right -->
+      <g transform="rotate(12 144 214)">
+        ${paintedForm({
+          prefix: p, strokeWidth: 4.8,
+          d: "M 114 70 C 114 60, 122 54, 132 54 L 226 54 C 236 54, 242 60, 242 70 L 242 212 C 242 222, 234 228, 224 228 L 130 228 C 120 228, 114 222, 114 212 Z",
+          base: "#8AD0BC", shadowColor: "#5AA694", shadowPath: "M 110 194 L 248 194 L 248 234 L 110 234 Z",
+          extraInside: `
+            <path d="M 140 94 L 216 94 M 140 112 L 200 112" stroke="#DDF7EE" stroke-width="4.5" stroke-linecap="round" />
+          `,
+          strokeLight: "#4B8E80", stroke: "#285850",
+        })}
+      </g>
+    </g>
 
+    <!-- Front Periwinkle Swatch-Book Creature Cover -->
+    <g class="xx-breathe">
       ${paintedForm({
         prefix: p, strokeWidth: 5.4,
-        d: "M 106 168 C 102 128, 126 62, 180 62 C 234 62, 258 128, 254 168 C 252 198, 224 210, 180 210 C 136 210, 108 198, 106 168 Z",
-        base: "#E4B278",
-        lightColor: "#F2CCA0",
-        lightPath: "M 100 56 L 260 56 L 258 126 Q 180 138 102 124 Z",
-        shadowColor: "#C28B52",
-        shadowPath: "M 100 164 L 260 164 L 260 216 L 100 216 Z",
+        d: "M 92 80 C 92 68, 100 62, 112 62 L 206 62 C 218 62, 224 68, 224 80 L 224 214 C 224 224, 216 230, 204 230 L 112 230 C 100 230, 92 224, 92 214 Z",
+        base: "#7C8EC8",
+        lightColor: "#9EB0E6",
+        lightPath: "M 88 58 L 228 58 L 228 134 Q 158 144 88 132 Z",
+        shadowColor: "#54649E",
+        shadowPath: "M 88 188 Q 158 202 228 186 L 228 236 L 88 236 Z",
         extraInside: `
-          <!-- Cozy mint-teal sweater -->
-          <path d="M 102 146 Q 180 160 258 146 L 260 214 L 100 214 Z" fill="#6BB8A6" />
-          <path d="M 100 176 Q 180 190 260 176 L 260 214 L 100 214 Z" fill="#4D9485" filter="url(#${p}-gouache)" />
-          ${jellyBlob(162, 76, 12, 5, "#FFF4E4", -12, 0.85, p)}
+          <!-- Cream label window on front cover -->
+          <rect x="114" y="156" width="88" height="44" rx="10" fill="#FFFDF6" stroke="#4D5C8E" stroke-width="3.6" />
+          <path d="M 130 172 L 186 172 M 130 186 L 170 186" stroke="#C8CEE2" stroke-width="4.2" stroke-linecap="round" />
+          ${jellyBlob(124, 80, 10, 4.8, "#F2C6F8", -14, 0.85, p)}
         `,
-        strokeLight: "#965E30", stroke: "#5E3818",
+        strokeLight: "#5A6CA8", stroke: "#2D365E",
       })}
 
+      <!-- Brass Corner Binding Rivet -->
+      <circle cx="114" cy="210" r="8.5" fill="#F2C046" stroke="#784A14" stroke-width="3.8" filter="url(#${p}-crayon-fine)" />
+
+      <!-- Quick-scanning curious eyes looking up-right at the fanning tabs! -->
       <g filter="url(#${p}-crayon-fine)">
-        <!-- Scanning eyes looking down at flipping pages -->
-        <ellipse cx="158" cy="108" rx="4.8" ry="6.4" fill="#4E2E18" />
-        <ellipse cx="204" cy="108" rx="4.8" ry="6.4" fill="#4E2E18" />
-        <ellipse cx="144" cy="118" rx="6.5" ry="3.6" fill="#F29E8E" opacity="0.72" />
-        <ellipse cx="216" cy="118" rx="6.5" ry="3.6" fill="#F29E8E" opacity="0.72" />
-        <ellipse cx="180" cy="120" rx="14" ry="10" fill="#FAF0DE" />
-        <ellipse cx="180" cy="116" rx="5.2" ry="3.6" fill="#4E2E18" />
-        <path d="M 173 123 Q 180 128 187 123" fill="none" stroke="#4E2E18" stroke-width="3" stroke-linecap="round" />
+        <ellipse cx="150" cy="114" rx="5.4" ry="7.4" fill="#2A3256" />
+        <ellipse cx="192" cy="114" rx="5.4" ry="7.4" fill="#2A3256" />
+        <ellipse cx="128" cy="128" rx="6.5" ry="3.6" fill="#F4A8BC" opacity="0.72" />
+        <ellipse cx="196" cy="128" rx="6.5" ry="3.6" fill="#F4A8BC" opacity="0.72" />
+        <path d="M 156 128 Q 163 134 170 128" fill="none" stroke="#2A3256" stroke-width="3.4" stroke-linecap="round" />
       </g>
     </g>
 
-    <!-- Open Thick Album / Book with actively flipping center page! -->
-    <g filter="url(#${p}-crayon)">
-      <path d="M 70 218 L 180 232 L 290 218 L 294 174 L 180 186 L 66 174 Z" fill="#4B789C" stroke="#24425E" stroke-width="5" stroke-linejoin="round" />
-      <path d="M 76 164 C 110 158, 150 162, 180 178 L 180 222 C 148 210, 110 206, 76 212 Z" fill="#FFFDF6" stroke="#7A6A58" stroke-width="4.2" stroke-linejoin="round" />
-      <path d="M 284 164 C 250 158, 210 162, 180 178 L 180 222 C 212 210, 250 206, 284 212 Z" fill="#FBF3E2" stroke="#7A6A58" stroke-width="4.2" stroke-linejoin="round" />
-    </g>
-
-    <!-- Animated flipping middle cream page arcing through the air! -->
-    <g class="xx-page" filter="url(#${p}-crayon)">
-      <path d="M 180 180 C 176 144, 198 128, 232 134 C 228 164, 212 188, 180 218 Z" fill="#FFFBF0" stroke="#8A6C48" stroke-width="4.2" stroke-linejoin="round" />
-      <path d="M 192 152 L 218 148 M 190 166 L 214 162" stroke="#D2BFA6" stroke-width="3.2" stroke-linecap="round" />
-    </g>
-
-    <!-- Bear paws holding book edges + flying motion sparkles -->
-    <g filter="url(#${p}-crayon-fine)">
-      <circle cx="80" cy="192" r="13" fill="#E4B278" stroke="#6E4220" stroke-width="4.4" />
-      <circle cx="280" cy="192" r="13" fill="#E4B278" stroke="#6E4220" stroke-width="4.4" />
-      <!-- Curved page-flip motion arcs -->
-      <path d="M 156 132 Q 182 114 212 122" fill="none" stroke="#E5A238" stroke-width="3.2" stroke-dasharray="5 6" stroke-linecap="round" />
-      <circle class="xx-pulse" cx="244" cy="126" r="4" fill="#F5C642" />
-      <circle class="xx-pulse" cx="144" cy="144" r="3.4" fill="#8CC8E8" />
-    </g>
+    <!-- Dotted flipping motion arc -->
+    <path d="M 224 44 Q 268 48 286 84" fill="none" stroke="#E59E3A" stroke-width="3.4" stroke-dasharray="5 6" stroke-linecap="round" opacity="0.8" />
   </svg>`;
 }
 
 /* ============================================================================
-   9. look up to (敬佩 / 仰望) — Tiny Star-Eyed Duckling admiring Tall Crowned Owl Mentor
+   9. look up to (敬佩 / 仰望) — Tiny Brass-Thimble Sprout gazing up at Tall Glowing Lighthouse Mentor
+   Silhouette: Dramatic height contrast — architectural striped lighthouse tower × tiny thimble cup
+   Base: Wide stone lighthouse plinth + miniature brass thimble (ZERO feet!)
    ============================================================================ */
 function buildLookUpTo(p: string): string {
   return `${SVG_OPEN}
-    ${sceneStage(p, "#FBF7FE", "#EDE5F2", 224)}
-    ${groundShadow(100, 232, 34, 7.5, "#C8BACF")}
-    ${groundShadow(242, 232, 58, 10, "#C8BACF")}
+    ${sceneStage(p, "#FBF7FE", "#ECE4F2", 228)}
+    ${groundShadow(100, 236, 30, 7, "#C8BACF")}
+    ${groundShadow(246, 236, 58, 10, "#C8BACF")}
 
-    <!-- Soft warm halo behind Mentor Owl -->
-    <circle cx="242" cy="112" r="68" fill="#FCEEC2" opacity="0.55" filter="url(#${p}-gouache)" />
+    <!-- Warm Golden Lantern Halo around Lighthouse Top -->
+    <circle cx="246" cy="74" r="54" fill="#FCEAA4" opacity="0.56" filter="url(#${p}-gouache)" />
 
-    <!-- TALL NOBLE MENTOR OWL wearing Star Cape & Brass Crown -->
+    <!-- TALL COASTAL LIGHTHOUSE MENTOR -->
     <g class="xx-breathe">
-      <!-- Royal crimson-gold cape billowing behind -->
-      ${paintedForm({
-        prefix: p, strokeWidth: 5,
-        d: "M 196 124 C 180 158, 174 206, 186 222 C 214 228, 274 228, 300 220 C 310 202, 302 156, 286 124 Z",
-        base: "#D4485A", shadowColor: "#9E2A3C", shadowPath: "M 172 192 L 312 192 L 312 232 L 172 232 Z",
-        extraInside: jellyBlob(286, 168, 7, 13, "#F586A8", 12, 0.75, p),
-        stroke: "#6A1A28",
-      })}
-
-      <!-- Mentor claws -->
-      ${paintedForm({
-        prefix: p, strokeWidth: 4.6, fine: true,
-        d: "M 212 214 C 204 222, 206 232, 218 232 C 228 232, 234 226, 230 214 Z",
-        base: "#EC9236", stroke: "#783E12",
-      })}
-      ${paintedForm({
-        prefix: p, strokeWidth: 4.6, fine: true,
-        d: "M 254 214 C 250 224, 256 232, 268 232 C 278 232, 280 222, 272 214 Z",
-        base: "#EC9236", stroke: "#783E12",
-      })}
-
-      <!-- Tall plump indigo mentor body -->
-      ${paintedForm({
-        prefix: p, strokeWidth: 5.4,
-        d: "M 194 134 C 188 184, 202 222, 242 222 C 282 222, 296 184, 290 134 C 284 82, 270 58, 242 58 C 214 58, 200 82, 194 134 Z",
-        base: "#535E8C",
-        lightColor: "#7886B8",
-        lightPath: "M 186 52 L 298 52 L 296 130 Q 242 144 188 128 Z",
-        shadowColor: "#363D62",
-        shadowPath: "M 186 186 Q 242 204 298 184 L 298 228 L 186 228 Z",
-        extraInside: `
-          <path d="M 210 136 C 208 186, 220 218, 242 218 C 264 218, 276 186, 274 136 C 260 126, 224 126, 210 136 Z" fill="#F6ECD8" />
-          <!-- Gold star medal on chest -->
-          <path d="M 242 146 L 246 155 L 256 156 L 248.5 162.5 L 250.5 172 L 242 167 L 233.5 172 L 235.5 162.5 L 228 156 L 238 155 Z" fill="#F6C844" stroke="#965E14" stroke-width="2.6" stroke-linejoin="round" />
-        `,
-        strokeLight: "#6E78A8", stroke: "#242842",
-      })}
-
-      <!-- Tiny golden crown on top -->
-      ${paintedForm({
-        prefix: p, strokeWidth: 4.4, fine: true,
-        d: "M 222 60 L 218 38 L 233 48 L 242 32 L 251 48 L 266 38 L 262 60 Z",
-        base: "#F7CA44", shadowColor: "#D89A1E", shadowPath: "M 214 50 L 270 50 L 270 64 L 214 64 Z",
-        stroke: "#8A5412",
-      })}
-
-      <!-- Calm kind mentor face looking warmly down-left -->
-      <g filter="url(#${p}-crayon-fine)">
-        <path d="M 218 96 Q 225 90 232 96" fill="none" stroke="#F8F2E6" stroke-width="4" stroke-linecap="round" />
-        <path d="M 248 96 Q 255 90 262 96" fill="none" stroke="#F8F2E6" stroke-width="4" stroke-linecap="round" />
-        <path d="M 234 104 L 246 104 L 240 116 Z" fill="#F0A834" stroke="#8C4E12" stroke-width="3.4" stroke-linejoin="round" />
-      </g>
-    </g>
-
-    <!-- TINY STAR-EYED DUCKLING gazing UP in pure admiration! -->
-    <g class="xx-bob">
-      ${paintedForm({
-        prefix: p, strokeWidth: 4.2, fine: true,
-        d: "M 82 220 C 74 226, 76 234, 88 234 C 96 234, 100 228, 96 220 Z",
-        base: "#EE9C34", stroke: "#7C4312",
-      })}
-      ${paintedForm({
-        prefix: p, strokeWidth: 4.2, fine: true,
-        d: "M 108 220 C 106 228, 112 234, 122 234 C 130 234, 130 226, 120 220 Z",
-        base: "#EE9C34", stroke: "#7C4312",
-      })}
-
+      <!-- Lantern Dome Cap -->
       ${paintedForm({
         prefix: p, strokeWidth: 4.8,
-        d: "M 70 192 C 66 212, 80 224, 102 224 C 124 224, 136 210, 130 188 C 126 168, 116 154, 98 156 C 80 158, 74 174, 70 192 Z",
-        base: "#FAF4E1",
-        lightColor: "#FFFDF7",
-        lightPath: "M 64 152 L 136 152 L 134 190 Q 100 198 66 188 Z",
-        shadowColor: "#DED2B8",
-        shadowPath: "M 64 204 Q 100 216 136 202 L 136 230 L 64 230 Z",
-        strokeLight: "#A66E2E", stroke: "#7A4A1B",
+        d: "M 222 56 C 224 34, 268 34, 270 56 Z",
+        base: "#D84D52", shadowColor: "#A02C34", shadowPath: "M 218 48 L 274 48 L 274 60 L 218 60 Z",
+        stroke: "#6B1D24",
       })}
+      <!-- Glowing Glass Lantern Room -->
+      ${paintedForm({
+        prefix: p, strokeWidth: 4.6, fine: true,
+        d: "M 226 56 L 266 56 L 266 86 L 226 86 Z",
+        base: "#FFF4B2",
+        extraInside: `
+          <line x1="246" y1="56" x2="246" y2="86" stroke="#C88E28" stroke-width="3.2" />
+          ${jellyBlob(238, 68, 6, 4, "#FFFFFF", 0, 0.92, p)}
+        `,
+        stroke: "#8C5814",
+      })}
+      <!-- Gallery Balcony Rim -->
+      <rect x="214" y="84" width="64" height="11" rx="5" fill="#59638A" stroke="#282E4A" stroke-width="4.2" filter="url(#${p}-crayon-fine)" />
 
-      <!-- Golden Star-Eyes looking up at mentor! -->
+      <!-- Tall Striped Tapered Lighthouse Tower Body -->
+      ${paintedForm({
+        prefix: p, strokeWidth: 5.4,
+        d: "M 220 94 L 272 94 L 288 228 C 266 234, 226 234, 204 228 Z",
+        base: "#FAF2E2",
+        shadowColor: "#DED0BC",
+        shadowPath: "M 256 90 L 294 90 L 294 236 L 254 236 Z",
+        extraInside: `
+          <!-- Coastal crimson stripes -->
+          <path d="M 210 132 L 282 132 L 286 164 L 206 164 Z" fill="#D84D52" />
+          <path d="M 202 194 L 290 194 L 294 234 L 198 234 Z" fill="#D84D52" />
+          <!-- Calm noble eyes on the upper cream band -->
+          <path d="M 228 112 Q 235 106 242 112" fill="none" stroke="#4A2828" stroke-width="3.8" stroke-linecap="round" />
+          <path d="M 250 112 Q 257 106 264 112" fill="none" stroke="#4A2828" stroke-width="3.8" stroke-linecap="round" />
+          <path d="M 242 121 Q 246 125 250 121" fill="none" stroke="#4A2828" stroke-width="3.2" stroke-linecap="round" />
+        `,
+        strokeLight: "#8E4046", stroke: "#582026",
+      })}
+    </g>
+
+    <!-- TINY STAR-EYED SPROUT IN A BRASS THIMBLE CUP gazing way up! -->
+    <g class="xx-bob">
+      <!-- Miniature Brass Thimble Pot -->
+      ${paintedForm({
+        prefix: p, strokeWidth: 4.4, fine: true,
+        d: "M 78 202 L 122 202 L 116 232 C 106 236, 94 236, 84 232 Z",
+        base: "#EBB344", shadowColor: "#C58320", shadowPath: "M 102 198 L 126 198 L 126 238 L 100 238 Z",
+        extraInside: jellyBlob(90, 214, 5, 3, "#FFF2B2", -12, 0.88, p),
+        stroke: "#7A4812",
+      })}
+      <!-- Cute plump cream-green sprout creature popping out -->
+      ${paintedForm({
+        prefix: p, strokeWidth: 4.6, fine: true,
+        d: "M 78 202 C 74 182, 86 168, 100 168 C 114 168, 126 182, 122 202 C 112 206, 88 206, 78 202 Z",
+        base: "#A8D88A", shadowColor: "#78B262", shadowPath: "M 74 192 L 126 192 L 126 208 L 74 208 Z",
+        stroke: "#366828",
+      })}
+      <!-- Tiny twin leaf sprout on head -->
+      <path d="M 100 168 Q 96 154 86 152 C 92 146, 100 154, 100 168 Z M 100 168 Q 104 154 114 152 C 108 146, 100 154, 100 168 Z" fill="#6BB052" stroke="#2D5A22" stroke-width="3" filter="url(#${p}-crayon-fine)" />
+
+      <!-- Gleaming Golden Star-Eyes looking way up at the lighthouse! -->
       <g filter="url(#${p}-crayon-fine)">
-        <path class="xx-pulse" d="M 98 171 L 100.5 176.5 L 106 177.5 L 102 181.5 L 103 187 L 98 184 L 93 187 L 94 181.5 L 90 177.5 L 95.5 176.5 Z" fill="#F6C236" stroke="#965A12" stroke-width="2" />
-        <path class="xx-pulse" d="M 116 172 L 118.5 177.5 L 124 178.5 L 120 182.5 L 121 188 L 116 185 L 111 188 L 112 182.5 L 108 178.5 L 113.5 177.5 Z" fill="#F6C236" stroke="#965A12" stroke-width="2" />
-        <path d="M 122 184 C 132 178, 140 181, 140 188 C 139 193, 128 194, 122 190 Z" fill="#F0B532" stroke="#965D18" stroke-width="3.4" />
+        <path class="xx-pulse" d="M 94 180 L 96 184.5 L 101 185.2 L 97.5 188.5 L 98.2 193 L 94 190.5 L 89.8 193 L 90.5 188.5 L 87 185.2 L 92 184.5 Z" fill="#F8CA38" stroke="#8C5210" stroke-width="1.8" />
+        <path class="xx-pulse" d="M 110 180 L 112 184.5 L 117 185.2 L 113.5 188.5 L 114.2 193 L 110 190.5 L 105.8 193 L 106.5 188.5 L 103 185.2 L 108 184.5 Z" fill="#F8CA38" stroke="#8C5210" stroke-width="1.8" />
       </g>
     </g>
 
-    <!-- Admiration upward sightline + floating stars -->
-    <path d="M 134 160 Q 162 132 188 112" fill="none" stroke="#E5A238" stroke-width="3.2" stroke-dasharray="5 7" stroke-linecap="round" opacity="0.72" />
-    <path class="xx-pulse" d="M 150 92 L 152.5 99 L 159.5 101.5 L 152.5 104 L 150 111 L 147.5 104 L 140.5 101.5 L 147.5 99 Z" fill="#F7C948" stroke="#9A6216" stroke-width="2" filter="url(#${p}-crayon-fine)" />
+    <!-- Upward admiration arc + floating star -->
+    <path d="M 128 168 Q 162 128 198 96" fill="none" stroke="#E5A238" stroke-width="3.2" stroke-dasharray="5 7" stroke-linecap="round" opacity="0.74" />
+    <path class="xx-pulse" d="M 152 104 L 154.5 110 L 160.5 112.5 L 154.5 115 L 152 121 L 149.5 115 L 143.5 112.5 L 149.5 110 Z" fill="#F7C948" stroke="#9A6216" stroke-width="2" filter="url(#${p}-crayon-fine)" />
   </svg>`;
 }
 
 /* ============================================================================
-   10. look over (检查) — Vintage Bear with red pencil checking 3 green ticks on clipboard
+   10. look over (检查) — Antique Brass Monocle-Loupe Creature inspecting a crisp Green-Tick Card
+   Silhouette: Round sculptural brass pocket-watch/loupe body + curved scroll stand
+   Base: Curved brass scroll-foot stand (ZERO feet, ZERO clunky brown clipboard!)
    ============================================================================ */
 function buildLookOver(p: string): string {
   return `${SVG_OPEN}
-    ${sceneStage(p, "#F6F9F5", "#E4ECE2", 224)}
-    ${groundShadow(116, 232, 48, 9, "#B6C6B4")}
-    ${groundShadow(262, 232, 46, 8, "#B6C6B4")}
+    ${sceneStage(p, "#F5F9F5", "#E2ECE3", 228)}
+    ${groundShadow(124, 236, 48, 9, "#B2C4B4")}
+    ${groundShadow(258, 236, 46, 8, "#B2C4B4")}
 
-    <!-- Cream Clipboard with 3 plump Emerald Green Checkmarks! -->
-    ${paintedForm({
-      prefix: p, strokeWidth: 5,
-      d: "M 206 72 C 206 64, 212 58, 222 58 L 304 58 C 314 58, 320 64, 320 72 L 318 214 C 318 222, 312 228, 302 228 L 222 228 C 212 228, 206 222, 206 214 Z",
-      base: "#C88E56", shadowColor: "#9E6636", shadowPath: "M 202 198 L 324 198 L 324 234 L 202 234 Z",
-      extraInside: `
-        <!-- Cream paper sheet -->
-        <rect x="218" y="72" width="88" height="142" rx="8" fill="#FFFDF6" stroke="#8C6642" stroke-width="3.6" />
-        <!-- 3 text lines + 3 plump green checkmarks -->
-        <g filter="url(#${p}-crayon-fine)">
-          <path d="M 230 102 L 236 109 L 248 94" fill="none" stroke="#3F9A4E" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
-          <line x1="258" y1="103" x2="294" y2="103" stroke="#C8BCAC" stroke-width="4.5" stroke-linecap="round" />
+    <!-- Crisp Floating Cream Checklist Card with 3 Gleaming Emerald Checkmarks -->
+    <g transform="rotate(3 258 142)">
+      ${paintedForm({
+        prefix: p, strokeWidth: 4.8,
+        d: "M 208 66 C 208 58, 214 54, 224 54 L 296 54 C 306 54, 312 58, 312 66 L 310 208 C 310 216, 304 222, 294 222 L 222 222 C 212 222, 208 216, 208 208 Z",
+        base: "#FFFDF7",
+        shadowColor: "#E4E8DF",
+        shadowPath: "M 204 192 L 316 192 L 316 226 L 204 226 Z",
+        extraInside: `
+          <!-- Soft mint top header strip -->
+          <path d="M 204 50 L 316 50 L 316 80 L 204 80 Z" fill="#88C8B4" />
+          <g filter="url(#${p}-crayon-fine)">
+            <path d="M 224 106 L 231 114 L 244 98" fill="none" stroke="#3F9A4E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="254" y1="108" x2="294" y2="108" stroke="#C8D2C6" stroke-width="4.6" stroke-linecap="round" />
 
-          <path d="M 230 138 L 236 145 L 248 130" fill="none" stroke="#3F9A4E" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
-          <line x1="258" y1="139" x2="294" y2="139" stroke="#C8BCAC" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M 224 144 L 231 152 L 244 136" fill="none" stroke="#3F9A4E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="254" y1="146" x2="294" y2="146" stroke="#C8D2C6" stroke-width="4.6" stroke-linecap="round" />
 
-          <path class="xx-pulse" d="M 230 174 L 236 181 L 248 166" fill="none" stroke="#3F9A4E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-          <line x1="258" y1="175" x2="294" y2="175" stroke="#C8BCAC" stroke-width="4.5" stroke-linecap="round" />
-        </g>
-      `,
-      strokeLight: "#8E582A", stroke: "#5C3518",
-    })}
-    <!-- Brass clipboard clip on top -->
-    <rect x="242" y="46" width="42" height="20" rx="6" fill="#EBB642" stroke="#7A4C14" stroke-width="4.2" filter="url(#${p}-crayon-fine)" />
+            <path class="xx-pulse" d="M 224 182 L 231 190 L 244 174" fill="none" stroke="#3F9A4E" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="254" y1="184" x2="294" y2="184" stroke="#C8D2C6" stroke-width="4.6" stroke-linecap="round" />
+          </g>
+        `,
+        strokeLight: "#5D9686", stroke: "#315E52",
+      })}
+    </g>
 
-    <!-- Forest-Green Inspector Bear with Brass Glasses + Red Pencil -->
+    <!-- Protagonist: Antique Brass Monocle-Loupe Creature on a curved brass stand -->
     <g class="xx-breathe">
+      <!-- Sculptural curved brass scroll stand (zero feet!) -->
       <g filter="url(#${p}-crayon)">
-        <circle cx="84" cy="96" r="16" fill="#599867" stroke="#284B32" stroke-width="5" />
-        <circle cx="84" cy="96" r="8" fill="#A5D4A0" />
-        <circle cx="148" cy="96" r="16" fill="#599867" stroke="#284B32" stroke-width="5" />
-        <circle cx="148" cy="96" r="8" fill="#A5D4A0" />
+        <path d="M 124 188 L 124 222 M 86 226 Q 124 216 162 226" fill="none" stroke="#6E4414" stroke-width="12" stroke-linecap="round" />
+        <path d="M 124 188 L 124 222 M 86 226 Q 124 216 162 226" fill="none" stroke="#E5B042" stroke-width="5" stroke-linecap="round" />
       </g>
 
+      <!-- Top pocket-watch crown ring -->
+      <g filter="url(#${p}-crayon-fine)">
+        <circle cx="124" cy="64" r="13" fill="none" stroke="#7A4C14" stroke-width="6.5" />
+        <circle cx="124" cy="64" r="13" fill="none" stroke="#F0C24A" stroke-width="2.8" />
+        <rect x="115" y="74" width="18" height="12" rx="4" fill="#E3A93C" stroke="#7A4C14" stroke-width="3.8" />
+      </g>
+
+      <!-- Round Brass Loupe Body + Mint Glass Face -->
       ${paintedForm({
-        prefix: p, strokeWidth: 5.4,
-        d: "M 70 156 C 64 198, 78 228, 118 228 C 156 228, 170 198, 164 156 C 160 112, 144 88, 116 88 C 88 88, 74 112, 70 156 Z",
-        base: "#599867",
-        lightColor: "#7EC088",
-        lightPath: "M 64 82 L 170 82 L 168 152 Q 116 164 66 150 Z",
-        shadowColor: "#386845",
-        shadowPath: "M 64 192 Q 116 208 170 190 L 172 234 L 62 234 Z",
+        prefix: p, strokeWidth: 5.6,
+        d: "M 64 138 C 64 102, 90 80, 124 80 C 158 80, 184 102, 184 138 C 184 174, 158 196, 124 196 C 90 196, 64 174, 64 138 Z",
+        base: "#E6AE40",
+        lightColor: "#F6CE64",
+        lightPath: "M 58 76 L 190 76 L 190 132 L 58 132 Z",
+        shadowColor: "#BF8220",
+        shadowPath: "M 58 162 L 190 162 L 190 202 L 58 202 Z",
         extraInside: `
-          <path d="M 70 154 Q 116 166 164 154 L 164 166 Q 116 178 70 166 Z" fill="#F2E4B8" />
-          ${jellyBlob(98, 102, 10, 5, "#C8F5F0", -16, 0.85, p)}
+          <!-- Glossy mint-glass loupe interior -->
+          <circle cx="124" cy="138" r="44" fill="#DDF3EE" stroke="#528A7E" stroke-width="4.6" />
+          ${jellyBlob(106, 114, 12, 6, "#FFFFFF", -30, 0.92, p)}
+          ${jellyBlob(144, 162, 7.5, 4, "#F2C2F6", -20, 0.82, p)}
         `,
-        strokeLight: "#427A50", stroke: "#22422B",
+        strokeLight: "#9E6418", stroke: "#663B0E",
       })}
 
-      <!-- Inspector glasses + attentive eyes -->
+      <!-- Attentive focused eyes inside the glass looking right at the checklist! -->
       <g filter="url(#${p}-crayon-fine)">
-        <circle cx="116" cy="126" r="14" fill="#EAF6FA" fill-opacity="0.72" stroke="#D9982E" stroke-width="4" />
-        <circle cx="148" cy="126" r="14" fill="#EAF6FA" fill-opacity="0.72" stroke="#D9982E" stroke-width="4" />
-        <line x1="130" y1="126" x2="134" y2="126" stroke="#7A4C14" stroke-width="4" />
-        <ellipse cx="118" cy="127" rx="4" ry="5.5" fill="#23422C" />
-        <ellipse cx="150" cy="127" rx="4" ry="5.5" fill="#23422C" />
-        <path d="M 128 140 Q 134 145 140 140" fill="none" stroke="#23422C" stroke-width="3.2" stroke-linecap="round" />
-      </g>
-
-      <!-- Arm holding chunky Crimson Red Pencil ticking the 3rd checkmark -->
-      <g class="xx-pencil" filter="url(#${p}-crayon-fine)">
-        <path d="M 154 168 C 172 164, 186 166, 188 176 C 188 184, 174 188, 156 184" fill="#599867" stroke="#24462D" stroke-width="4.6" stroke-linecap="round" />
-        <g transform="rotate(-12 198 176)">
-          <rect x="170" y="168" width="44" height="12" rx="4" fill="#DE4B52" stroke="#782228" stroke-width="3.6" />
-          <path d="M 214 168 L 228 174 L 214 180 Z" fill="#F6D8A4" stroke="#782228" stroke-width="3.4" stroke-linejoin="round" />
-          <path d="M 223 172 L 228 174 L 223 176 Z" fill="#3B2420" />
-        </g>
+        <ellipse cx="116" cy="136" rx="5.2" ry="7.6" fill="#2A4A44" />
+        <ellipse cx="144" cy="136" rx="5.2" ry="7.6" fill="#2A4A44" />
+        <ellipse cx="104" cy="148" rx="6" ry="3.4" fill="#F29E92" opacity="0.68" />
+        <path d="M 126 150 Q 132 155 138 150" fill="none" stroke="#2A4A44" stroke-width="3.4" stroke-linecap="round" />
       </g>
     </g>
   </svg>`;
 }
 
 /* ============================================================================
-   11. look forward to (期待) — Berry-Scarf Bunny bouncing eagerly toward BIG DAY calendar
+   11. look forward to (期待) — Vintage Green Mailbox Bear (Liz's favorite OC!)
+   Silhouette: Squat 3/4 cylindrical postbox bear + popped-up red flag + star-sealed letter
+   Base: Thick green postbox pedestal legs (architectural base, NOT bird feet!)
    ============================================================================ */
 function buildLookForwardTo(p: string): string {
   return `${SVG_OPEN}
-    ${sceneStage(p, "#FDF5F6", "#F2E4E8", 224)}
-    ${groundShadow(112, 232, 46, 8.5, "#D4BAC4")}
-    ${groundShadow(262, 232, 52, 8.5, "#D4BAC4")}
+    ${sceneStage(p, "#F6FAF5", "#E4ECE3", 228)}
+    ${groundShadow(180, 238, 66, 11, "#B4C2B2")}
 
+    <!-- Sparkles of joyful anticipation around the popped-up flag & star letter -->
     <g class="xx-pulse" filter="url(#${p}-crayon-fine)">
-      <path d="M 180 62 L 183 70 L 191 73 L 183 76 L 180 84 L 177 76 L 169 73 L 177 70 Z" fill="#F6C844" stroke="#9B6318" stroke-width="2.2" />
-      <path d="M 332 68 L 334 74 L 340 76 L 334 78 L 332 84 L 330 78 L 324 76 L 330 74 Z" fill="#F692B8" stroke="#9B3260" stroke-width="2" />
-      <circle cx="196" cy="112" r="4.4" fill="#A6D8F4" />
+      <path d="M 74 68 L 77 75 L 84 78 L 77 81 L 74 88 L 71 81 L 64 78 L 71 75 Z" fill="#F6C844" stroke="#9B6318" stroke-width="2" />
+      <path d="M 284 82 L 286.5 88 L 292.5 90.5 L 286.5 93 L 284 99 L 281.5 93 L 275.5 90.5 L 281.5 88 Z" fill="#F48EB2" stroke="#9A325C" stroke-width="2" />
+      <circle cx="272" cy="134" r="4.2" fill="#98D6F4" />
     </g>
 
-    <!-- Playfully tilted Hand-Drawn "BIG DAY" Flip Calendar -->
-    <g transform="rotate(2.8 266 146)">
+    <!-- Protagonist: Vintage Green Mailbox Bear (upgraded hit OC!) -->
+    <g class="xx-breathe">
+      <!-- Popped-up Red Mailbox Flag waving joyfully! -->
+      <g class="xx-flag" filter="url(#${p}-crayon)">
+        <path d="M 118 144 L 90 138 L 90 104" fill="none" stroke="#7A2434" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M 118 144 L 90 138 L 90 104" fill="none" stroke="#E35664" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+        <rect x="88" y="98" width="24" height="17" rx="3" fill="#E35664" stroke="#7A2434" stroke-width="4.4" transform="rotate(-6 100 106)" />
+      </g>
+
+      <!-- Thick architectural postbox pedestal legs -->
       ${paintedForm({
         prefix: p, strokeWidth: 5.2,
-        d: "M 212 82 C 212 72, 220 68, 232 68 L 302 68 C 314 68, 320 72, 320 82 L 318 206 C 318 216, 310 222, 298 222 L 232 222 C 220 222, 212 216, 212 206 Z",
-        base: "#FFFDF8",
-        shadowColor: "#E8DCE4",
-        shadowPath: "M 208 190 Q 266 202 324 188 L 324 228 L 208 228 Z",
-        extraInside: `
-          <path d="M 208 64 L 324 64 L 324 104 Q 266 110 208 104 Z" fill="#D93D64" />
-          ${jellyBlob(234, 80, 9.5, 4.2, "#F79AC2", -10, 0.82, p)}
-          <text x="266" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="14" fill="#FFF8F8" letter-spacing="1.2" filter="url(#${p}-crayon-fine)">BIG DAY</text>
-          <g fill="#DDD0DC" filter="url(#${p}-crayon-fine)">
-            <rect x="230" y="122" width="14" height="12" rx="3" />
-            <rect x="252" y="122" width="14" height="12" rx="3" />
-            <rect x="274" y="122" width="14" height="12" rx="3" />
-            <rect x="296" y="122" width="14" height="12" rx="3" />
-            <rect x="230" y="144" width="14" height="12" rx="3" />
-            <rect x="252" y="144" width="14" height="12" rx="3" />
-            <rect x="230" y="166" width="14" height="12" rx="3" />
-            <rect x="252" y="166" width="14" height="12" rx="3" />
-          </g>
-          <circle cx="290" cy="166" r="20" fill="#FCE7EE" stroke="#D93D64" stroke-width="4.2" filter="url(#${p}-crayon-fine)" />
-          <path class="xx-pulse" d="M 290 153 L 293.8 161 L 302.5 162 L 296 168 L 297.8 176.5 L 290 172.2 L 282.2 176.5 L 284 168 L 277.5 162 L 286.2 161 Z" fill="#F4C238" stroke="#945B14" stroke-width="2.6" stroke-linejoin="round" filter="url(#${p}-crayon-fine)" />
-        `,
-        strokeLight: "#96467C", stroke: "#5E1F38",
+        d: "M 138 206 L 136 232 C 136 239, 162 239, 162 232 L 164 206 Z",
+        base: "#4A8258", shadowColor: "#335E3E", shadowPath: "M 132 222 L 168 222 L 168 244 L 132 244 Z",
+        stroke: "#23422C",
       })}
-      <g filter="url(#${p}-crayon-fine)">
-        <rect x="232" y="54" width="9.5" height="24" rx="4.5" fill="#F4C446" stroke="#784618" stroke-width="3.6" />
-        <rect x="262" y="54" width="9.5" height="24" rx="4.5" fill="#F4C446" stroke="#784618" stroke-width="3.6" />
-        <rect x="292" y="54" width="9.5" height="24" rx="4.5" fill="#F4C446" stroke="#784618" stroke-width="3.6" />
+      ${paintedForm({
+        prefix: p, strokeWidth: 5.2,
+        d: "M 192 206 L 194 232 C 194 239, 220 239, 220 232 L 218 206 Z",
+        base: "#4A8258", shadowColor: "#335E3E", shadowPath: "M 188 222 L 224 222 L 224 244 L 188 244 Z",
+        stroke: "#23422C",
+      })}
+
+      <!-- Round bear ears on dome -->
+      <g filter="url(#${p}-crayon)">
+        <circle cx="136" cy="64" r="20" fill="#63A371" stroke="#284B32" stroke-width="5.4" />
+        <circle cx="138" cy="64" r="9.5" fill="#B2DEA8" />
+        <circle cx="226" cy="66" r="19" fill="#528E60" stroke="#284B32" stroke-width="5.4" />
+        <circle cx="226" cy="66" r="9" fill="#9BC896" />
       </g>
-    </g>
 
-    <!-- Berry-Scarf Ribbon Bunny leaning eagerly forward -->
-    <g class="xx-eager">
-      <path d="M 134 174 C 154 162, 168 156, 174 164 C 178 171, 164 180, 142 184" fill="#E6B8D8" stroke="#8C387A" stroke-width="4.6" stroke-linecap="round" filter="url(#${p}-crayon-fine)" />
-
+      <!-- Squat 3/4 Cylindrical Postbox Body -->
       ${paintedForm({
-        prefix: p, strokeWidth: 4.8,
-        d: "M 70 88 C 60 62, 84 52, 104 72 C 112 80, 108 96, 98 98 C 86 100, 74 96, 70 88 Z",
-        base: "#DA2E58", shadowColor: "#A61C40", shadowPath: "M 60 84 L 116 84 L 116 106 L 60 106 Z",
-        extraInside: jellyBlob(88, 72, 7.5, 4, "#F5749C", -20, 0.86, p),
-        strokeLight: "#9E3678", stroke: "#68162C",
-      })}
-      ${paintedForm({
-        prefix: p, strokeWidth: 4.8,
-        d: "M 114 88 C 116 62, 142 56, 152 76 C 158 88, 146 100, 134 100 C 122 100, 114 96, 114 88 Z",
-        base: "#DA2E58", shadowColor: "#A61C40", shadowPath: "M 110 84 L 160 84 L 160 106 L 110 106 Z",
-        extraInside: jellyBlob(138, 74, 7.5, 4, "#F5749C", 18, 0.86, p),
-        strokeLight: "#9E3678", stroke: "#68162C",
-      })}
-
-      ${paintedForm({
-        prefix: p, strokeWidth: 5,
-        d: "M 84 166 C 80 194, 84 218, 94 227 C 102 232, 112 228, 113 218 L 116 210 L 126 218 C 128 228, 140 232, 148 226 C 156 218, 152 192, 144 166 Z",
-        base: "#F4CEF0",
-        shadowColor: "#CFA0B0",
-        shadowPath: "M 78 164 L 112 164 L 108 234 L 78 234 Z",
-        strokeLight: "#9A4890", stroke: "#681C32",
-      })}
-
-      <path d="M 134 182 C 156 176, 174 172, 178 180 C 182 188, 166 194, 140 194" fill="#F4CEF0" stroke="#8C387A" stroke-width="4.6" stroke-linecap="round" filter="url(#${p}-crayon-fine)" />
-
-      ${paintedForm({
-        prefix: p, strokeWidth: 4.6, fine: true,
-        d: "M 84 162 Q 116 172 146 160 C 150 168, 146 178, 138 180 Q 114 186 86 176 C 80 174, 80 164, 84 162 Z",
-        base: "#D93256", shadowColor: "#9E1E3C", shadowPath: "M 78 172 L 154 172 L 154 188 L 78 188 Z",
-        stroke: "#66172A",
-      })}
-      <path d="M 102 176 L 100 202 C 100 208, 114 208, 114 202 L 114 176 Z" fill="#D93256" stroke="#66172A" stroke-width="4.2" stroke-linejoin="round" filter="url(#${p}-crayon-fine)" />
-
-      ${paintedForm({
-        prefix: p, strokeWidth: 5.4,
-        d: "M 68 132 C 64 102, 86 86, 114 88 C 142 90, 160 108, 156 136 C 152 162, 130 172, 108 170 C 84 168, 70 154, 68 132 Z",
-        base: "#C9A2A6",
+        prefix: p, strokeWidth: 5.6,
+        d: "M 120 110 C 120 66, 146 48, 180 48 C 214 48, 238 66, 238 110 L 244 194 C 244 216, 218 224, 180 224 C 140 224, 114 216, 114 194 Z",
+        base: "#599867",
+        lightColor: "#80BF88",
+        lightPath: "M 112 44 L 208 44 L 200 228 L 110 228 Z",
+        sssColor: "#468054",
+        sssPath: "M 110 166 Q 180 182 248 164 L 250 190 Q 180 206 108 188 Z",
+        shadowColor: "#335E3E",
+        shadowPath: "M 204 44 L 252 44 L 252 232 L 194 232 Z",
         extraInside: `
-          <path d="M 122 84 L 162 84 L 162 172 L 106 172 L 94 148 L 106 130 L 96 110 Z" fill="#F4CEF0" />
-          ${jellyBlob(142, 108, 9, 9, "#FFFFFF", 0, 0.74, p)}
-          ${jellyBlob(82, 108, 6.5, 6.5, "#E2C0E4", 0, 0.65, p)}
+          <path d="M 114 104 Q 184 118 244 104 L 244 117 Q 184 131 114 117 Z" fill="#F4E6BA" />
+          <rect x="158" y="168" width="52" height="30" rx="8" fill="#EBE0BE" stroke="#8C6E3B" stroke-width="3.6" />
+          <text x="184" y="188" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="11.5" fill="#8C5622" filter="url(#${p}-crayon-fine)">BIG DAY</text>
+          ${jellyBlob(148, 68, 13, 6.2, "#C8F5F0", -20, 0.88, p)}
         `,
-        strokeLight: "#984290", stroke: "#68192C",
+        strokeLight: "#448054", stroke: "#203E28",
       })}
 
+      <!-- Stubby eager arms -->
+      <g filter="url(#${p}-crayon)">
+        <path d="M 116 148 C 98 156, 98 178, 112 184 C 121 187, 126 176, 126 168" fill="#63A371" stroke="#26472F" stroke-width="5.2" stroke-linecap="round" />
+        <path d="M 240 148 C 258 154, 260 176, 246 182 C 238 185, 232 176, 232 168" fill="#467C53" stroke="#22402A" stroke-width="5.2" stroke-linecap="round" />
+      </g>
+
+      <!-- Eager sparkling face + Star-sealed Envelope in mail-slot mouth -->
       <g filter="url(#${p}-crayon-fine)">
-        <ellipse cx="98" cy="132" rx="6.2" ry="7.4" fill="#84427E" />
-        <ellipse cx="132" cy="133" rx="6.2" ry="7.4" fill="#84427E" />
-        <path d="M 110 146 Q 118 148 124 146" fill="none" stroke="#6E223C" stroke-width="3.6" stroke-linecap="round" />
-        <path d="M 112 147 C 112 158, 124 158, 124 147 Z" fill="#E8466E" stroke="#6E223C" stroke-width="3.2" stroke-linejoin="round" />
+        <ellipse cx="162" cy="90" rx="5.2" ry="7.4" fill="#23422C" />
+        <ellipse cx="208" cy="90" rx="5.2" ry="7.4" fill="#23422C" />
+        <ellipse cx="147" cy="100" rx="7" ry="4" fill="#F09E8C" opacity="0.72" />
+        <ellipse cx="222" cy="100" rx="6.5" ry="3.8" fill="#F09E8C" opacity="0.72" />
+        <rect x="152" y="126" width="66" height="14" rx="6" fill="#203A28" stroke="#16291C" stroke-width="3" />
+        <g transform="rotate(-8 186 138)">
+          <rect x="162" y="130" width="48" height="29" rx="4" fill="#FFF9EC" stroke="#8C4838" stroke-width="4.2" />
+          <path d="M 164 132 L 186 148 L 208 132" fill="none" stroke="#8C4838" stroke-width="3.6" stroke-linejoin="round" />
+          <!-- Golden star wax seal -->
+          <path d="M 186 139 L 188 144 L 193.5 144.8 L 189.5 148.5 L 190.5 154 L 186 151.2 L 181.5 154 L 182.5 148.5 L 178.5 144.8 L 184 144 Z" fill="#F5C238" stroke="#8C5412" stroke-width="1.8" />
+        </g>
       </g>
     </g>
   </svg>`;
 }
 
 /* ============================================================================
-   12. have a look (看一看) — Curious Teacup-Duck peeking cheerfully at a colorful easel poster
+   12. have a look (看一看) — Retro Instant-Camera Creature popping out a sunny Polaroid!
+   Silhouette: Chunky 3/4 boxy cream-and-teal instant camera with big glossy lens eye + little ears
+   Base: Flat rubber camera base (ZERO feet!)
    ============================================================================ */
 function buildHaveALook(p: string): string {
   return `${SVG_OPEN}
-    ${sceneStage(p, "#FBF8F0", "#EFE5D5", 224)}
-    ${groundShadow(116, 232, 46, 9, "#CDBFA8")}
-    ${groundShadow(262, 232, 44, 8, "#CDBFA8")}
+    ${sceneStage(p, "#FBF7F0", "#EFE5D5", 228)}
+    ${groundShadow(180, 238, 86, 10, "#CBBBA6")}
 
-    <!-- Wooden Easel holding a Colorful Mini Art Poster -->
-    <g filter="url(#${p}-crayon)">
-      <path d="M 262 66 L 234 228 M 262 66 L 290 228 M 262 66 L 262 218" stroke="#7A4C24" stroke-width="8.5" stroke-linecap="round" />
-      <path d="M 262 66 L 234 228 M 262 66 L 290 228" stroke="#C4884E" stroke-width="3.4" stroke-linecap="round" />
-    </g>
-    ${paintedForm({
-      prefix: p, strokeWidth: 4.8,
-      d: "M 218 82 L 308 82 C 312 82, 314 86, 314 90 L 312 184 C 312 188, 308 192, 304 192 L 220 192 C 216 192, 212 188, 212 184 L 212 90 C 212 86, 214 82, 218 82 Z",
-      base: "#FFFDF8",
-      extraInside: `
-        <!-- Cute landscape doodle inside poster -->
-        <rect x="218" y="88" width="90" height="58" fill="#D4ECF7" />
-        <path d="M 216 146 Q 246 124 274 146 T 314 142 L 314 190 L 216 190 Z" fill="#88C478" />
-        <circle cx="288" cy="110" r="12" fill="#F8CA46" />
-        <!-- Tiny sparkling star detail waiting to be seen -->
-        <path class="xx-pulse" d="M 254 114 L 257 122 L 265 125 L 257 128 L 254 136 L 251 128 L 243 125 L 251 122 Z" fill="#F26B8A" stroke="#962848" stroke-width="2" />
-      `,
-      strokeLight: "#A66A36", stroke: "#683C1A",
-    })}
-
-    <!-- Curious Peeking Cream Duck leaning in with a Coral Magnifying Glass -->
-    <g class="xx-breathe">
+    <!-- Fresh Polaroid Photo popping out the bottom slot! -->
+    <g transform="translate(0 -12)">
+    <g class="xx-photo">
       ${paintedForm({
-        prefix: p, strokeWidth: 4.6, fine: true,
-        d: "M 82 214 C 72 222, 72 232, 86 234 C 96 235, 104 230, 104 220 L 100 212 Z",
-        base: "#EE9C34", stroke: "#7C4312",
-      })}
-      ${paintedForm({
-        prefix: p, strokeWidth: 4.6, fine: true,
-        d: "M 122 214 C 118 224, 124 234, 138 234 C 150 234, 152 224, 142 218 L 134 212 Z",
-        base: "#EE9C34", stroke: "#7C4312",
-      })}
-
-      <!-- Cozy celadon-mint sweater duck -->
-      ${paintedForm({
-        prefix: p, strokeWidth: 5.4,
-        d: "M 68 168 C 64 202, 82 222, 118 222 C 152 222, 166 198, 160 162 C 154 128, 136 98, 110 100 C 82 102, 72 134, 68 168 Z",
-        base: "#FAF4E1",
-        lightColor: "#FFFDF7",
-        lightPath: "M 60 96 L 166 96 L 164 150 Q 114 162 62 148 Z",
-        shadowColor: "#DED2B8",
-        shadowPath: "M 60 186 Q 114 202 166 184 L 168 228 L 58 228 Z",
+        prefix: p, strokeWidth: 4.4, fine: true,
+        d: "M 134 182 L 226 182 L 226 244 C 226 248, 222 250, 218 250 L 142 250 C 138 250, 134 248, 134 244 Z",
+        base: "#FFFDF8",
         extraInside: `
-          <path d="M 64 160 Q 114 174 164 158 L 168 214 Q 114 226 62 212 Z" fill="#7CC4B2" />
-          <path d="M 62 190 Q 114 204 168 188 L 170 222 L 60 222 Z" fill="#529A8A" filter="url(#${p}-gouache)" />
-          ${jellyBlob(94, 178, 10, 5, "#F2C6F8", -14, 0.85, p)}
+          <!-- Tiny sunny landscape photo inside Polaroid -->
+          <rect x="144" y="190" width="72" height="40" rx="3" fill="#D4ECF8" stroke="#96A8B8" stroke-width="2.4" />
+          <path d="M 142 222 Q 168 206 194 220 T 220 218 L 220 232 L 142 232 Z" fill="#82C278" />
+          <circle cx="198" cy="204" r="7.5" fill="#F8CA44" />
         `,
-        strokeLight: "#6A8C84", stroke: "#325852",
+        strokeLight: "#8E8478", stroke: "#5C5248",
+      })}
+    </g>
+
+    <!-- Protagonist: Retro Instant-Camera Creature -->
+    <g class="xx-breathe">
+      <!-- Cute little camera ears / flash & coral shutter button on top -->
+      <g filter="url(#${p}-crayon)">
+        <path d="M 102 82 C 96 62, 114 54, 126 68 L 130 82 Z" fill="#6BB6A6" stroke="#2D5E56" stroke-width="4.8" stroke-linejoin="round" />
+        <path d="M 230 82 L 234 68 C 246 54, 264 62, 258 82 Z" fill="#6BB6A6" stroke="#2D5E56" stroke-width="4.8" stroke-linejoin="round" />
+        <!-- Coral shutter button -->
+        <rect x="146" y="66" width="28" height="16" rx="6" fill="#E26268" stroke="#7A262E" stroke-width="4.4" />
+      </g>
+
+      <!-- Chunky 3/4 Boxy Retro Camera Body -->
+      ${paintedForm({
+        prefix: p, strokeWidth: 5.6,
+        d: "M 82 100 C 82 84, 94 78, 112 78 L 248 78 C 266 78, 278 84, 278 100 L 282 178 C 282 192, 270 198, 252 198 L 108 198 C 90 198, 78 192, 78 178 Z",
+        base: "#FAF2DF",
+        lightColor: "#FFFDF6",
+        lightPath: "M 74 74 L 286 74 L 286 132 L 74 132 Z",
+        shadowColor: "#E0D2B8",
+        shadowPath: "M 74 166 L 286 166 L 286 204 L 74 204 Z",
+        extraInside: `
+          <!-- Signature retro teal & butter stripes -->
+          <path d="M 74 136 L 286 136 L 286 150 L 74 150 Z" fill="#6BB6A6" />
+          <path d="M 74 150 L 286 150 L 286 160 L 74 160 Z" fill="#F2BE42" />
+          <!-- Photo eject slot -->
+          <rect x="128" y="180" width="104" height="10" rx="4" fill="#3B3430" />
+          <!-- Viewfinder sparkle window -->
+          <rect x="228" y="96" width="28" height="22" rx="6" fill="#465872" stroke="#283448" stroke-width="3.6" />
+          ${jellyBlob(238, 104, 5, 3, "#D9F4FF", -20, 0.9, p)}
+        `,
+        strokeLight: "#8E7254", stroke: "#58422C",
       })}
 
-      <!-- Happy curious face leaning toward poster -->
-      <g filter="url(#${p}-crayon-fine)">
-        <ellipse cx="118" cy="126" rx="4.6" ry="7.4" fill="#D58A20" />
-        <ellipse cx="138" cy="125" rx="4.6" ry="7.4" fill="#D58A20" />
-        <ellipse cx="106" cy="137" rx="6" ry="3.4" fill="#F5AC96" opacity="0.72" />
-        <path d="M 140 132 C 151 128, 162 132, 161 139 C 159 145, 146 146, 138 142 Z" fill="#F1B836" stroke="#965D18" stroke-width="3.8" stroke-linejoin="round" />
+      <!-- Big Glossy Camera Lens = Expressive Curious Eye! -->
+      <g filter="url(#${p}-crayon)">
+        <circle cx="176" cy="138" r="40" fill="#52627C" stroke="#263044" stroke-width="5.4" />
+        <circle cx="176" cy="138" r="28" fill="#6BC2C4" stroke="#2A5862" stroke-width="4.4" />
+        <circle cx="176" cy="138" r="14" fill="#253A4E" />
       </g>
-
-      <!-- Coral-rimmed magnifying glass held up cheerfully to inspect the poster -->
-      <g class="xx-lens">
-        <path d="M 152 174 L 180 156" stroke="#7A3628" stroke-width="10.5" stroke-linecap="round" filter="url(#${p}-crayon-fine)" />
-        <path d="M 152 174 L 180 156" stroke="#E5984C" stroke-width="4.2" stroke-linecap="round" />
-        <circle cx="204" cy="140" r="24" fill="#FFF8E8" fill-opacity="0.65" stroke="#DE5D64" stroke-width="6.4" filter="url(#${p}-crayon)" />
-        ${jellyBlob(196, 130, 8, 4.5, "#FFFFFF", -30, 0.94, p)}
-        ${jellyBlob(212, 150, 5.5, 3, "#C6F0F8", -20, 0.85, p)}
+      <g filter="url(#${p}-crayon-fine)">
+        ${jellyBlob(188, 124, 9, 5.5, "#FFFFFF", -30, 0.94, p)}
+        ${jellyBlob(164, 152, 5.5, 3.2, "#F6B8F2", -20, 0.86, p)}
+        <!-- Cute rosy camera cheeks -->
+        <ellipse cx="112" cy="120" rx="8" ry="4.5" fill="#F4A298" opacity="0.72" />
+        <ellipse cx="244" cy="130" rx="8" ry="4.5" fill="#F4A298" opacity="0.72" />
       </g>
     </g>
+
+    </g>
+    <!-- Shutter twinkle sparkle -->
+    <path class="xx-pulse" d="M 294 54 L 296.5 71 L 303.5 73.5 L 296.5 76 L 294 83 L 291.5 76 L 284.5 73.5 L 291.5 71 Z" fill="#F7C948" stroke="#9A6216" stroke-width="2" filter="url(#${p}-crayon-fine)" />
   </svg>`;
 }
 
@@ -1222,8 +1073,8 @@ export const XIAXUE_LOOK_CARDS: XiaxueLookCard[] = [
     word: "look at",
     ipa: "/lʊk æt/",
     zh: "看向",
-    tip: "伸出小翅膀直指过去，视线锁定枝头的蓝莓小鸟。",
-    scene: "看向小鸟：背带裤小鸭抬手一指，专注盯着枝头发光的蓝莓小鸟",
+    tip: "望远镜猫头鹰稳稳举起双筒镜，紧紧盯住前方发光的小星星。",
+    scene: "看向星星：黄铜望远镜猫头鹰凝神盯住前方漂浮的金色折纸星",
     buildSvg: buildLookAt,
   },
   {
@@ -1231,8 +1082,8 @@ export const XIAXUE_LOOK_CARDS: XiaxueLookCard[] = [
     word: "look for",
     ipa: "/lʊk fɔː(r)/",
     zh: "寻找",
-    tip: "带着问号举起放大镜照向木凳底下，寻找闪亮的金钥匙。",
-    scene: "寻找钥匙：柿子帽侦探鸭举着薄荷绿放大镜，在木凳下找到发光金钥匙",
+    tip: "鹅颈台灯小精灵弯腰探头，暖黄光锥照亮地上藏着的小金钥匙。",
+    scene: "寻找钥匙：珊瑚红鹅颈复古台灯俯身打光，照亮地面的小金钥匙",
     buildSvg: buildLookFor,
   },
   {
@@ -1240,8 +1091,8 @@ export const XIAXUE_LOOK_CARDS: XiaxueLookCard[] = [
     word: "look up",
     ipa: "/lʊk ʌp/",
     zh: "查阅",
-    tip: "戴上黄铜眼镜翻开厚厚的 A–Z 词典，用荧光条高亮查到的词。",
-    scene: "查阅词典：学者猫头鹰戴圆眼镜翻开 A–Z 词典，黄色荧光条高亮词条",
+    tip: "敞开的 A–Z 辞典精灵瞪大眼镜，荧光黄光条精准扫过目标词条。",
+    scene: "查阅词典：戴黄铜眼镜的敞开 A–Z 辞典精灵，用黄色高光扫过词条",
     buildSvg: buildLookUpDict,
   },
   {
@@ -1249,8 +1100,8 @@ export const XIAXUE_LOOK_CARDS: XiaxueLookCard[] = [
     word: "look up",
     ipa: "/lʊk ʌp/",
     zh: "抬头看",
-    tip: "把整个小脑袋高高仰起来，顺着风筝线望向云朵里的草莓风筝。",
-    scene: "抬头看风筝：芥末黄雨衣小鸭高高仰头，拉着草莓风筝飞向云端",
+    tip: "青瓷茶杯里的奶油小鸭高高仰头，望着热气化成的蓬松小云朵升空。",
+    scene: "抬头看云：云朵茶杯鸭在青瓷杯里惬意仰头，看热气化成漂浮小云朵",
     buildSvg: buildLookUpSky,
   },
   {
@@ -1258,8 +1109,8 @@ export const XIAXUE_LOOK_CARDS: XiaxueLookCard[] = [
     word: "look after",
     ipa: "/lʊk ˈɑːftə(r)/",
     zh: "照顾",
-    tip: "撑起大大的圆点黄伞，温柔护住伞下番茄窝里的小鸡。",
-    scene: "细心照顾：绿绒帽大鸭撑着圆点黄伞，在雨中护住番茄窝里的瞌睡小鸡",
+    tip: "微笑的波点伞精灵温柔倾身，替红番茄窝里的瞌睡小鸡挡住细雨。",
+    scene: "细心照顾：波点黄绿雨伞精灵轻倾伞盖，护住番茄窝里的瞌睡小鸡",
     buildSvg: buildLookAfter,
   },
   {
@@ -1267,8 +1118,8 @@ export const XIAXUE_LOOK_CARDS: XiaxueLookCard[] = [
     word: "look like",
     ipa: "/lʊk laɪk/",
     zh: "看起来像",
-    tip: "奶油小狗和蜂蜜泰迪熊排排坐，头顶浮出 ≈ 徽章，长得太像了！",
-    scene: "长得真像：奶油小狗与蜂蜜小熊并排坐在一起，中间亮起 ≈ 相似徽章",
+    tip: "草莓奶小兔盒与可可奶小熊盒排排站，头顶浮出 ≈ 果冻徽章。",
+    scene: "长得真像：草莓奶兔与可可奶熊双子牛奶盒并排站，中间亮起 ≈ 徽章",
     buildSvg: buildLookLike,
   },
   {
@@ -1276,8 +1127,8 @@ export const XIAXUE_LOOK_CARDS: XiaxueLookCard[] = [
     word: "look out",
     ipa: "/lʊk aʊt/",
     zh: "小心！",
-    tip: "猛地刹车后仰、举起双翅，前方香蕉皮亮起抖动的 ! 警示牌。",
-    scene: "小心脚下：红卫衣小鸭急刹车后仰大喊，前方香蕉皮上方亮起黄色警示牌",
+    tip: "条纹路障锥小怪吓得腾空跳起、瞪大圆眼，一眼看懂「当心！」",
+    scene: "小心当心：橙白条纹路障锥小怪惊得原地跳起悬空，大眼瞪圆",
     buildSvg: buildLookOut,
   },
   {
@@ -1285,8 +1136,8 @@ export const XIAXUE_LOOK_CARDS: XiaxueLookCard[] = [
     word: "look through",
     ipa: "/lʊk θruː/",
     zh: "翻看 / 浏览",
-    tip: "捧着厚厚相册，书页哗啦啦往后翻过，目光快速扫览。",
-    scene: "快速翻看：薄荷毛衣小熊捧着厚画册，中间书页翻飞、目光快速扫过",
+    tip: "风琴色卡本精灵背后彩色卡页如羽毛般连续翻开，目光快速扫过。",
+    scene: "快速浏览：紫蓝风琴色卡本精灵展开薄荷与鹅黄色卡页，快速翻阅",
     buildSvg: buildLookThrough,
   },
   {
@@ -1294,8 +1145,8 @@ export const XIAXUE_LOOK_CARDS: XiaxueLookCard[] = [
     word: "look up to",
     ipa: "/lʊk ʌp tuː/",
     zh: "敬佩 / 仰望",
-    tip: "小小只的萌鸭冒出金色星星眼，仰望戴皇冠披风的高大猫头鹰榜样。",
-    scene: "敬佩榜样：小奶油鸭亮起金色星星眼，仰望身旁戴皇冠星章的高大猫头鹰",
+    tip: "黄铜顶针里的小芽苗冒出金色星星眼，仰望高大温暖的红白灯塔。",
+    scene: "敬佩仰望：黄铜顶针小芽苗亮起星星眼，仰望发光的红白海岸灯塔",
     buildSvg: buildLookUpTo,
   },
   {
@@ -1303,8 +1154,8 @@ export const XIAXUE_LOOK_CARDS: XiaxueLookCard[] = [
     word: "look over",
     ipa: "/lʊk ˈəʊvə(r)/",
     zh: "检查",
-    tip: "戴上眼镜拿红铅笔逐条核对画板，依次打上 3 个饱满绿勾。",
-    scene: "仔细检查：森林绿眼镜小熊拿着红铅笔核对夹板，纸面亮起三个绿勾",
+    tip: "复古黄铜单镜精灵凑近清单卡片，逐行核对并点亮 3 个清脆绿勾。",
+    scene: "仔细检查：复古黄铜放大镜精灵凑近清单，逐条核对出三个绿勾",
     buildSvg: buildLookOver,
   },
   {
@@ -1312,8 +1163,8 @@ export const XIAXUE_LOOK_CARDS: XiaxueLookCard[] = [
     word: "look forward to",
     ipa: "/lʊk ˈfɔːwəd tuː/",
     zh: "期待",
-    tip: "系着红围巾的小兔伸手欢快蹦跳，满眼期待 BIG DAY 圈出的星星日。",
-    scene: "满怀期待：红围巾粉兔朝画着星星圈的 BIG DAY 日历欢快招手蹦跳",
+    tip: "复古绿邮筒小熊弹起小红旗、衔着金色星标 BIG DAY 信封满怀期待。",
+    scene: "满怀期待：复古绿邮筒小熊欢快弹起红旗，衔着星标 BIG DAY 信封",
     buildSvg: buildLookForwardTo,
   },
   {
@@ -1321,8 +1172,8 @@ export const XIAXUE_LOOK_CARDS: XiaxueLookCard[] = [
     word: "have a look",
     ipa: "/hæv ə lʊk/",
     zh: "看一看",
-    tip: "好奇地探身凑近画架，举起珊瑚红放大镜瞧一瞧画里的秘密。",
-    scene: "凑近看一看：薄荷毛衣小鸭举着珊瑚红放大镜，好奇凑近画架看小海报",
+    tip: "复古拍立得相机小怪睁大圆镜头，咔嚓吐出一张带小太阳的相纸。",
+    scene: "瞧一瞧：奶油薄荷复古拍立得相机小怪睁大镜头，吐出小太阳相纸",
     buildSvg: buildHaveALook,
   },
 ];
