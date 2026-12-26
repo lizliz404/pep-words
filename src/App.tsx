@@ -15,6 +15,7 @@ import MarkdownDocument from "@/components/MarkdownDocument";
 import { loadDatasetMarkdown, loadDatasetWords } from "@/content";
 import { LOCALE_STORAGE_KEY, getDictionary, getStoredLocale } from "@/i18n";
 import { recordRecentLearning } from "@/lib/learning-progress";
+import { prewarmSearchIndex } from "@/lib/search-store";
 import {
   type AppRoute,
   type ReadingStage,
@@ -146,13 +147,31 @@ export default function App() {
     document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
   }, [locale]);
 
-  // Global Cmd+K / Ctrl+K shortcut for instant search
+  // Idle prewarm for 4,480+ search index so Cmd+K opens with <1ms query latency
+  useEffect(() => {
+    prewarmSearchIndex(false);
+  }, []);
+
+  // Global Cmd+K / Ctrl+K and "/" shortcuts for instant search
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setSearchInitialQuery("");
         setSearchOpen((prev) => !prev);
+        return;
+      }
+      if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const target = e.target as HTMLElement | null;
+        if (
+          target?.closest("input, textarea, select") ||
+          target?.isContentEditable
+        ) {
+          return;
+        }
+        e.preventDefault();
+        setSearchInitialQuery("");
+        setSearchOpen(true);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -350,6 +369,8 @@ export default function App() {
           <div className="flex shrink-0 items-center gap-1.5">
             <button
               type="button"
+              onMouseEnter={() => prewarmSearchIndex(true)}
+              onFocus={() => prewarmSearchIndex(true)}
               onClick={() => openSearch("")}
               aria-label={isZh ? "全局搜索" : "Search"}
               className="inline-flex h-9 items-center gap-2 rounded-full border border-[#d6cbbb] bg-[#fbf7f0] px-3 text-xs font-medium text-[#5f564d] transition hover:border-[#9c5d30]/50 hover:text-[#241f1a]"
@@ -467,6 +488,7 @@ export default function App() {
                 embedded
                 locale={locale}
                 routePackId={route.packId}
+                queryParams={queryParams}
                 onSelectPack={(packId) => navigate(`/phrases/${encodeURIComponent(packId)}`)}
                 onBackToHub={() => navigate("/phrases")}
               />

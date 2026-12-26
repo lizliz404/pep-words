@@ -18,6 +18,7 @@ import PrintableFlashcards from "@/components/PrintableFlashcards";
 import QuizMode from "@/components/QuizMode";
 import ShareButton from "@/components/ShareButton";
 import { buildRouteShareUrl, wordToFlashcard } from "@/lib/custom-decks";
+import { filterDatasetWords } from "@/lib/search-engine";
 import { useFavorites } from "@/hooks/useFavorites";
 import { useQuiz } from "@/hooks/useQuiz";
 import type { Dictionary } from "@/i18n";
@@ -66,10 +67,10 @@ export default function VocabularyLearner({
   const initialQueryParam = queryParams?.get("q") ?? "";
   const [searchQuery, setSearchQuery] = useState(initialQueryParam);
   const deferredSearchQuery = useDeferredValue(searchQuery);
+  const initialLetterParam = queryParams?.get("unit") || queryParams?.get("letter");
   useEffect(() => {
     if (initialQueryParam) setSearchQuery(initialQueryParam);
   }, [initialQueryParam]);
-  const initialLetterParam = queryParams?.get("unit") || queryParams?.get("letter");
   const initialModeParam = queryParams?.get("mode");
   const [selectedLetter, setSelectedLetter] = useState(() => {
     if (initialLetterParam && words.some((w) => w.letter === initialLetterParam)) {
@@ -110,20 +111,23 @@ export default function VocabularyLearner({
     return (unitSentences as Record<string, { id: string; en: string; cn: string }[]>)[unitId] ?? null;
   }, [deferredSearchQuery, letterUnitMap, selectedLetter]);
 
-  const filteredWords = useMemo(() => {
-    const query = deferredSearchQuery.trim().toLowerCase();
-
-    if (query) {
-      return words.filter((word) => {
-        return (
-          word.word.toLowerCase().includes(query) ||
-          word.meaning.toLowerCase().includes(query)
-        );
-      });
+  useEffect(() => {
+    if (initialLetterParam && words.some((w) => w.letter === initialLetterParam)) {
+      setSelectedLetter(initialLetterParam);
     }
+  }, [initialLetterParam, words]);
 
-    return words.filter((word) => word.letter === selectedLetter);
-  }, [deferredSearchQuery, selectedLetter, words]);
+  const { filteredWords, matchHints } = useMemo(() => {
+    const query = deferredSearchQuery.trim();
+    if (query) {
+      const res = filterDatasetWords(words, query, dataset);
+      return { filteredWords: res.words, matchHints: res.hints };
+    }
+    return {
+      filteredWords: words.filter((word) => word.letter === selectedLetter),
+      matchHints: new Map<string, string>(),
+    };
+  }, [dataset, deferredSearchQuery, selectedLetter, words]);
 
   useEffect(() => {
     if (!letters.includes(selectedLetter) && letters.length > 0) {
@@ -690,10 +694,15 @@ export default function VocabularyLearner({
                   style={{ contentVisibility: "auto" }}
                 >
                   <div className="min-w-0 flex-1 space-y-3">
-                    <div className="flex items-baseline gap-3">
+                    <div className="flex flex-wrap items-baseline gap-3">
                       <h2 className="font-editorial text-2xl font-semibold text-[var(--ink-primary)]">
                         {word.word}
                       </h2>
+                      {matchHints.get(word.id) && (
+                        <span className="inline-flex items-center rounded-md bg-[#eadcc7] px-1.5 py-0.5 text-[11px] font-medium text-[#7c4720]">
+                          {matchHints.get(word.id)}
+                        </span>
+                      )}
                       {word.phonetic && (
                         <span className="font-ipa text-sm text-[var(--ink-muted)]">
                           {word.phonetic}

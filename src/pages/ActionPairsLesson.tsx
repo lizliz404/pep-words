@@ -51,6 +51,8 @@ type LessonMode = "grid" | "cards";
 interface ActionPairsLessonProps {
   /** Optional pack ID extracted from route path (e.g. /phrases/:packId). */
   routePackId?: string;
+  /** Optional query params from unified router (supports ?focus= deep-link updates). */
+  queryParams?: URLSearchParams;
   /** When embedded inside unified App shell, omit duplicate top header. */
   embedded?: boolean;
   /** Optional locale passed from unified App shell. */
@@ -97,6 +99,7 @@ function syncPackUrl(nextPackId: string, defaultPackId: string) {
 
 export default function ActionPairsLesson({
   routePackId,
+  queryParams,
   embedded = false,
   locale: localeProp,
   onSelectPack,
@@ -214,6 +217,21 @@ export default function ActionPairsLesson({
     },
     [defaultPackId],
   );
+
+  // Sync focus card when navigating via global search while already mounted on /phrases/:pack
+  const queryFocusParam = queryParams?.get("focus") ?? null;
+  useEffect(() => {
+    if (!queryFocusParam || !activePack) return;
+    const matchIdx = activePack.cards.findIndex(
+      (c) =>
+        c.word.toLowerCase() === queryFocusParam.toLowerCase() ||
+        c.id === queryFocusParam,
+    );
+    if (matchIdx >= 0) {
+      setFocusId(activePack.cards[matchIdx].id);
+      setCardIndex(matchIdx);
+    }
+  }, [queryFocusParam, activePack]);
 
   useEffect(() => {
     if (focusId === null) return;

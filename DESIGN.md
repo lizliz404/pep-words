@@ -7,20 +7,20 @@ Related architecture docs: [`IA.md`](./IA.md) · [`USER_JOURNEY.md`](./USER_JOUR
 
 ---
 
-## 1. Core Spatial Principle: Radical De-Cardification（彻底去卡片化）
+## 1. Core Spatial Principle: Restrained Cards & Hairline Breathing Room（克制用卡与发丝线呼吸感）
 
-Generic SaaS templates trap every section inside rounded white boxes with drop shadows ("carditis"). PEP Words rejects box-inside-box nesting:
+We do **not** reject cards or soft drop shadows—well-crafted cards with warm layered shadows are great design when used selectively. What we reject is SaaS "carditis" (trapping every section in heavy box-inside-box clutter):
 
 1. **The Warm Paper Canvas IS the primary surface** (`#f4efe6`).
    - Page Heroes (`HomePage`, `PhrasesHubPage`, `VocabularyLearner`) sit **directly on the paper canvas** with generous vertical air (`pt-6..14`, `pb-12..16`) and a single `1px` hairline rule (`var(--rule)`) below. No giant rounded Hero wrapper card.
-   - Resume strips, quick-search chips, and metadata live inline along hairline dividers—never nested inside secondary cards.
+   - Resume strips and metadata live inline along hairline dividers—never nested inside secondary boxes.
 2. **Navigation & Indexes use Magazine Table-of-Contents Rules**.
    - The 4 PEP Graded Wordlists, Full Wordlist Reference, Custom Studio entry, and dictionary word list rows are laid out as **open grids and lists separated by `1px` hairline rules (`rgba(31, 27, 22, 0.11)`)**, tabular index numbers (`01–04`), and restrained hover ink shifts.
-3. **Surface Framing is Reserved Strictly for Physical Exhibits**.
-   - Elevated `#fbf8f2` framed surfaces (`rounded-2xl border border-[var(--rule)]`) appear **only** where an element represents a tangible physical object:
-     - Illustrated phrase cards & gallery previews (`look`, `take`, `get`)
-     - Interactive flip flashcards (`VocabularyLearner` card mode)
-     - Search input & focused modal sheets
+3. **Micro-Elevated Paper Cards + Soft Warm Shadows for Focal Points & Physical Exhibits**.
+   - Elevated warm-white paper surfaces (`#fdfbf7` / `#fbf8f2`) paired with **soft, multi-layered warm shadows** (`rgba(92, 74, 54, 0.14–0.22)`) and subtle hover lift (`-1.5px`) are intentionally used where the eye and hand should land first:
+     - **Primary interactive focal points**: the Home Hero search bar (with tactile `⌘K` keycap & rotating examples) and the focused `⌘K` search modal sheet.
+     - **Physical exhibits**: illustrated phrase cards & gallery previews (`look`, `take`, `get`) and interactive flip flashcards (`VocabularyLearner` card mode).
+   - Keep the ratio crisp: 1–2 elevated focal cards per viewport surrounded by open hairline breathing room, never a wall of identical shadowed boxes.
 
 ---
 
