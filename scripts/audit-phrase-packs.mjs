@@ -32,10 +32,10 @@ function discoverRegisteredArtIds() {
   const libDir = path.join(ROOT, "src/lib");
   const artIds = new Set();
   for (const file of fs.readdirSync(libDir)) {
-    if (!/^mochi-.*-cards\.ts$/.test(file)) continue;
+    if (!/^(?:mochi|sumi)-.*-cards\.ts$/.test(file)) continue;
     const content = fs.readFileSync(path.join(libDir, file), "utf8");
     const blockMatch = content.match(
-      /export const MOCHI_[A-Z0-9_]+_ART_BUILDERS\s*:\s*Record<[\s\S]*?>\s*=\s*\{([\s\S]*?)\};/,
+      /export const (?:MOCHI|SUMI)_[A-Z0-9_]+_ART_BUILDERS\s*:\s*(?:Readonly<)?Record<[\s\S]*?>>?\s*=\s*\{([\s\S]*?)\};/,
     );
     if (!blockMatch) continue;
     for (const match of blockMatch[1].matchAll(/"([^"]+)"\s*:/g)) {

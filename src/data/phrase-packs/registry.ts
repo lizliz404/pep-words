@@ -9,6 +9,7 @@
 
 import { LOOK_PHRASE_PACK } from "./packs/look.ts";
 import { TAKE_PHRASE_PACK } from "./packs/take.ts";
+import { GET_PHRASE_PACK } from "./packs/get.ts";
 import type {
   PhraseCardData,
   PhrasePack,
@@ -21,6 +22,7 @@ import type {
 export const BASELINE_PHRASE_PACKS: readonly PhrasePack[] = [
   LOOK_PHRASE_PACK,
   TAKE_PHRASE_PACK,
+  GET_PHRASE_PACK,
 ].sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
 
 const BASELINE_PACK_MAP = new Map<string, PhrasePack>(

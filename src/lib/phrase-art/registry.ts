@@ -6,6 +6,7 @@
 
 import { MOCHI_LOOK_ART_BUILDERS } from "@/lib/mochi-look-cards";
 import { MOCHI_TAKE_ART_BUILDERS } from "@/lib/mochi-take-cards";
+import { SUMI_GET_ART_BUILDERS } from "@/lib/sumi-get-cards";
 import type { PhraseCardData } from "@/data/phrase-packs/types";
 
 export type PhraseSvgBuilder = (prefix: string) => string;
@@ -13,6 +14,7 @@ export type PhraseSvgBuilder = (prefix: string) => string;
 export const PHRASE_ART_BUILDERS: Readonly<Record<string, PhraseSvgBuilder>> = {
   ...MOCHI_LOOK_ART_BUILDERS,
   ...MOCHI_TAKE_ART_BUILDERS,
+  ...SUMI_GET_ART_BUILDERS,
 };
 
 export function resolveArtId(card: Pick<PhraseCardData, "id" | "art">): string | undefined {
