@@ -1,0 +1,115 @@
+# PEP Words — Design System & Editorial Craft (DESIGN.md)
+
+> **Design Identity**: *Warm Editorial Paper* — an unhurried, paper-like bilingual dictionary and illustrated phrase monograph.  
+> **North Star**: Breathing room over box-in-box clutter; bookish typography over SaaS dashboards; calm clarity over cram-school hard selling.
+
+Related architecture docs: [`IA.md`](./IA.md) · [`USER_JOURNEY.md`](./USER_JOURNEY.md) · [`AGENTS.md`](./AGENTS.md)
+
+---
+
+## 1. Core Spatial Principle: Radical De-Cardification（彻底去卡片化）
+
+Generic SaaS templates trap every section inside rounded white boxes with drop shadows ("carditis"). PEP Words rejects box-inside-box nesting:
+
+1. **The Warm Paper Canvas IS the primary surface** (`#f4efe6`).
+   - Page Heroes (`HomePage`, `PhrasesHubPage`, `VocabularyLearner`) sit **directly on the paper canvas** with generous vertical air (`pt-6..14`, `pb-12..16`) and a single `1px` hairline rule (`var(--rule)`) below. No giant rounded Hero wrapper card.
+   - Resume strips, quick-search chips, and metadata live inline along hairline dividers—never nested inside secondary cards.
+2. **Navigation & Indexes use Magazine Table-of-Contents Rules**.
+   - The 4 PEP Graded Wordlists, Full Wordlist Reference, Custom Studio entry, and dictionary word list rows are laid out as **open grids and lists separated by `1px` hairline rules (`rgba(31, 27, 22, 0.11)`)**, tabular index numbers (`01–04`), and restrained hover ink shifts.
+3. **Surface Framing is Reserved Strictly for Physical Exhibits**.
+   - Elevated `#fbf8f2` framed surfaces (`rounded-2xl border border-[var(--rule)]`) appear **only** where an element represents a tangible physical object:
+     - Illustrated phrase cards & gallery previews (`look`, `take`, `get`)
+     - Interactive flip flashcards (`VocabularyLearner` card mode)
+     - Search input & focused modal sheets
+
+---
+
+## 2. Bilingual Typography Architecture（中英文字体与音标系统）
+
+### 2.1 Font Pairing & Roles
+
+| Role | CSS Variable | Primary Stack | Weights | Why This Pairing |
+|---|---|---|---|---|
+| **Display & Headwords** | `--font-display` | `"Newsreader", "Noto Serif SC", Georgia, "Songti SC", serif` | 400–600 (Latin optical `opsz 6..72`, italic 400) / 500–700 (CJK) | `Newsreader` is an optical-size editorial serif with warm bookish poise; `Noto Serif SC` matches its stroke contrast and warm weight without looking brittle. Used for `h1–h3`, English dictionary headwords, and italic index numerals. |
+| **UI & Reading Body** | `--font-sans` | `"Inter", "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif` | 400, 500, 600 | Clean humanist-neutral sans with balanced Chinese center-of-gravity (中宫) and crisp punctuation. Eliminates the jagged, cramped Songti body text that previously hurt legibility at 13–16px. |
+| **IPA Phonetics** | `--font-ipa` | `"Noto Sans", "Inter", "Lucida Sans Unicode", sans-serif` | 400, 500 | Verified `latin-ext` `U+0100–02BA` + `U+02BD–02FF` coverage includes 100% of English IPA symbols (`ə ʊ ɪ ʌ æ ɔ ɜ ŋ θ ð ʃ ʒ ˈ ˌ ː`). Never use `font-mono` for IPA. |
+| **Shortcuts / Code** | `--font-mono` | `ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace` | 400, 500 | Strictly for `⌘K` keycaps and technical snippets only. |
+
+### 2.2 Mainland China + Global Delivery Strategy
+
+- **CDN**: Served via `https://fonts.loli.net/css2` (backed by `gstatic.loli.net` WOFF2 edge nodes) with `<link rel="preconnect">` in `index.html`.
+- **Why not raw `fonts.googleapis.com`?** Blocked or severely throttled in mainland China, causing silent fallback to harsh system SimSun/Songti. `fonts.loli.net` delivers the exact Google Fonts CSS2 `unicode-range` split WOFF2 subsets reliably in both China and overseas networks with `font-display: swap`.
+- **Rendering hygiene**: `-webkit-font-smoothing: antialiased`, `text-rendering: optimizeLegibility`, `font-feature-settings: "cv02", "cv03", "cv04", "cv11"`, `font-variant-numeric: tabular-nums` for counts/indices. Zero `text-shadow` faux-bold hacks.
+
+### 2.3 Type Scale & Breathing Rhythm
+
+| Level | Size (Mobile → Desktop) | Line-Height | Tracking | Spacing Rhythm |
+|---|---|---|---|---|
+| **Hero H1** | `32px → 48px` (`2rem → 3rem`) | `1.24 → 1.18` | `-0.02em` | `mt-5` after eyebrow, `mb-5` before lead |
+| **Section H2** | `24px → 32px` (`1.5rem → 2rem`) | `1.28` | `-0.015em` | `mt-2` after eyebrow |
+| **Card / Index H3** | `18px → 20px` | `1.35` | `-0.01em` | `mt-3.5` after index number |
+| **Body / Definitions** | `15px → 17px` | `1.78 – 1.85` | `0.005em` | Paragraph gap `18–20px` |
+| **Secondary / Meta** | `13px → 14px` | `1.70 – 1.78` | `0` | Generous breathing space around hairlines |
+| **Eyebrow Label** | `11px` | `1.4` | `0.22em` (uppercase) | Slate accent `var(--accent-slate)` |
+
+---
+
+## 3. Color & Surface Tokens
+
+```css
+--paper-canvas:  #f4efe6; /* Luminous warm rag paper — primary page ground */
+--paper-surface: #fbf8f2; /* Elevated exhibit surface — phrase frames, flashcards, inputs */
+--paper-subtle:  #ebe4d7; /* Quiet tag / subtle hover fill */
+
+--ink-primary:   #1f1b16; /* Deep warm charcoal ink (AAA contrast on canvas) */
+--ink-secondary: #5c5349; /* Calm reading body & descriptions */
+--ink-muted:     #84796d; /* Captions, counts, IPA phonetics, timestamps */
+
+--accent-copper: #9a5a2e; /* Warm terracotta/copper — hover focus, index numerals, progress */
+--accent-slate:  #4a6275; /* Cool mineral slate — eyebrows, secondary links, icons */
+
+--rule:          rgba(31, 27, 22, 0.11); /* Standard 1px editorial hairline divider */
+--rule-strong:   rgba(31, 27, 22, 0.20); /* Interactive input & active border */
+```
+
+---
+
+## 4. Layout Grid, Margins & Responsive Ergonomics
+
+- **Container**: Centered `max-width: 1120px` (`1.25rem` horizontal padding on mobile `390px`, `2rem` on tablet, `2.25rem` on desktop `1440px`).
+- **Vertical Section Rhythm**: `64px` (`space-y-16`) on mobile, `96px` (`sm:space-y-24`) on desktop. No two sections ever collide.
+- **Sticky Editorial Header**: `64px` height (`h-16`), `bg-[#f4efe6]/90 backdrop-blur-md`, bottom `1px` hairline rule. Desktop active nav uses a crisp `1.5px` ink bottom underline instead of heavy dark pills.
+- **Mobile (`390px`)**: Clean top bar (Brand + Search + Locale) paired with a fixed 5-Tab bottom navigation bar (`首页 · 词库 · 短语 · 原文 · 工坊`), with `pb-20` bottom clearance so content never hides under the tab bar.
+
+---
+
+## 5. Ultra-Light Icon System（极轻线性图标）
+
+- **Single Source of Truth**: `src/components/Icons.tsx` — 100% pure inline React SVGs with **zero third-party icon dependencies**.
+- **Audit Cleanup**: Removed 4 unnecessary icon build/bundle dependencies from `package.json` and `vite.config.ts`:
+  - `@iconify-json/heroicons`
+  - `unplugin-icons`
+  - `@svgr/core`
+  - `@svgr/plugin-jsx`
+- **Iconoir-Grade Visual Specification**:
+  - Canvas: exact `viewBox="0 0 24 24"`
+  - Stroke: uniform `strokeWidth={1.35}`, `strokeLinecap="round"`, `strokeLinejoin="round"`, `fill="none"`
+  - Geometry: minimal primitives (1–3 paths per icon); `PlayIcon` uses a hollow linear triangle rather than a heavy filled block; only `HeartFilledIcon` uses solid fill for active favorite state.
+- **Logo Exception**: The canonical PEP Words mark lives exclusively at `public/pep-words-logo.svg` and is rendered via `<LogoIcon />` (`<img>`), never inlined.
+
+---
+
+## 6. Editorial Copy Voice（克制文案规范）
+
+- **No feature-bargain strips** (never lead the Hero with "免登录 · 无广告").
+- **No cram-school promises** (no "学得快、记得住、吃透、秒生成、一键").
+- **No leaked internal/dev jargon** (no "纯代码", "SEO 静态词典索引", "Markdown 原文", "K12 × 日常高频重叠" in user-facing UI).
+- **Plain nouns + honest verbs**: state what is on the shelf and what you can do with it, then get out of the way.
+
+---
+
+## 7. Visual Illustration Families (Phrase Packs)
+
+Phrase packs are physical exhibits with distinct, non-diluted art directions:
+- **`look` & `take`**: Mochi / Xiaxue-inspired illustrated object-creature & motion SVG cards (`src/lib/mochi-engine.ts`). Every card has an independent silhouette—never reuse a generic egg body.
+- **`get`**: Blind-box humanoid art-toy figurine SVG cards (`src/lib/sumi-toy-engine.ts`). Matte soft-vinyl shading, translucent resin props, and diorama bases.

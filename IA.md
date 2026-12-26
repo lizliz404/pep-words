@@ -1,5 +1,7 @@
 # PEP Words — Information Architecture & Routing (IA.md)
 
+> Related docs: [`DESIGN.md`](./DESIGN.md) · [`USER_JOURNEY.md`](./USER_JOURNEY.md) · [`AGENTS.md`](./AGENTS.md)
+
 > Single Source of Truth for PEP Words' information architecture, navigation hierarchy, semantic History API router, and backward-compatibility contract. Aligned with shipped code in `src/lib/router.ts` and `src/App.tsx`.
 
 ## 1. Main Contradiction Solved (Before vs. After)
@@ -7,7 +9,7 @@
 | Dimension | Legacy Architecture (Before) | 100x Unified Architecture (Now) |
 |---|---|---|
 | **App Shell** | Split-brain (`main.tsx` branched `<App />` vs standalone `<ActionPairsLesson />`, causing full page reloads and duplicated headers) | Unified single-shell `<App />` with shared sticky editorial chrome & zero-reload client-side routing |
-| **Top Navigation** | 8 flat horizontal pills crowded on one row (`新版三上 | 新版三下 | 小学词汇 | 初中词汇 | 小学原文 | 初中原文 | 自建闪卡 | 短语小课堂`), overflowing on mobile | **5 primary pillars** (`首页` · `词库` · `短语课` · `原文` · `闪卡工坊`) + `⌘K` Global Instant Search + fixed Mobile Bottom TabBar |
+| **Top Navigation** | 8 flat horizontal pills crowded on one row (`新版三上 | 新版三下 | 小学词汇 | 初中词汇 | 小学原文 | 初中原文 | 自建闪卡 | 短语小课堂`), overflowing on mobile | **5 primary pillars** (`首页` · `词库` · `短语` · `原文` · `工坊`) + `⌘K` Global Instant Search + fixed Mobile Bottom TabBar |
 | **Landing Experience** | `/` immediately dumped users into `#/middle-school` (2,895-word list) with no hub or resume state | Editorial **Home / Learning Hub (`/`)** with instant global search, localStorage resume strip, live SVG phrase previews, and 4 graded vocab tracks |
 | **URL & Router** | Hybrid hash (`#/pep-3-1`, `#/docs/primary-school`, `#/custom`) + ad-hoc path (`/lesson-look`, `/phrases/get`) | Unified **Semantic History API Router** (`/`, `/vocab/:track`, `/phrases`, `/phrases/:pack`, `/reading/:stage`, `/studio`) with 100% legacy & hash compatibility |
 

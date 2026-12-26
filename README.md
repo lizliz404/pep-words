@@ -1,5 +1,7 @@
 # PEP Words
 
+> 架构与设计蓝图：[`DESIGN.md`](./DESIGN.md) · [`IA.md`](./IA.md) · [`USER_JOURNEY.md`](./USER_JOURNEY.md) · [`AGENTS.md`](./AGENTS.md)
+
 ![PEP Words screenshot](./public/pep-words-screenshot.png)
 
 <p align="center">

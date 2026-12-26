@@ -1,12 +1,9 @@
 import {
   ArrowRightIcon,
-  BookIcon,
   ClockIcon,
   FileTextIcon,
-  GraduationCapIcon,
   LayersIcon,
   SearchIcon,
-  SparklesIcon,
 } from "@/components/Icons";
 import MochiCardArt from "@/components/MochiCardArt";
 import { resolveAllPacks } from "@/data/phrase-packs/registry";
@@ -22,6 +19,7 @@ interface HomePageProps {
 }
 
 const VOCAB_TRACKS: Array<{
+  num: string;
   key: DatasetKey;
   titleZh: string;
   titleEn: string;
@@ -32,44 +30,48 @@ const VOCAB_TRACKS: Array<{
   descEn: string;
 }> = [
   {
+    num: "01",
     key: "pep-3-1",
     titleZh: "新版三上（2024）",
     titleEn: "PEP Grade 3A (2024)",
-    badgeZh: "按单元同步",
+    badgeZh: "按单元编排",
     badgeEn: "By Unit",
     count: "Unit 1–6",
-    descZh: "人教版 2024 秋季新教材，配单元核心句与朗读",
-    descEn: "2024 PEP 3A textbook with unit key sentences & audio",
+    descZh: "2024 新教材，按单元编排，附单元例句与朗读",
+    descEn: "2024 edition by unit, with audio and sentences",
   },
   {
+    num: "02",
     key: "pep-3-2",
     titleZh: "新版三下（2025）",
     titleEn: "PEP Grade 3B (2025)",
-    badgeZh: "按单元同步",
+    badgeZh: "按单元编排",
     badgeEn: "By Unit",
     count: "Unit 1–6",
-    descZh: "人教版 2025 春季新教材，听读、翻卡、测验一体化",
-    descEn: "2025 PEP 3B textbook with audio, flashcards & quiz",
+    descZh: "2025 新教材，按单元编排，附单元例句与朗读",
+    descEn: "2025 edition by unit, with audio and sentences",
   },
   {
+    num: "03",
     key: "primary-school",
     titleZh: "小学全册词库",
     titleEn: "Primary School (3–6)",
     badgeZh: "3–6 年级",
     badgeEn: "Grades 3–6",
     count: "1,331 词",
-    descZh: "人教版 PEP 小学完整核心词汇，A–Z 检索与生词本",
-    descEn: "Complete PEP primary vocabulary with A–Z filter & favorites",
+    descZh: "小学 3–6 年级完整词表，按字母检索与收藏",
+    descEn: "Complete Grades 3–6 wordlist with A–Z index",
   },
   {
+    num: "04",
     key: "middle-school",
     titleZh: "初中全册词库",
     titleEn: "Middle School (7–9)",
     badgeZh: "7–9 年级",
     badgeEn: "Grades 7–9",
     count: "2,895 词",
-    descZh: "初中课标高频词库，配音标、词性、释义与自测",
-    descEn: "Middle school core vocabulary with IPA, POS & quizzes",
+    descZh: "初中 7–9 年级课标词表，含音标、释义与自测",
+    descEn: "Grades 7–9 curriculum wordlist with IPA and quiz",
   },
 ];
 
@@ -78,25 +80,25 @@ const PACK_SHOWCASE_META: Record<
   { styleZh: string; styleEn: string; previewCardId: string; k12Zh: string; k12En: string }
 > = {
   look: {
-    styleZh: "拟态插画 · 12 独立器物剪影",
-    styleEn: "Illustrated · 12 bespoke silhouettes",
+    styleZh: "器物拟态插画 · 关于「看」",
+    styleEn: "Object-creature sketches · look",
     previewCardId: "look-at",
     k12Zh: "小学 7 · 初中 5",
     k12En: "Primary 7 · Middle 5",
   },
   take: {
-    styleZh: "动作微动画 · 12 高频拿取场景",
-    styleEn: "Motion SVG · 12 everyday actions",
+    styleZh: "日常动作插画 · 关于「拿与带」",
+    styleEn: "Everyday motion sketches · take",
     previewCardId: "take-off",
     k12Zh: "小学 5 · 初中 7",
     k12En: "Primary 5 · Middle 7",
   },
   get: {
-    styleZh: "盲盒人形潮玩手办 · 12 限定造型",
-    styleEn: "Blind-Box Art Toy · 12 figurines",
+    styleZh: "盲盒手办插画 · 关于「到达与变化」",
+    styleEn: "Art-toy figurine series · get",
     previewCardId: "get-up",
     k12Zh: "小学 4 · 初中 4 · 拓展 4",
-    k12En: "K12 + Daily Overlap",
+    k12En: "Primary 4 · Middle 4 · Daily 4",
   },
 };
 
@@ -114,58 +116,54 @@ export default function HomePage({ locale, onNavigate, onOpenSearch }: HomePageP
   );
 
   return (
-    <div className="space-y-10 pb-8 sm:space-y-12">
-      {/* 1. Editorial Hero & Instant Command Search */}
-      <section className="rounded-[2rem] border border-[#d6cbbb] bg-[#faf5ec]/92 p-6 shadow-[0_24px_60px_-46px_rgba(49,42,34,0.38)] sm:p-9">
-        <div className="mx-auto max-w-3xl">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d6cbbb] bg-[#f3eadc] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#526a7f]">
-              PEP Words
-            </span>
-            <span className="text-xs font-medium text-[#7a6d5e]">
-              {isZh ? "免登录 · 无广告 · 听读 / 翻卡 / 双面打印" : "No login · Ad-free · Audio, Flashcards & Print"}
-            </span>
-          </div>
-
-          <h1 className="mt-4 text-2xl font-semibold leading-tight tracking-tight text-[#241f1a] sm:text-4xl">
-            {isZh
-              ? "把课本单词和高频短语，学得快、记得住、随时能打出来"
-              : "Master PEP textbook words & high-frequency phrases with zero clutter"}
-          </h1>
-          <p className="mt-3 text-sm leading-7 text-[#665b50] sm:text-base">
-            {isZh
-              ? "覆盖人教版小学/初中 4,200+ 教材词库与视觉动效动词短语课。直接搜词听读，或选一条学习路径开始。"
-              : "4,200+ PEP primary & middle school words plus animated visual phrase lessons. Search instantly or pick a track below."}
+    <div className="space-y-16 pb-12 sm:space-y-24 sm:pb-16">
+      {/* 1. Open Editorial Hero — Directly on the Warm Paper Canvas (Zero Box-in-Box) */}
+      <section className="border-b border-[var(--rule)] pb-12 pt-6 sm:pb-16 sm:pt-12">
+        <div className="max-w-3xl">
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--accent-slate)]">
+            {isZh ? "PEP Words · 词表与短语册" : "PEP Words · Vocabulary & Phrases"}
           </p>
 
-          {/* Inline Instant Global Search Trigger */}
-          <div className="mt-6">
+          <h1 className="font-editorial mt-5 text-[2rem] font-semibold leading-[1.24] tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[3rem] sm:leading-[1.18]">
+            {isZh
+              ? "课本词表与日常短语，查词、听读、印成纸卡"
+              : "PEP wordlists and everyday phrases, for screen or paper."}
+          </h1>
+
+          <p className="mt-5 max-w-2xl text-[15px] leading-[1.85] text-[var(--ink-secondary)] sm:text-[17px]">
+            {isZh
+              ? "收录人教版小学与初中 4,200 余词，以及 look、take、get 等插画短语。直接搜词，或从下方开始。"
+              : "4,200+ primary and middle school words alongside illustrated verb phrases. Search below, or pick a shelf."}
+          </p>
+
+          {/* Minimalist Hairline Search Bar */}
+          <div className="mt-9 max-w-2xl">
             <button
               type="button"
               onClick={() => onOpenSearch("")}
-              className="group flex w-full items-center justify-between gap-3 rounded-2xl border border-[#cfc2af] bg-[#fffdf9] px-4 py-3.5 text-left shadow-[0_10px_28px_-22px_rgba(49,42,34,0.45)] transition hover:border-[#9c5d30]/60 hover:shadow-[0_14px_34px_-22px_rgba(49,42,34,0.52)] sm:px-5"
+              className="group flex w-full items-center justify-between gap-3 rounded-xl border border-[var(--rule-strong)] bg-[var(--paper-surface)] px-4 py-3.5 text-left transition-colors hover:border-[var(--accent-copper)] sm:px-5 sm:py-4"
             >
-              <span className="flex min-w-0 items-center gap-3 text-sm text-[#8a7d6d] group-hover:text-[#4e453b] sm:text-[15px]">
-                <SearchIcon className="h-5 w-5 shrink-0 text-[#526a7f]" />
+              <span className="flex min-w-0 items-center gap-3.5 text-sm text-[var(--ink-muted)] transition-colors group-hover:text-[var(--ink-primary)] sm:text-[15px]">
+                <SearchIcon className="h-[18px] w-[18px] shrink-0 text-[var(--accent-slate)]" />
                 <span className="truncate">
                   {isZh
-                    ? "全局搜词：输入英文、中文释义或短语（如 get over / library）…"
-                    : "Search any word, meaning, or phrase (e.g. get over, library)…"}
+                    ? "搜单词、中文释义或短语，如 get over、library…"
+                    : "Search a word, meaning, or phrase (e.g. get over, library)…"}
                 </span>
               </span>
-              <kbd className="hidden shrink-0 rounded-lg border border-[#dfd5c6] bg-[#f4ede1] px-2 py-1 font-sans text-[11px] font-semibold text-[#6c6258] sm:inline-block">
+              <kbd className="hidden shrink-0 rounded-md border border-[var(--rule)] bg-[var(--paper-canvas)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--ink-muted)] sm:inline-block">
                 ⌘K
               </kbd>
             </button>
 
-            <div className="mt-3 flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-xs text-[#8a7d6d]">{isZh ? "试试查：" : "Try:"}</span>
+            <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+              <span className="text-[var(--ink-muted)]">{isZh ? "试试查" : "Try"}</span>
               {QUICK_CHIPS.map((chip) => (
                 <button
                   key={chip}
                   type="button"
                   onClick={() => onOpenSearch(chip)}
-                  className="rounded-full border border-[#e0d6c7] bg-[#f4ede1]/80 px-2.5 py-1 text-xs font-medium text-[#52483e] transition hover:border-[#9c5d30]/50 hover:bg-[#fffdf9] hover:text-[#241f1a]"
+                  className="border-b border-transparent pb-0.5 text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent-copper)] hover:text-[var(--ink-primary)]"
                 >
                   {chip}
                 </button>
@@ -173,72 +171,72 @@ export default function HomePage({ locale, onNavigate, onOpenSearch }: HomePageP
             </div>
           </div>
 
-          {/* Resume Learning & Local Progress Strip */}
-          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-[#e4dacb] bg-[#f4ede1]/70 p-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#312a22] text-[#f8f2e7]">
-                <ClockIcon className="h-4.5 w-4.5" />
+          {/* Inline Hairline Resume Strip — No Nested Card */}
+          <div className="mt-10 flex flex-col gap-3 border-t border-[var(--rule)] pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 items-center gap-3">
+              <ClockIcon className="h-4 w-4 shrink-0 text-[var(--accent-copper)]" />
+              <span className="shrink-0 text-xs font-medium tracking-[0.06em] text-[var(--ink-muted)]">
+                {recent ? (isZh ? "上次读到" : "Continue") : isZh ? "从这里开始" : "Start here"}
               </span>
-              <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7a6d5e]">
-                  {recent ? (isZh ? "继续上次学习" : "Continue learning") : isZh ? "推荐起步" : "Quick start"}
-                </p>
-                <p className="truncate text-sm font-semibold text-[#241f1a]">
-                  {recent
-                    ? isZh
-                      ? recent.labelZh
-                      : recent.labelEn
-                    : isZh
-                      ? "高频动词短语课 · get（12 款盲盒手办动态卡）"
-                      : "Visual Phrase Lesson · get (12 Art-Toy Cards)"}
-                </p>
-              </div>
+              <span className="text-[var(--rule-strong)]">·</span>
+              <span className="truncate text-sm font-medium text-[var(--ink-primary)]">
+                {recent
+                  ? isZh
+                    ? recent.labelZh
+                    : recent.labelEn
+                  : isZh
+                    ? "短语册 · get（12 张潮玩插画卡）"
+                    : "Phrase book · get (12 cards)"}
+              </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
-              <span className="rounded-full bg-[#fbf7f0] px-2.5 py-1 text-xs font-medium text-[#5f564d]">
+            <div className="flex shrink-0 flex-wrap items-center gap-4 text-xs">
+              <span className="tabular-nums text-[var(--ink-muted)]">
                 {isZh ? `已收藏 ${stats.totalFavorites} 词` : `${stats.totalFavorites} saved`}
               </span>
               {stats.customDeckCount > 0 && (
-                <span className="rounded-full bg-[#fbf7f0] px-2.5 py-1 text-xs font-medium text-[#5f564d]">
+                <span className="tabular-nums text-[var(--ink-muted)]">
                   {isZh ? `自建 ${stats.customDeckCount} 组` : `${stats.customDeckCount} decks`}
                 </span>
               )}
               <button
                 type="button"
                 onClick={() => onNavigate(recent ? recent.path : "/phrases/get")}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#312a22] px-4 py-1.5 text-xs font-semibold text-[#f8f2e7] transition hover:bg-[#1e1914]"
+                className="group inline-flex items-center gap-1.5 font-medium text-[var(--ink-primary)] underline decoration-[var(--rule-strong)] underline-offset-4 transition-colors hover:text-[var(--accent-copper)] hover:decoration-[var(--accent-copper)]"
               >
-                <span>{recent ? (isZh ? "继续" : "Resume") : isZh ? "立即开始" : "Start"}</span>
-                <ArrowRightIcon className="h-3.5 w-3.5" />
+                <span>{recent ? (isZh ? "继续" : "Resume") : isZh ? "打开" : "Open"}</span>
+                <ArrowRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Pillar 1: High-Frequency Visual Phrase Lessons */}
-      <section aria-labelledby="home-phrases-heading" className="space-y-4">
+      {/* 2. Pillar 1: Illustrated Phrase Books (Physical Exhibit Gallery Frames) */}
+      <section aria-labelledby="home-phrases-heading" className="space-y-8">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#526a7f]">
-              {isZh ? "核心视觉课 · K12 × 日常高频重叠" : "Visual Phrase Lessons"}
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--accent-slate)]">
+              {isZh ? "插画短语册" : "Illustrated Phrases"}
             </p>
-            <h2 id="home-phrases-heading" className="mt-1 text-xl font-semibold text-[#241f1a] sm:text-2xl">
-              {isZh ? `高频动词短语课（${totalPhraseCards} 张动态卡）` : `High-Frequency Verb Phrases (${totalPhraseCards})`}
+            <h2
+              id="home-phrases-heading"
+              className="font-editorial mt-2 text-2xl font-semibold text-[var(--ink-primary)] sm:text-[2rem]"
+            >
+              {isZh ? `常用动词短语（${totalPhraseCards} 张）` : `Everyday Verb Phrases (${totalPhraseCards})`}
             </h2>
           </div>
           <button
             type="button"
             onClick={() => onNavigate("/phrases")}
-            className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-[#526a7f] transition hover:text-[#241f1a] sm:text-sm"
+            className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
           >
-            <span>{isZh ? "全部短语课" : "All packs"}</span>
-            <ArrowRightIcon className="h-4 w-4" />
+            <span>{isZh ? "全部短语" : "All packs"}</span>
+            <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-3">
           {packs.map((pack) => {
             const visibleCards = pack.cards.filter((c) => !c.hidden);
             const meta = PACK_SHOWCASE_META[pack.id];
@@ -249,42 +247,37 @@ export default function HomePage({ locale, onNavigate, onOpenSearch }: HomePageP
                 key={pack.id}
                 type="button"
                 onClick={() => onNavigate(`/phrases/${encodeURIComponent(pack.id)}`)}
-                className="group flex flex-col overflow-hidden rounded-[1.75rem] border border-[#d6cbbb] bg-[#fbf7f0] text-left shadow-[0_18px_46px_-36px_rgba(49,42,34,0.4)] transition duration-200 hover:-translate-y-1 hover:border-[#9c5d30]/55 hover:shadow-[0_26px_54px_-34px_rgba(49,42,34,0.5)]"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--rule)] bg-[var(--paper-surface)] text-left transition duration-300 hover:-translate-y-0.5 hover:border-[var(--rule-strong)]"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#e8dfd1] bg-[#f5efe5]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[var(--rule)] bg-[#f5efe5]">
                   {previewCard && (
                     <MochiCardArt
                       card={previewCard}
-                      className="h-full w-full transition duration-300 group-hover:scale-[1.03]"
+                      className="h-full w-full transition duration-500 ease-out group-hover:scale-[1.03]"
                     />
                   )}
-                  <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1 rounded-full bg-[#312a22]/88 px-2.5 py-1 text-[11px] font-semibold text-[#f8f2e7] backdrop-blur-xs">
-                    <SparklesIcon className="h-3 w-3" />
-                    {visibleCards.length} {isZh ? "张动态卡" : "cards"}
+                  <span className="tabular-nums absolute left-3.5 top-3.5 rounded-full border border-[var(--rule)] bg-[var(--paper-surface)]/90 px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink-primary)] backdrop-blur-xs">
+                    {visibleCards.length} {isZh ? "张" : "cards"}
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between p-5">
+                <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-lg font-semibold text-[#241f1a]">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <h3 className="font-editorial text-xl font-semibold text-[var(--ink-primary)]">
                         {isZh ? pack.tabZh : pack.tabEn}
                       </h3>
-                      <ArrowRightIcon className="h-4 w-4 text-[#8a7d6d] transition group-hover:translate-x-0.5 group-hover:text-[#241f1a]" />
+                      <ArrowRightIcon className="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--ink-primary)]" />
                     </div>
-                    <p className="mt-1 text-xs font-medium text-[#7a6d5e]">
+                    <p className="mt-2 text-[13px] leading-[1.7] text-[var(--ink-secondary)]">
                       {meta ? (isZh ? meta.styleZh : meta.styleEn) : isZh ? pack.subtitleZh : pack.subtitleEn}
                     </p>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap items-center gap-1.5">
-                    {meta && (
-                      <span className="rounded-full border border-[#dfd5c6] bg-[#f4ede1] px-2.5 py-0.5 text-[11px] font-medium text-[#5f564d]">
-                        {isZh ? meta.k12Zh : meta.k12En}
-                      </span>
-                    )}
-                    <span className="rounded-full border border-[#dfd5c6] bg-[#fbf7f0] px-2.5 py-0.5 text-[11px] font-medium text-[#6c6258]">
-                      {isZh ? "翻卡 · 分享 · 打印" : "Flip · Share · Print"}
+                  <div className="mt-5 flex items-center justify-between border-t border-[var(--rule)] pt-3.5 text-xs text-[var(--ink-muted)]">
+                    <span>{meta ? (isZh ? meta.k12Zh : meta.k12En) : ""}</span>
+                    <span className="font-medium text-[var(--ink-secondary)] transition-colors group-hover:text-[var(--accent-copper)]">
+                      {isZh ? "翻看词卡" : "Open"}
                     </span>
                   </div>
                 </div>
@@ -294,56 +287,58 @@ export default function HomePage({ locale, onNavigate, onOpenSearch }: HomePageP
         </div>
       </section>
 
-      {/* 3. Pillar 2: Textbook Synchronized Vocabulary */}
-      <section aria-labelledby="home-vocab-heading" className="space-y-4">
+      {/* 3. Pillar 2: PEP Graded Wordlists — Magazine Table-of-Contents Open Index (Zero Cards) */}
+      <section aria-labelledby="home-vocab-heading" className="space-y-8">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#526a7f]">
-              {isZh ? "教材同步词库 · 听读 / 翻卡 / 测验" : "Textbook Vocabulary"}
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--accent-slate)]">
+              {isZh ? "人教版教材" : "PEP Textbooks"}
             </p>
-            <h2 id="home-vocab-heading" className="mt-1 text-xl font-semibold text-[#241f1a] sm:text-2xl">
-              {isZh ? "人教版 PEP 分级词库" : "PEP Graded Word Lists"}
+            <h2
+              id="home-vocab-heading"
+              className="font-editorial mt-2 text-2xl font-semibold text-[var(--ink-primary)] sm:text-[2rem]"
+            >
+              {isZh ? "分级词表" : "Graded Wordlists"}
             </h2>
           </div>
           <button
             type="button"
             onClick={() => onNavigate("/vocab/pep-3-1")}
-            className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-[#526a7f] transition hover:text-[#241f1a] sm:text-sm"
+            className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
           >
             <span>{isZh ? "进入词库" : "Open vocab"}</span>
-            <ArrowRightIcon className="h-4 w-4" />
+            <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 border-t border-[var(--rule)] sm:grid-cols-2 lg:grid-cols-4">
           {VOCAB_TRACKS.map((track) => {
             const favCount = stats.favoritesByTrack[track.key] ?? 0;
-            const Icon = track.key === "middle-school" ? GraduationCapIcon : BookIcon;
             return (
               <button
                 key={track.key}
                 type="button"
                 onClick={() => onNavigate(`/vocab/${track.key}`)}
-                className="group flex flex-col justify-between rounded-[1.5rem] border border-[#d6cbbb] bg-[#fbf7f0]/95 p-5 text-left shadow-[0_14px_34px_-30px_rgba(49,42,34,0.38)] transition duration-200 hover:-translate-y-0.5 hover:border-[#9c5d30]/55 hover:bg-[#fffdf9]"
+                className="group flex flex-col justify-between border-b border-[var(--rule)] py-7 text-left transition-colors hover:bg-[var(--paper-surface)]/55 sm:px-5 lg:border-r lg:last:border-r-0 lg:first:pl-0 lg:last:pr-0"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#dfd5c6] bg-[#f4ede1] text-[#526a7f]">
-                      <Icon className="h-4.5 w-4.5" />
+                  <div className="flex items-baseline justify-between gap-2 text-xs">
+                    <span className="font-editorial tabular-nums text-sm italic text-[var(--accent-copper)]">
+                      {track.num}
                     </span>
-                    <span className="rounded-full bg-[#efe7da] px-2.5 py-0.5 text-[11px] font-semibold text-[#5f564d]">
+                    <span className="tabular-nums font-medium text-[var(--ink-muted)]">
                       {track.count}
                     </span>
                   </div>
-                  <h3 className="mt-3.5 text-base font-semibold text-[#241f1a]">
+                  <h3 className="font-editorial mt-3.5 text-lg font-semibold text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent-copper)]">
                     {isZh ? track.titleZh : track.titleEn}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-5 text-[#6c6258]">
+                  <p className="mt-2.5 text-pretty text-[13.5px] leading-[1.78] text-[var(--ink-secondary)]">
                     {isZh ? track.descZh : track.descEn}
                   </p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-[#ebe3d6] pt-3 text-xs font-medium text-[#7a6d5e]">
+                <div className="mt-6 flex items-center justify-between text-xs text-[var(--ink-muted)]">
                   <span>
                     {favCount > 0
                       ? isZh
@@ -353,7 +348,7 @@ export default function HomePage({ locale, onNavigate, onOpenSearch }: HomePageP
                         ? track.badgeZh
                         : track.badgeEn}
                   </span>
-                  <ArrowRightIcon className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:text-[#241f1a]" />
+                  <ArrowRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 group-hover:text-[var(--ink-primary)]" />
                 </div>
               </button>
             );
@@ -361,48 +356,57 @@ export default function HomePage({ locale, onNavigate, onOpenSearch }: HomePageP
         </div>
       </section>
 
-      {/* 4. Pillar 3: Reading Originals & Flashcard/Print Studio */}
-      <section aria-labelledby="home-tools-heading" className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      {/* 4. Pillar 3: Full Wordlist Reference & Custom Flashcard Studio — Open Editorial Index */}
+      <section
+        aria-label={isZh ? "原文与工坊" : "Reference and Studio"}
+        className="grid grid-cols-1 border-t border-[var(--rule)] md:grid-cols-2 md:divide-x md:divide-[var(--rule)]"
+      >
         <button
           type="button"
           onClick={() => onNavigate("/reading/primary-school")}
-          className="group flex items-start justify-between gap-4 rounded-[1.75rem] border border-[#d6cbbb] bg-[#fbf7f0]/95 p-6 text-left shadow-[0_14px_34px_-30px_rgba(49,42,34,0.35)] transition hover:-translate-y-0.5 hover:border-[#9c5d30]/55 hover:bg-[#fffdf9]"
+          className="group flex items-start justify-between gap-6 border-b border-[var(--rule)] py-9 text-left transition-colors hover:bg-[var(--paper-surface)]/45 md:border-b-0 md:pr-10"
         >
-          <div className="space-y-2">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#dfd5c6] bg-[#f4ede1] text-[#526a7f]">
-              <FileTextIcon className="h-5 w-5" />
-            </span>
-            <h3 id="home-tools-heading" className="text-lg font-semibold text-[#241f1a]">
-              {isZh ? "教材词表原文速查" : "Original Wordlist Documents"}
+          <div className="space-y-3">
+            <div className="flex items-center gap-2.5 text-[var(--accent-slate)]">
+              <FileTextIcon className="h-[18px] w-[18px]" />
+              <span className="text-[11px] font-medium uppercase tracking-[0.2em]">
+                {isZh ? "原文速查" : "Reference"}
+              </span>
+            </div>
+            <h3 className="font-editorial text-xl font-semibold text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent-copper)]">
+              {isZh ? "完整词表原文" : "Full Wordlist Reference"}
             </h3>
-            <p className="text-xs leading-6 text-[#6c6258] sm:text-sm">
+            <p className="max-w-md text-sm leading-[1.82] text-[var(--ink-secondary)]">
               {isZh
-                ? "小学 3–6 年级与初中 A–Z 原始完整词表，一屏通读、对照打印、适合家长与老师核对。"
-                : "Full primary (3–6) & middle school (A–Z) Markdown wordlists for quick lookup and reference."}
+                ? "小学 3–6 年级与初中 A–Z 完整词表，适合一屏通读与核对。"
+                : "Grades 3–6 and middle school A–Z wordlists in one clean sheet."}
             </p>
           </div>
-          <ArrowRightIcon className="mt-1 h-5 w-5 shrink-0 text-[#8a7d6d] transition group-hover:translate-x-0.5 group-hover:text-[#241f1a]" />
+          <ArrowRightIcon className="mt-1 h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-1 group-hover:text-[var(--ink-primary)]" />
         </button>
 
         <button
           type="button"
           onClick={() => onNavigate("/studio")}
-          className="group flex items-start justify-between gap-4 rounded-[1.75rem] border border-[#d6cbbb] bg-[#fbf7f0]/95 p-6 text-left shadow-[0_14px_34px_-30px_rgba(49,42,34,0.35)] transition hover:-translate-y-0.5 hover:border-[#9c5d30]/55 hover:bg-[#fffdf9]"
+          className="group flex items-start justify-between gap-6 py-9 text-left transition-colors hover:bg-[var(--paper-surface)]/45 md:pl-10"
         >
-          <div className="space-y-2">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#dfd5c6] bg-[#f4ede1] text-[#526a7f]">
-              <LayersIcon className="h-5 w-5" />
-            </span>
-            <h3 className="text-lg font-semibold text-[#241f1a]">
-              {isZh ? "自建闪卡与 A4 双面打印工坊" : "Flashcard & A4 Duplex Print Studio"}
+          <div className="space-y-3">
+            <div className="flex items-center gap-2.5 text-[var(--accent-slate)]">
+              <LayersIcon className="h-[18px] w-[18px]" />
+              <span className="text-[11px] font-medium uppercase tracking-[0.2em]">
+                {isZh ? "闪卡工坊" : "Studio"}
+              </span>
+            </div>
+            <h3 className="font-editorial text-xl font-semibold text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent-copper)]">
+              {isZh ? "自建闪卡与打印" : "Custom Cards & Print"}
             </h3>
-            <p className="text-xs leading-6 text-[#6c6258] sm:text-sm">
+            <p className="max-w-md text-sm leading-[1.82] text-[var(--ink-secondary)]">
               {isZh
-                ? "粘贴 Quizlet / 听写清单秒生成发音闪卡，支持免登录 URL 一键分享给孩子或班级、直接排版 A4 双面打印。"
-                : "Paste any word list or Quizlet set to build audio flashcards, share via URL, and print A4 duplex cards."}
+                ? "粘贴词表或 Quizlet 清单，整理成发音闪卡、分享链接与 A4 双面打印稿。"
+                : "Paste any word list or Quizlet export to study, share by link, or print A4 duplex cards."}
             </p>
           </div>
-          <ArrowRightIcon className="mt-1 h-5 w-5 shrink-0 text-[#8a7d6d] transition group-hover:translate-x-0.5 group-hover:text-[#241f1a]" />
+          <ArrowRightIcon className="mt-1 h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-1 group-hover:text-[var(--ink-primary)]" />
         </button>
       </section>
     </div>

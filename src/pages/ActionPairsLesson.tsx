@@ -5,8 +5,11 @@ import {
   GridIcon,
   LayersIcon,
   LogoIcon,
+  EyeIcon,
   PlusIcon,
   PrinterIcon,
+  VolumeIcon,
+  WrenchIcon,
 } from "@/components/Icons";
 import { NewPackModal, PhraseCardModal } from "@/components/PhrasePackEditorModal";
 import PrintableFlashcards from "@/components/PrintableFlashcards";
@@ -42,9 +45,6 @@ import {
 } from "@/lib/phrase-packs/overlay-store";
 import { secondaryButtonClass, speakerButtonClass } from "@/pages/VocabularyLearner";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import HeroiconsEye from "~icons/heroicons/eye";
-import HeroiconsSpeakerWave from "~icons/heroicons/speaker-wave";
-import HeroiconsWrenchScrewdriver from "~icons/heroicons/wrench-screwdriver";
 
 type LessonMode = "grid" | "cards";
 
@@ -467,7 +467,7 @@ export default function ActionPairsLesson({
                   );
                 })}
                 <a href="/lesson-look" className={activeNavClass}>
-                  <HeroiconsEye className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  <EyeIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   <span>{isZh ? "短语小课堂" : "Phrases"}</span>
                 </a>
               </div>
@@ -611,7 +611,7 @@ export default function ActionPairsLesson({
                   : "border-[#d6cbbb] bg-[#f8f2e7]/92 text-[#312a22] hover:bg-[#f3eadc]"
               }`}
             >
-              <HeroiconsWrenchScrewdriver className="h-4 w-4" />
+              <WrenchIcon className="h-4 w-4" />
               <span>{manageMode ? (isZh ? "完成编辑" : "Done") : isZh ? "管理" : "Edit"}</span>
             </button>
           </div>
@@ -792,7 +792,7 @@ export default function ActionPairsLesson({
                   className={speakerButtonClass}
                   aria-label={isZh ? `朗读 ${activeCard.word}` : `Pronounce ${activeCard.word}`}
                 >
-                  <HeroiconsSpeakerWave className="h-5 w-5" />
+                  <VolumeIcon className="h-5 w-5" />
                 </button>
                 <span className="text-sm font-medium tabular-nums text-[#6c6258]">
                   {cardIndex + 1} / {studyCards.length}
@@ -902,7 +902,7 @@ export default function ActionPairsLesson({
                             className={`${speakerButtonClass} shrink-0`}
                             aria-label={`朗读 ${card.word}`}
                           >
-                            <HeroiconsSpeakerWave className="h-5 w-5" />
+                            <VolumeIcon className="h-5 w-5" />
                           </button>
                         </div>
 
@@ -987,7 +987,7 @@ export default function ActionPairsLesson({
                   className={`${speakerButtonClass} shrink-0 self-start sm:self-center`}
                   aria-label={`朗读 ${noteInfo.card.word}`}
                 >
-                  <HeroiconsSpeakerWave className="h-5 w-5" />
+                  <VolumeIcon className="h-5 w-5" />
                 </button>
               </aside>
             ) : null}

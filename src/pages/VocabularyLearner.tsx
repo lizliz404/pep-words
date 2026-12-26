@@ -489,7 +489,7 @@ export default function VocabularyLearner({
                       {currentCard.word}
                     </h2>
                     {currentCard.phonetic && (
-                      <p className="mt-6 font-mono text-lg text-[#8a7f72]">
+                      <p className="mt-6 font-ipa text-lg text-[var(--ink-muted)]">
                         {currentCard.phonetic}
                       </p>
                     )}
@@ -678,24 +678,24 @@ export default function VocabularyLearner({
             </div>
           )}
 
-          {/* 列表视图 */}
-          <div className="grid gap-4">
+          {/* 列表视图 — 词典式发丝线索引 */}
+          <div className="divide-y divide-[var(--rule)] border-t border-[var(--rule)]">
             {filteredWords.map((word, index) => {
               const isFavorite = favorites.isFavorite(word.id);
 
               return (
                 <article
                   key={word.id}
-                  className="group flex flex-col gap-5 rounded-[1.75rem] border border-[#d6cbbb] bg-[#f8f2e7] p-6 transition-all hover:border-[#b8a893] hover:shadow-sm sm:flex-row sm:items-start sm:justify-between"
+                  className="group flex flex-col gap-4 py-6 transition-colors hover:bg-[var(--paper-surface)]/45 sm:flex-row sm:items-start sm:justify-between sm:px-3"
                   style={{ contentVisibility: "auto" }}
                 >
                   <div className="min-w-0 flex-1 space-y-3">
                     <div className="flex items-baseline gap-3">
-                      <h2 className="text-2xl font-semibold text-[#241f1a]">
+                      <h2 className="font-editorial text-2xl font-semibold text-[var(--ink-primary)]">
                         {word.word}
                       </h2>
                       {word.phonetic && (
-                        <span className="font-mono text-sm text-[#6c6258]">
+                        <span className="font-ipa text-sm text-[var(--ink-muted)]">
                           {word.phonetic}
                         </span>
                       )}

@@ -82,9 +82,9 @@ const PRIMARY_NAV: Array<{
 }> = [
   { section: "home", path: "/", zh: "首页", en: "Home", mobileZh: "首页", mobileEn: "Home", icon: HomeIcon },
   { section: "vocab", path: "/vocab/pep-3-1", zh: "词库", en: "Vocab", mobileZh: "词库", mobileEn: "Vocab", icon: BookIcon },
-  { section: "phrases", path: "/phrases", zh: "短语课", en: "Phrases", mobileZh: "短语", mobileEn: "Phrases", icon: SparklesIcon },
+  { section: "phrases", path: "/phrases", zh: "短语", en: "Phrases", mobileZh: "短语", mobileEn: "Phrases", icon: SparklesIcon },
   { section: "reading", path: "/reading/primary-school", zh: "原文", en: "Reading", mobileZh: "原文", mobileEn: "Read", icon: FileTextIcon },
-  { section: "studio", path: "/studio", zh: "闪卡工坊", en: "Studio", mobileZh: "工坊", mobileEn: "Studio", icon: LayersIcon },
+  { section: "studio", path: "/studio", zh: "工坊", en: "Studio", mobileZh: "工坊", mobileEn: "Studio", icon: LayersIcon },
 ];
 
 function RouteStatus({
@@ -99,7 +99,7 @@ function RouteStatus({
   onAction?: () => void;
 }) {
   return (
-    <section className="rounded-[2rem] border border-[#d6cbbb] bg-[#f8f2e7]/92 p-8 shadow-[0_24px_56px_-44px_rgba(49,42,34,0.42)] sm:p-10">
+    <section className="border-y border-[var(--rule)] py-12 sm:py-16">
       <div className="max-w-2xl space-y-3">
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#526a7f]">
           PEP Words
@@ -197,7 +197,7 @@ export default function App() {
   // Update document title
   useEffect(() => {
     if (route.section === "home") {
-      document.title = isZh ? "PEP Words · 人教版中小学英语词汇与短语课" : "PEP Words · English Vocabulary & Phrase Studio";
+      document.title = isZh ? "PEP Words · 人教版英语词表与短语册" : "PEP Words · English Vocabulary & Phrase Studio";
     } else if (route.section === "vocab") {
       const title = dictionary.datasets[route.track]?.learnerTitle ?? route.track;
       document.title = `${title} · PEP Words`;
@@ -301,7 +301,7 @@ export default function App() {
   return (
     <div className="min-h-screen pb-20 md:pb-0">
       {/* Minimalist Sticky Editorial Header */}
-      <header className="sticky top-0 z-30 border-b border-[#dfd5c6]/90 bg-[#f6efe4]/88 backdrop-blur-md print:hidden">
+      <header className="sticky top-0 z-30 border-b border-[var(--rule)] bg-[#f4efe6]/90 backdrop-blur-md print:hidden">
         <div className="container flex h-16 items-center justify-between gap-3">
           {/* Brand */}
           <button
@@ -309,11 +309,11 @@ export default function App() {
             onClick={() => navigate("/")}
             className="flex shrink-0 items-center gap-2.5 text-left"
           >
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#d6cbbb] bg-[#fbf7f0] text-[#526a7f] shadow-xs">
+            <span className="inline-flex h-8 w-8 items-center justify-center text-[var(--accent-slate)]">
               <LogoIcon className="h-5 w-5" />
             </span>
             <div className="leading-none">
-              <span className="block text-[15px] font-semibold tracking-tight text-[#241f1a]">
+              <span className="font-editorial block text-[17px] font-semibold tracking-tight text-[var(--ink-primary)]">
                 PEP Words
               </span>
               <span className="hidden text-[10px] font-medium tracking-[0.14em] text-[#7a6d5e] sm:block">
@@ -335,8 +335,8 @@ export default function App() {
                   aria-current={isActive ? "page" : undefined}
                   className={
                     isActive
-                      ? "inline-flex items-center gap-1.5 rounded-full bg-[#312a22] px-4 py-2 text-sm font-semibold text-[#f8f2e7] shadow-xs transition"
-                      : "inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium text-[#5f564d] transition hover:bg-[#ebe2d3] hover:text-[#241f1a]"
+                      ? "inline-flex items-center gap-1.5 border-b-[1.5px] border-[var(--ink-primary)] px-3 py-2 text-sm font-medium text-[var(--ink-primary)] transition"
+                      : "inline-flex items-center gap-1.5 border-b-[1.5px] border-transparent px-3 py-2 text-sm font-normal text-[var(--ink-secondary)] transition hover:text-[var(--ink-primary)]"
                   }
                 >
                   <Icon className="h-4 w-4" />
@@ -388,7 +388,7 @@ export default function App() {
       </header>
 
       {/* Main Content Stage */}
-      <main className="container py-6 sm:py-8">
+      <main className="container py-8 sm:py-10">
         {route.section === "home" && (
           <HomePage locale={locale} onNavigate={navigate} onOpenSearch={openSearch} />
         )}
@@ -540,7 +540,7 @@ export default function App() {
           <span>PEP Words · {isZh ? "免登录、无广告的轻量英语词汇学习工具" : "Lightweight ad-free English learning studio"}</span>
           <div className="flex items-center gap-4">
             <a href="/seo/" className="transition hover:text-[#241f1a]">
-              {isZh ? "SEO 静态词典索引" : "SEO Index"}
+              {isZh ? "词表索引" : "SEO Index"}
             </a>
             <a href="https://lizliz.xyz/" className="transition hover:text-[#241f1a]">
               lizliz.xyz

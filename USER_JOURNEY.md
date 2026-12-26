@@ -1,5 +1,7 @@
 # PEP Words — User Journeys (USER_JOURNEY.md)
 
+> Related docs: [`DESIGN.md`](./DESIGN.md) · [`IA.md`](./IA.md) · [`AGENTS.md`](./AGENTS.md)
+
 > Single Source of Truth for the core learning, lookup, and printing user journeys across students, parents, and teachers.
 
 ## 1. Core Design Principle

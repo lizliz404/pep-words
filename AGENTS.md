@@ -6,6 +6,12 @@ Project-specific guardrails for PEP Words. Follow global instructions too; this 
 
 Keep PEP Words stable, boring, fast, and easy to maintain. Prefer small fixes over rewrites. The desired end state is a mature app that only needs small content, copy, and styling tweaks later.
 
+## Canonical root blueprints
+
+- Design system, typography, de-cardification & icon rules: `DESIGN.md`
+- Information architecture & routing: `IA.md`
+- Primary user journeys: `USER_JOURNEY.md`
+
 ## Asset and brand rules
 
 - The canonical PEP Words logo asset is `public/pep-words-logo.svg`.
