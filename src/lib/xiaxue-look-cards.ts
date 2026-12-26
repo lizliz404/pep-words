@@ -35,15 +35,15 @@ function buildLookAt(p: string): string {
         shadowPath: "M 250 124 L 314 124 L 314 148 L 250 148 Z",
         stroke: "#8F5414",
       })}
-      <circle class="xx-pulse" cx="256" cy="90" r="3.5" fill="#F294C8" />
-      <circle class="xx-pulse" cx="308" cy="138" r="3" fill="#8CD4F4" />
+      <circle class="xx-sparkle" cx="256" cy="90" r="4" fill="#F294C8" />
+      <circle class="xx-sparkle-b" cx="308" cy="138" r="3.6" fill="#8CD4F4" />
     </g>
 
-    <!-- Subtle dotted focus beam from binocular lenses to star -->
-    <path d="M 206 116 L 246 116" fill="none" stroke="#E5A238" stroke-width="3.6" stroke-dasharray="5 7" stroke-linecap="round" opacity="0.82" />
+    <!-- Animated dotted focus beam streaming from binocular lenses to star -->
+    <path class="xx-dash-flow" d="M 204 116 L 250 116" fill="none" stroke="#E5A238" stroke-width="4.2" stroke-dasharray="6 6" stroke-linecap="round" opacity="0.92" />
 
-    <!-- Protagonist: 3/4 Brass Binocular-Lens Owl (upgraded hit OC!) -->
-    <g class="xx-breathe">
+    <!-- Protagonist: 3/4 Brass Binocular-Lens Owl leaning eagerly toward the star -->
+    <g class="xx-lean-right" style="transform-box:view-box;transform-origin:136px 226px">
       <!-- Far mustard wing tucked behind -->
       ${paintedForm({
         prefix: p, strokeWidth: 4.8,
@@ -84,7 +84,8 @@ function buildLookAt(p: string): string {
         strokeLight: "#767EA8", stroke: "#24273D",
       })}
 
-      <!-- Near scalloped mustard wing-cape -->
+      <!-- Near scalloped mustard wing-cape fluttering slightly -->
+      <g class="xx-wing-flap" style="transform-box:view-box;transform-origin:86px 136px">
       ${paintedForm({
         prefix: p, strokeWidth: 5.2,
         d: "M 66 128 C 48 148, 46 182, 62 192 C 72 198, 82 186, 86 192 C 94 198, 102 184, 102 170 C 102 154, 90 132, 82 126 Z",
@@ -96,6 +97,7 @@ function buildLookAt(p: string): string {
         extraInside: jellyBlob(68, 146, 5.5, 10, "#FCE994", 18, 0.86, p),
         strokeLight: "#A66F1D", stroke: "#693E0D",
       })}
+      </g>
 
       <!-- Asymmetric ear tufts -->
       <g filter="url(#${p}-crayon)">
@@ -112,8 +114,10 @@ function buildLookAt(p: string): string {
         <ellipse cx="176" cy="112" rx="16" ry="18" fill="#4BA8AC" stroke="#2D5A62" stroke-width="4" />
       </g>
       <g filter="url(#${p}-crayon-fine)">
-        <rect x="112" y="105" width="14" height="11" rx="3" fill="#253E54" opacity="0.9" />
-        <rect x="172" y="105" width="13" height="11" rx="3" fill="#253E54" opacity="0.9" />
+        <g class="xx-eye-scan-lr">
+          <rect x="112" y="105" width="14" height="11" rx="3" fill="#253E54" opacity="0.9" />
+          <rect x="172" y="105" width="13" height="11" rx="3" fill="#253E54" opacity="0.9" />
+        </g>
         ${jellyBlob(124, 102, 5.5, 3.6, "#E8F9FF", -25, 0.92, p)}
         ${jellyBlob(182, 102, 5, 3.2, "#E8F9FF", -25, 0.92, p)}
         ${jellyBlob(108, 122, 4, 2.4, "#F5B8EE", 15, 0.85, p)}
@@ -135,41 +139,21 @@ function buildLookFor(p: string): string {
     ${groundShadow(116, 236, 54, 10, "#CBBBA2")}
     ${groundShadow(262, 236, 48, 9, "#CBBBA2")}
 
-    <!-- Soft Warm Spotlight Cone cast down onto the floor -->
-    <g class="xx-lens">
-      <path d="M 206 138 L 318 228 Q 262 246 196 226 L 178 156 Z" fill="#FCE694" opacity="0.46" filter="url(#${p}-gouache)" />
-      <ellipse cx="258" cy="228" rx="56" ry="12" fill="#FBE282" opacity="0.58" />
-    </g>
-
     <!-- Tiny gleaming Golden Star-Key discovered in the light pool -->
     <g class="xx-pulse" filter="url(#${p}-crayon-fine)">
       <circle cx="242" cy="226" r="10.5" fill="#F6C844" stroke="#8C5414" stroke-width="4" />
       <circle cx="242" cy="226" r="4" fill="#FBE282" stroke="#8C5414" stroke-width="2.8" />
       <path d="M 253 226 L 284 226 M 272 226 L 272 234 M 280 226 L 280 232" stroke="#8C5414" stroke-width="7.4" stroke-linecap="round" />
       <path d="M 253 226 L 284 226 M 272 226 L 272 234 M 280 226 L 280 232" stroke="#F6C844" stroke-width="3" stroke-linecap="round" />
-      <path d="M 278 194 L 280.5 201 L 287.5 203.5 L 280.5 206 L 278 213 L 275.5 206 L 268.5 203.5 L 275.5 201 Z" fill="#F7CA44" stroke="#9A5E14" stroke-width="2" />
+      <path class="xx-sparkle" d="M 278 194 L 280.5 201 L 287.5 203.5 L 280.5 206 L 278 213 L 275.5 206 L 268.5 203.5 L 275.5 201 Z" fill="#F7CA44" stroke="#9A5E14" stroke-width="2" />
     </g>
 
-    <!-- Protagonist: Gooseneck Vintage Lamp-Bird -->
-    <!-- Heavy Enamel Dome Base (zero feet!) -->
-    ${paintedForm({
-      prefix: p, strokeWidth: 5.4,
-      d: "M 64 226 C 64 198, 86 184, 116 184 C 146 184, 168 198, 168 226 C 168 234, 64 234, 64 226 Z",
-      base: "#DE6854",
-      lightColor: "#F28B76",
-      lightPath: "M 60 180 L 172 180 L 172 208 Q 116 216 60 206 Z",
-      shadowColor: "#B24234",
-      shadowPath: "M 58 216 Q 116 226 172 214 L 172 240 L 58 240 Z",
-      extraInside: `
-        <!-- Cute brass power button on base -->
-        <circle cx="140" cy="212" r="7" fill="#F2C24B" stroke="#7A4814" stroke-width="3.2" />
-        ${jellyBlob(94, 198, 11, 5.5, "#F6B4EC", -18, 0.85, p)}
-      `,
-      strokeLight: "#A63E34", stroke: "#6E231D",
-    })}
+    <!-- Flexible S-Curved Brass Gooseneck + Lamp Head + Spotlight Cone sweeping together! -->
+    <g class="xx-lamp-sweep" style="transform-box:view-box;transform-origin:114px 186px">
+      <!-- Soft Warm Spotlight Cone cast down onto the floor -->
+      <path d="M 206 138 L 318 228 Q 262 246 196 226 L 178 156 Z" fill="#FCE694" opacity="0.52" filter="url(#${p}-gouache)" />
+      <ellipse cx="258" cy="228" rx="56" ry="12" fill="#FBE282" opacity="0.62" />
 
-    <!-- Flexible S-Curved Brass Gooseneck + Flared Lamp-Bird Head -->
-    <g class="xx-lens">
       <g filter="url(#${p}-crayon)">
         <path d="M 114 186 C 102 124, 118 66, 164 66 C 192 66, 204 82, 206 102" fill="none" stroke="#6E4416" stroke-width="17" stroke-linecap="round" />
         <path d="M 114 186 C 102 124, 118 66, 164 66 C 192 66, 204 82, 206 102" fill="none" stroke="#E8B44C" stroke-width="7.5" stroke-linecap="round" />
@@ -192,13 +176,32 @@ function buildLookFor(p: string): string {
       <!-- Glowing warm bulb peeking out underside -->
       <ellipse cx="206" cy="154" rx="20" ry="10" fill="#FFF4B8" stroke="#A66E1E" stroke-width="3.8" transform="rotate(-8 206 154)" filter="url(#${p}-crayon-fine)" />
 
-      <!-- Curious pill eyes right on the lamp shade! -->
+      <!-- Curious pill eyes scanning left-right right on the lamp shade! -->
       <g filter="url(#${p}-crayon-fine)">
-        <ellipse cx="192" cy="126" rx="4.8" ry="7.4" fill="#4A1A18" transform="rotate(14 192 126)" />
-        <ellipse cx="216" cy="122" rx="4.8" ry="7.4" fill="#4A1A18" transform="rotate(14 216 122)" />
+        <g class="xx-eye-scan-lr">
+          <ellipse cx="192" cy="126" rx="4.8" ry="7.4" fill="#4A1A18" transform="rotate(14 192 126)" />
+          <ellipse cx="216" cy="122" rx="4.8" ry="7.4" fill="#4A1A18" transform="rotate(14 216 122)" />
+        </g>
         <ellipse cx="182" cy="136" rx="6" ry="3.4" fill="#F9B49E" opacity="0.72" />
       </g>
     </g>
+
+    <!-- Heavy Enamel Dome Base anchored cleanly on top of the neck hinge -->
+    ${paintedForm({
+      prefix: p, strokeWidth: 5.4,
+      d: "M 64 226 C 64 198, 86 184, 116 184 C 146 184, 168 198, 168 226 C 168 234, 64 234, 64 226 Z",
+      base: "#DE6854",
+      lightColor: "#F28B76",
+      lightPath: "M 60 180 L 172 180 L 172 208 Q 116 216 60 206 Z",
+      shadowColor: "#B24234",
+      shadowPath: "M 58 216 Q 116 226 172 214 L 172 240 L 58 240 Z",
+      extraInside: `
+        <!-- Cute brass power button on base -->
+        <circle cx="140" cy="212" r="7" fill="#F2C24B" stroke="#7A4814" stroke-width="3.2" />
+        ${jellyBlob(94, 198, 11, 5.5, "#F6B4EC", -18, 0.85, p)}
+      `,
+      strokeLight: "#A63E34", stroke: "#6E231D",
+    })}
   </svg>`;
 }
 
@@ -249,38 +252,46 @@ function buildLookUpDict(p: string): string {
         shadowPath: "M 176 196 Q 242 178 306 176 L 306 218 L 176 218 Z",
         extraInside: `
           <path d="M 204 140 L 274 132" stroke="#D2C2AC" stroke-width="4.2" stroke-linecap="round" filter="url(#${p}-crayon-fine)" />
-          <rect class="xx-pulse" x="198" y="148" width="80" height="15" rx="6" fill="#FAE062" transform="rotate(-6 238 155)" filter="url(#${p}-crayon-fine)" />
+          <g transform="rotate(-6 238 155)">
+            <rect class="xx-highlight-sweep" x="198" y="148" width="80" height="15" rx="6" fill="#FAE062" filter="url(#${p}-crayon-fine)" />
+          </g>
           <path d="M 204 157 L 272 150" stroke="#8C5618" stroke-width="4" stroke-linecap="round" filter="url(#${p}-crayon-fine)" />
           <path d="M 204 174 L 258 168" stroke="#D2C2AC" stroke-width="4.2" stroke-linecap="round" filter="url(#${p}-crayon-fine)" />
         `,
         strokeLight: "#A68664", stroke: "#735438",
       })}
 
-      <!-- Adorable Creature Eyes & Brass Glasses popping right out of the top spine! -->
-      <g filter="url(#${p}-crayon)">
-        <circle cx="152" cy="88" r="24" fill="#FAF4E6" stroke="#7A4C1E" stroke-width="5.2" />
-        <circle cx="208" cy="88" r="24" fill="#FAF4E6" stroke="#7A4C1E" stroke-width="5.2" />
-        <!-- Brass eyeglass rim bridge -->
-        <line x1="172" y1="88" x2="188" y2="88" stroke="#C98A28" stroke-width="5.4" />
-        <circle cx="152" cy="88" r="21" fill="none" stroke="#E8B23C" stroke-width="4.4" />
-        <circle cx="208" cy="88" r="21" fill="none" stroke="#E8B23C" stroke-width="4.4" />
-      </g>
-      <g filter="url(#${p}-crayon-fine)">
-        <!-- Pupils looking down-right at the highlighted entry -->
-        <ellipse cx="158" cy="94" rx="6.2" ry="7.4" fill="#3B2A22" />
-        <ellipse cx="214" cy="94" rx="6.2" ry="7.4" fill="#3B2A22" />
-        ${jellyBlob(144, 79, 5.5, 3.2, "#D9F2FF", -25, 0.92, p)}
-        ${jellyBlob(200, 79, 5.5, 3.2, "#D9F2FF", -25, 0.92, p)}
-        <ellipse cx="132" cy="108" rx="6.5" ry="3.4" fill="#F4A296" opacity="0.65" />
-        <ellipse cx="228" cy="108" rx="6.5" ry="3.4" fill="#F4A296" opacity="0.65" />
+      <!-- Adorable Creature Eyes & Brass Glasses bobbing and scanning down the dictionary! -->
+      <g class="xx-bob" style="transform-box:view-box;transform-origin:180px 110px">
+        <g filter="url(#${p}-crayon)">
+          <circle cx="152" cy="88" r="24" fill="#FAF4E6" stroke="#7A4C1E" stroke-width="5.2" />
+          <circle cx="208" cy="88" r="24" fill="#FAF4E6" stroke="#7A4C1E" stroke-width="5.2" />
+          <!-- Brass eyeglass rim bridge -->
+          <line x1="172" y1="88" x2="188" y2="88" stroke="#C98A28" stroke-width="5.4" />
+          <circle cx="152" cy="88" r="21" fill="none" stroke="#E8B23C" stroke-width="4.4" />
+          <circle cx="208" cy="88" r="21" fill="none" stroke="#E8B23C" stroke-width="4.4" />
+        </g>
+        <g filter="url(#${p}-crayon-fine)">
+          <!-- Pupils actively scanning left-right across the highlighted entry -->
+          <g class="xx-eye-scan-lr">
+            <ellipse cx="156" cy="94" rx="6.2" ry="7.4" fill="#3B2A22" />
+            <ellipse cx="212" cy="94" rx="6.2" ry="7.4" fill="#3B2A22" />
+          </g>
+          ${jellyBlob(144, 79, 5.5, 3.2, "#D9F2FF", -25, 0.92, p)}
+          ${jellyBlob(200, 79, 5.5, 3.2, "#D9F2FF", -25, 0.92, p)}
+          <ellipse cx="132" cy="108" rx="6.5" ry="3.4" fill="#F4A296" opacity="0.65" />
+          <ellipse cx="228" cy="108" rx="6.5" ry="3.4" fill="#F4A296" opacity="0.65" />
+        </g>
       </g>
 
-      <!-- Playful Satin Red Bookmark Ribbon Tongue peeking out the bottom spine! -->
+      <!-- Playful Satin Red Bookmark Ribbon Tongue wagging out the bottom spine! -->
+      <g class="xx-sway" style="transform-box:view-box;transform-origin:180px 206px">
       ${paintedForm({
         prefix: p, strokeWidth: 4.2, fine: true,
         d: "M 171 206 L 171 244 L 180 236 L 189 244 L 189 206 Z",
         base: "#E35262", stroke: "#7A1E2C",
       })}
+      </g>
     </g>
   </svg>`;
 }
@@ -296,8 +307,9 @@ function buildLookUpSky(p: string): string {
     ${groundShadow(164, 236, 70, 11, "#C6BAAA")}
 
     <!-- Floating Steam-Cloud Balloon drifting high above -->
-    <g class="xx-float">
-      <path d="M 192 98 C 190 86, 206 82, 204 70" fill="none" stroke="#C8BCB0" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="4 6" filter="url(#${p}-crayon-fine)" opacity="0.72" />
+    <g class="xx-cloud-drift">
+      <path class="xx-dash-flow-rev" d="M 192 98 C 190 86, 206 82, 204 70" fill="none" stroke="#B8AC9E" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="5 5" filter="url(#${p}-crayon-fine)" opacity="0.82" />
+      <g class="xx-float">
       ${paintedForm({
         prefix: p, strokeWidth: 4.6,
         d: "M 206 58 C 202 42, 220 32, 234 40 C 244 26, 272 30, 276 48 C 290 50, 290 68, 274 72 L 218 72 C 204 72, 200 62, 206 58 Z",
@@ -307,7 +319,8 @@ function buildLookUpSky(p: string): string {
         extraInside: jellyBlob(246, 44, 10, 4.5, "#FCE0F2", -8, 0.78, p),
         strokeLight: "#A6BCD6", stroke: "#7690B2",
       })}
-      <path class="xx-pulse" d="M 294 28 L 296.5 34 L 302.5 36.5 L 296.5 39 L 294 45 L 291.5 39 L 285.5 36.5 L 291.5 34 Z" fill="#F6C844" stroke="#9A5E14" stroke-width="1.8" filter="url(#${p}-crayon-fine)" />
+      <path class="xx-sparkle" d="M 294 28 L 296.5 34 L 302.5 36.5 L 296.5 39 L 294 45 L 291.5 39 L 285.5 36.5 L 291.5 34 Z" fill="#F6C844" stroke="#9A5E14" stroke-width="1.8" filter="url(#${p}-crayon-fine)" />
+      </g>
     </g>
 
     <!-- Glazed Celadon Teacup (sleek ceramic ring base — ZERO feet!) -->
@@ -350,8 +363,8 @@ function buildLookUpSky(p: string): string {
       <!-- Warm amber tea inside rim -->
       <ellipse cx="162" cy="140" rx="73" ry="13.5" fill="#D98B32" stroke="#8C521A" stroke-width="4.2" filter="url(#${p}-crayon-fine)" />
 
-      <!-- Fluffy Cream Duck tilting head happily UPWARD toward the floating steam-cloud! -->
-      <g class="xx-head-up">
+      <!-- Fluffy Cream Duck tilting head unmistakably UPWARD toward the floating steam-cloud! -->
+      <g class="xx-head-up" style="transform-box:view-box;transform-origin:158px 134px">
         ${paintedForm({
           prefix: p, strokeWidth: 5.4,
           d: "M 104 138 C 96 122, 104 102, 122 96 C 122 72, 138 56, 162 56 C 186 56, 200 74, 200 96 C 218 102, 224 122, 214 138 C 196 148, 122 148, 104 138 Z",
@@ -400,17 +413,23 @@ function buildLookAfter(p: string): string {
     <ellipse cx="288" cy="238" rx="34" ry="7.5" fill="#B8D7E8" opacity="0.65" filter="url(#${p}-crayon-fine)" />
     ${groundShadow(168, 236, 78, 9, "#B6C6B2")}
 
-    <!-- Gentle falling raindrops -->
-    <g class="xx-rain" stroke="#8EB6D4" stroke-width="3.2" stroke-linecap="round" opacity="0.62" filter="url(#${p}-crayon-fine)">
-      <line x1="44" y1="42" x2="38" y2="58" />
-      <line x1="68" y1="108" x2="62" y2="124" />
-      <line x1="308" y1="46" x2="302" y2="62" />
-      <line x1="330" y1="110" x2="324" y2="126" />
-      <line x1="314" y1="172" x2="308" y2="188" />
+    <!-- Continuous falling raindrop streaks (staggered dual layers) -->
+    <g class="xx-rain" stroke="#76A8CC" stroke-width="3.6" stroke-linecap="round" filter="url(#${p}-crayon-fine)">
+      <line x1="44" y1="36" x2="36" y2="56" />
+      <line x1="68" y1="108" x2="60" y2="128" />
+      <line x1="308" y1="42" x2="300" y2="62" />
+      <line x1="330" y1="110" x2="322" y2="130" />
+      <line x1="314" y1="172" x2="306" y2="192" />
+    </g>
+    <g class="xx-rain-b" stroke="#96C2DF" stroke-width="3.2" stroke-linecap="round" filter="url(#${p}-crayon-fine)">
+      <line x1="88" y1="28" x2="80" y2="48" />
+      <line x1="36" y1="154" x2="28" y2="174" />
+      <line x1="284" y1="68" x2="276" y2="88" />
+      <line x1="340" y1="164" x2="332" y2="184" />
     </g>
 
-    <!-- Living Dotted-Umbrella Creature leaning warmly to shelter the little sprout -->
-    <g class="xx-sway">
+    <!-- Living Dotted-Umbrella Creature swaying warmly to shelter the little sprout -->
+    <g class="xx-sway" style="transform-box:view-box;transform-origin:146px 218px">
       <!-- Curved wooden J-hook stem -->
       <path d="M 156 120 L 146 218 C 144 234, 120 234, 122 216" fill="none" stroke="#8C5616" stroke-width="11" stroke-linecap="round" filter="url(#${p}-crayon)" />
       <path d="M 156 120 L 146 218 C 144 234, 120 234, 122 216" fill="none" stroke="#E5B03B" stroke-width="4.6" stroke-linecap="round" />
@@ -477,8 +496,8 @@ function buildLookAfter(p: string): string {
         <line x1="225" y1="158" x2="230" y2="158" stroke="#6E4A14" stroke-width="3.2" stroke-linecap="round" />
         <ellipse cx="219" cy="164" rx="4.4" ry="3.2" fill="#E88F36" stroke="#8C4B16" stroke-width="2.4" />
       </g>
-      <!-- Tiny warm floating heart -->
-      <path class="xx-pulse" d="M 184 150 C 184 144, 177 143, 175 148 C 173 143, 166 144, 166 150 C 166 156, 175 162, 175 162 C 175 162, 184 156, 184 150 Z" fill="#EC6E7C" stroke="#963448" stroke-width="2.6" filter="url(#${p}-crayon-fine)" />
+      <!-- Tiny warm floating heart rising upward -->
+      <path class="xx-heart-rise" d="M 184 150 C 184 144, 177 143, 175 148 C 173 143, 166 144, 166 150 C 166 156, 175 162, 175 162 C 175 162, 184 156, 184 150 Z" fill="#EC6E7C" stroke="#963448" stroke-width="2.6" filter="url(#${p}-crayon-fine)" />
     </g>
   </svg>`;
 }
@@ -494,8 +513,9 @@ function buildLookLike(p: string): string {
     ${groundShadow(106, 236, 48, 9, "#D2C0AE")}
     ${groundShadow(254, 236, 48, 9, "#D2C0AE")}
 
-    <!-- Floating Soft Jelly "≈" Bubble -->
-    <g class="xx-pulse">
+    <!-- Floating Soft Jelly "≈" Bubble bobbing & glowing -->
+    <g class="xx-float">
+      <g class="xx-pulse">
       ${paintedForm({
         prefix: p, strokeWidth: 4.4, fine: true,
         d: "M 152 64 C 152 46, 164 38, 180 38 C 196 38, 208 46, 208 64 C 208 82, 196 90, 180 90 C 164 90, 152 82, 152 64 Z",
@@ -507,10 +527,11 @@ function buildLookLike(p: string): string {
         <path d="M 164 58 Q 172 52 180 58 T 196 58" fill="none" stroke="#6E3E12" stroke-width="4.4" stroke-linecap="round" />
         <path d="M 164 71 Q 172 65 180 71 T 196 71" fill="none" stroke="#6E3E12" stroke-width="4.4" stroke-linecap="round" />
       </g>
+      </g>
     </g>
 
-    <!-- LEFT: Strawberry Milk Bunny Carton -->
-    <g class="xx-breathe">
+    <!-- LEFT: Strawberry Milk Bunny Carton leaning in mirror sync -->
+    <g class="xx-tilt-twin-a" style="transform-box:view-box;transform-origin:106px 232px">
       <!-- Bunny ears on gable top -->
       <g filter="url(#${p}-crayon)">
         <path d="M 86 96 C 78 66, 94 56, 102 74 L 106 94 Z" fill="#F4A8BC" stroke="#8C3652" stroke-width="4.8" stroke-linejoin="round" />
@@ -533,16 +554,18 @@ function buildLookLike(p: string): string {
         strokeLight: "#A64B6C", stroke: "#6E2842",
       })}
       <g filter="url(#${p}-crayon-fine)">
-        <ellipse cx="86" cy="148" rx="4.5" ry="6.2" fill="#6E2842" />
-        <ellipse cx="114" cy="148" rx="4.5" ry="6.2" fill="#6E2842" />
+        <g class="xx-eye-blink">
+          <ellipse cx="86" cy="148" rx="4.5" ry="6.2" fill="#6E2842" />
+          <ellipse cx="114" cy="148" rx="4.5" ry="6.2" fill="#6E2842" />
+        </g>
         <ellipse cx="75" cy="158" rx="5.5" ry="3.2" fill="#F492A8" opacity="0.72" />
         <ellipse cx="124" cy="158" rx="5.5" ry="3.2" fill="#F492A8" opacity="0.72" />
         <path d="M 95 157 Q 100 163 105 157" fill="none" stroke="#6E2842" stroke-width="3.2" stroke-linecap="round" />
       </g>
     </g>
 
-    <!-- RIGHT: Cocoa Milk Bear Carton (twin silhouette!) -->
-    <g class="xx-breathe">
+    <!-- RIGHT: Cocoa Milk Bear Carton leaning in mirror sync! -->
+    <g class="xx-tilt-twin-b" style="transform-box:view-box;transform-origin:254px 232px">
       <g filter="url(#${p}-crayon)">
         <circle cx="232" cy="86" r="14" fill="#D89A60" stroke="#6E3E1C" stroke-width="4.8" />
         <circle cx="278" cy="86" r="14" fill="#D89A60" stroke="#6E3E1C" stroke-width="4.8" />
@@ -563,8 +586,10 @@ function buildLookLike(p: string): string {
         strokeLight: "#965A2B", stroke: "#5E3416",
       })}
       <g filter="url(#${p}-crayon-fine)">
-        <ellipse cx="236" cy="148" rx="4.5" ry="6.2" fill="#5E3416" />
-        <ellipse cx="264" cy="148" rx="4.5" ry="6.2" fill="#5E3416" />
+        <g class="xx-eye-blink">
+          <ellipse cx="236" cy="148" rx="4.5" ry="6.2" fill="#5E3416" />
+          <ellipse cx="264" cy="148" rx="4.5" ry="6.2" fill="#5E3416" />
+        </g>
         <ellipse cx="225" cy="158" rx="5.5" ry="3.2" fill="#F29E86" opacity="0.72" />
         <ellipse cx="274" cy="158" rx="5.5" ry="3.2" fill="#F29E86" opacity="0.72" />
         <path d="M 245 157 Q 250 163 255 157" fill="none" stroke="#5E3416" stroke-width="3.2" stroke-linecap="round" />
@@ -581,13 +606,13 @@ function buildLookLike(p: string): string {
 function buildLookOut(p: string): string {
   return `${SVG_OPEN}
     ${sceneStage(p, "#FDF6EE", "#EFE1CE", 228)}
-    ${groundShadow(180, 240, 62, 9, "#D0BA9E")}
+    <ellipse class="xx-shadow-hop" cx="180" cy="240" rx="62" ry="9" fill="#D0BA9E" opacity="0.42" />
 
-    <!-- Crisp comic alarm arcs around jumping cone -->
-    <g stroke="#DE5A38" stroke-width="4" stroke-linecap="round" opacity="0.82" filter="url(#${p}-crayon-fine)">
-      <path d="M 88 86 L 104 94 M 76 112 L 96 114 M 272 86 L 256 94 M 284 112 L 264 114" />
+    <!-- Crisp comic alarm arcs shaking wildly around jumping cone -->
+    <g class="xx-alarm-shake" stroke="#DE5A38" stroke-width="4.4" stroke-linecap="round" filter="url(#${p}-crayon-fine)">
+      <path d="M 86 84 L 104 94 M 72 112 L 96 114 M 274 84 L 256 94 M 288 112 L 264 114" />
       <!-- Tiny spring lines under hovering base -->
-      <path d="M 134 232 L 138 222 M 226 232 L 222 222" stroke="#C8945C" stroke-width="3.4" />
+      <path d="M 134 232 L 138 222 M 226 232 L 222 222" stroke="#C8945C" stroke-width="3.6" />
     </g>
 
     <!-- Startled Jumping Traffic-Cone Creature -->
@@ -625,9 +650,11 @@ function buildLookOut(p: string): string {
       <!-- Wide-eyed startled face right on the reflective band! -->
       <g filter="url(#${p}-crayon-fine)">
         <circle cx="162" cy="112" r="11" fill="#FFFFFF" stroke="#5A2410" stroke-width="4" />
-        <circle cx="164" cy="112" r="4.2" fill="#3B1A0E" />
         <circle cx="198" cy="112" r="11" fill="#FFFFFF" stroke="#5A2410" stroke-width="4" />
-        <circle cx="200" cy="112" r="4.2" fill="#3B1A0E" />
+        <g class="xx-eye-scan-lr">
+          <circle cx="163" cy="112" r="4.2" fill="#3B1A0E" />
+          <circle cx="199" cy="112" r="4.2" fill="#3B1A0E" />
+        </g>
         <!-- Surprised open O-mouth -->
         <ellipse cx="180" cy="138" rx="9" ry="10.5" fill="#7A2418" stroke="#4A140E" stroke-width="3.4" />
         <ellipse cx="180" cy="142" rx="4.5" ry="3.5" fill="#E8646C" />
@@ -646,10 +673,10 @@ function buildLookThrough(p: string): string {
     ${sceneStage(p, "#F5F7FC", "#E4E8F4", 228)}
     ${groundShadow(180, 236, 98, 11, "#B8BED4")}
 
-    <!-- Fanning Pastel Swatch Cards in Back (Mint, Butter, Coral) -->
-    <g class="xx-page">
-      <!-- Coral-pink 3rd swatch card fanning furthest right -->
-      <g transform="rotate(35 152 212)">
+    <!-- Fanning Pastel Swatch Cards in Back (staggered fanning around brass rivet!) -->
+    <!-- Coral-pink 3rd swatch card fanning furthest right -->
+    <g class="xx-page-fan-1" style="transform-box:view-box;transform-origin:114px 210px">
+      <g transform="rotate(32 152 212)">
         ${paintedForm({
           prefix: p, strokeWidth: 4.6,
           d: "M 126 76 C 126 66, 134 60, 144 60 L 234 60 C 244 60, 250 66, 250 76 L 250 208 C 250 218, 242 224, 232 224 L 142 224 C 132 224, 126 218, 126 208 Z",
@@ -657,8 +684,10 @@ function buildLookThrough(p: string): string {
           strokeLight: "#A64662", stroke: "#6E243C",
         })}
       </g>
-      <!-- Butter yellow swatch card fanning right -->
-      <g transform="rotate(24 148 212)">
+    </g>
+    <!-- Butter yellow swatch card fanning right -->
+    <g class="xx-page-fan-2" style="transform-box:view-box;transform-origin:114px 210px">
+      <g transform="rotate(22 148 212)">
         ${paintedForm({
           prefix: p, strokeWidth: 4.8,
           d: "M 122 72 C 122 62, 130 56, 140 56 L 234 56 C 244 56, 250 62, 250 72 L 250 210 C 250 220, 242 226, 232 226 L 138 226 C 128 226, 122 220, 122 210 Z",
@@ -667,8 +696,10 @@ function buildLookThrough(p: string): string {
           strokeLight: "#A6761A", stroke: "#6E4810",
         })}
       </g>
-      <!-- Mint green swatch card fanning mid-right -->
-      <g transform="rotate(12 144 214)">
+    </g>
+    <!-- Mint green swatch card fanning mid-right -->
+    <g class="xx-page-fan-3" style="transform-box:view-box;transform-origin:114px 210px">
+      <g transform="rotate(11 144 214)">
         ${paintedForm({
           prefix: p, strokeWidth: 4.8,
           d: "M 114 70 C 114 60, 122 54, 132 54 L 226 54 C 236 54, 242 60, 242 70 L 242 212 C 242 222, 234 228, 224 228 L 130 228 C 120 228, 114 222, 114 212 Z",
@@ -705,16 +736,18 @@ function buildLookThrough(p: string): string {
 
       <!-- Quick-scanning curious eyes looking up-right at the fanning tabs! -->
       <g filter="url(#${p}-crayon-fine)">
-        <ellipse cx="150" cy="114" rx="5.4" ry="7.4" fill="#2A3256" />
-        <ellipse cx="192" cy="114" rx="5.4" ry="7.4" fill="#2A3256" />
+        <g class="xx-eye-scan-lr">
+          <ellipse cx="150" cy="114" rx="5.4" ry="7.4" fill="#2A3256" />
+          <ellipse cx="192" cy="114" rx="5.4" ry="7.4" fill="#2A3256" />
+        </g>
         <ellipse cx="128" cy="128" rx="6.5" ry="3.6" fill="#F4A8BC" opacity="0.72" />
         <ellipse cx="196" cy="128" rx="6.5" ry="3.6" fill="#F4A8BC" opacity="0.72" />
         <path d="M 156 128 Q 163 134 170 128" fill="none" stroke="#2A3256" stroke-width="3.4" stroke-linecap="round" />
       </g>
     </g>
 
-    <!-- Dotted flipping motion arc -->
-    <path d="M 224 44 Q 268 48 286 84" fill="none" stroke="#E59E3A" stroke-width="3.4" stroke-dasharray="5 6" stroke-linecap="round" opacity="0.8" />
+    <!-- Animated dotted flipping motion arc -->
+    <path class="xx-dash-flow" d="M 224 44 Q 268 48 286 84" fill="none" stroke="#E59E3A" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round" opacity="0.92" />
   </svg>`;
 }
 
@@ -729,8 +762,13 @@ function buildLookUpTo(p: string): string {
     ${groundShadow(100, 236, 30, 7, "#C8BACF")}
     ${groundShadow(246, 236, 58, 10, "#C8BACF")}
 
-    <!-- Warm Golden Lantern Halo around Lighthouse Top -->
-    <circle cx="246" cy="74" r="54" fill="#FCEAA4" opacity="0.56" filter="url(#${p}-gouache)" />
+    <!-- Warm Golden Lantern Halo + Sweeping Beacon Beam + Expanding Pulse Rings -->
+    <g class="xx-beacon-beam" style="transform-box:view-box;transform-origin:246px 72px">
+      <path d="M 246 72 L 58 26 L 86 118 Z" fill="#FCE994" opacity="0.46" filter="url(#${p}-gouache)" />
+    </g>
+    <circle cx="246" cy="72" r="46" fill="#FCEAA4" opacity="0.56" filter="url(#${p}-gouache)" />
+    <circle class="xx-beacon-pulse" cx="246" cy="72" r="44" fill="none" stroke="#F8CE48" stroke-width="4.2" opacity="0.75" />
+    <circle class="xx-beacon-pulse-b" cx="246" cy="72" r="44" fill="none" stroke="#F5B432" stroke-width="3.2" opacity="0.6" />
 
     <!-- TALL COASTAL LIGHTHOUSE MENTOR -->
     <g class="xx-breathe">
@@ -775,8 +813,9 @@ function buildLookUpTo(p: string): string {
       })}
     </g>
 
-    <!-- TINY STAR-EYED SPROUT IN A BRASS THIMBLE CUP gazing way up! -->
+    <!-- TINY STAR-EYED SPROUT IN A BRASS THIMBLE CUP bobbing & gazing way up! -->
     <g class="xx-bob">
+      <g class="xx-head-up" style="transform-box:view-box;transform-origin:100px 212px">
       <!-- Miniature Brass Thimble Pot -->
       ${paintedForm({
         prefix: p, strokeWidth: 4.4, fine: true,
@@ -797,14 +836,15 @@ function buildLookUpTo(p: string): string {
 
       <!-- Gleaming Golden Star-Eyes looking way up at the lighthouse! -->
       <g filter="url(#${p}-crayon-fine)">
-        <path class="xx-pulse" d="M 94 180 L 96 184.5 L 101 185.2 L 97.5 188.5 L 98.2 193 L 94 190.5 L 89.8 193 L 90.5 188.5 L 87 185.2 L 92 184.5 Z" fill="#F8CA38" stroke="#8C5210" stroke-width="1.8" />
-        <path class="xx-pulse" d="M 110 180 L 112 184.5 L 117 185.2 L 113.5 188.5 L 114.2 193 L 110 190.5 L 105.8 193 L 106.5 188.5 L 103 185.2 L 108 184.5 Z" fill="#F8CA38" stroke="#8C5210" stroke-width="1.8" />
+        <path class="xx-sparkle" d="M 94 180 L 96 184.5 L 101 185.2 L 97.5 188.5 L 98.2 193 L 94 190.5 L 89.8 193 L 90.5 188.5 L 87 185.2 L 92 184.5 Z" fill="#F8CA38" stroke="#8C5210" stroke-width="1.8" />
+        <path class="xx-sparkle-b" d="M 110 180 L 112 184.5 L 117 185.2 L 113.5 188.5 L 114.2 193 L 110 190.5 L 105.8 193 L 106.5 188.5 L 103 185.2 L 108 184.5 Z" fill="#F8CA38" stroke="#8C5210" stroke-width="1.8" />
+      </g>
       </g>
     </g>
 
-    <!-- Upward admiration arc + floating star -->
-    <path d="M 128 168 Q 162 128 198 96" fill="none" stroke="#E5A238" stroke-width="3.2" stroke-dasharray="5 7" stroke-linecap="round" opacity="0.74" />
-    <path class="xx-pulse" d="M 152 104 L 154.5 110 L 160.5 112.5 L 154.5 115 L 152 121 L 149.5 115 L 143.5 112.5 L 149.5 110 Z" fill="#F7C948" stroke="#9A6216" stroke-width="2" filter="url(#${p}-crayon-fine)" />
+    <!-- Upward admiration arc + floating star streaming toward the beacon -->
+    <path class="xx-dash-flow-rev" d="M 128 168 Q 162 128 198 96" fill="none" stroke="#E5A238" stroke-width="3.8" stroke-dasharray="6 6" stroke-linecap="round" opacity="0.9" />
+    <path class="xx-sparkle" d="M 152 104 L 154.5 110 L 160.5 112.5 L 154.5 115 L 152 121 L 149.5 115 L 143.5 112.5 L 149.5 110 Z" fill="#F7C948" stroke="#9A6216" stroke-width="2" filter="url(#${p}-crayon-fine)" />
   </svg>`;
 }
 
@@ -831,13 +871,13 @@ function buildLookOver(p: string): string {
           <!-- Soft mint top header strip -->
           <path d="M 204 50 L 316 50 L 316 80 L 204 80 Z" fill="#88C8B4" />
           <g filter="url(#${p}-crayon-fine)">
-            <path d="M 224 106 L 231 114 L 244 98" fill="none" stroke="#3F9A4E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="xx-check-pop-1" d="M 224 106 L 231 114 L 244 98" fill="none" stroke="#3F9A4E" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
             <line x1="254" y1="108" x2="294" y2="108" stroke="#C8D2C6" stroke-width="4.6" stroke-linecap="round" />
 
-            <path d="M 224 144 L 231 152 L 244 136" fill="none" stroke="#3F9A4E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="xx-check-pop-2" d="M 224 144 L 231 152 L 244 136" fill="none" stroke="#3F9A4E" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
             <line x1="254" y1="146" x2="294" y2="146" stroke="#C8D2C6" stroke-width="4.6" stroke-linecap="round" />
 
-            <path class="xx-pulse" d="M 224 182 L 231 190 L 244 174" fill="none" stroke="#3F9A4E" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="xx-check-pop-3" d="M 224 182 L 231 190 L 244 174" fill="none" stroke="#3F9A4E" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" />
             <line x1="254" y1="184" x2="294" y2="184" stroke="#C8D2C6" stroke-width="4.6" stroke-linecap="round" />
           </g>
         `,
@@ -845,8 +885,8 @@ function buildLookOver(p: string): string {
       })}
     </g>
 
-    <!-- Protagonist: Antique Brass Monocle-Loupe Creature on a curved brass stand -->
-    <g class="xx-breathe">
+    <!-- Protagonist: Antique Brass Monocle-Loupe sweeping down to inspect each checklist item! -->
+    <g class="xx-magnifier-sweep">
       <!-- Sculptural curved brass scroll stand (zero feet!) -->
       <g filter="url(#${p}-crayon)">
         <path d="M 124 188 L 124 222 M 86 226 Q 124 216 162 226" fill="none" stroke="#6E4414" stroke-width="12" stroke-linecap="round" />
@@ -878,10 +918,12 @@ function buildLookOver(p: string): string {
         strokeLight: "#9E6418", stroke: "#663B0E",
       })}
 
-      <!-- Attentive focused eyes inside the glass looking right at the checklist! -->
+      <!-- Attentive focused eyes scanning up-down inside the glass! -->
       <g filter="url(#${p}-crayon-fine)">
-        <ellipse cx="116" cy="136" rx="5.2" ry="7.6" fill="#2A4A44" />
-        <ellipse cx="144" cy="136" rx="5.2" ry="7.6" fill="#2A4A44" />
+        <g class="xx-eye-scan-ud">
+          <ellipse cx="116" cy="136" rx="5.2" ry="7.6" fill="#2A4A44" />
+          <ellipse cx="144" cy="136" rx="5.2" ry="7.6" fill="#2A4A44" />
+        </g>
         <ellipse cx="104" cy="148" rx="6" ry="3.4" fill="#F29E92" opacity="0.68" />
         <path d="M 126 150 Q 132 155 138 150" fill="none" stroke="#2A4A44" stroke-width="3.4" stroke-linecap="round" />
       </g>
@@ -900,16 +942,16 @@ function buildLookForwardTo(p: string): string {
     ${groundShadow(180, 238, 66, 11, "#B4C2B2")}
 
     <!-- Sparkles of joyful anticipation around the popped-up flag & star letter -->
-    <g class="xx-pulse" filter="url(#${p}-crayon-fine)">
-      <path d="M 74 68 L 77 75 L 84 78 L 77 81 L 74 88 L 71 81 L 64 78 L 71 75 Z" fill="#F6C844" stroke="#9B6318" stroke-width="2" />
-      <path d="M 284 82 L 286.5 88 L 292.5 90.5 L 286.5 93 L 284 99 L 281.5 93 L 275.5 90.5 L 281.5 88 Z" fill="#F48EB2" stroke="#9A325C" stroke-width="2" />
-      <circle cx="272" cy="134" r="4.2" fill="#98D6F4" />
+    <g filter="url(#${p}-crayon-fine)">
+      <path class="xx-sparkle" d="M 74 68 L 77 75 L 84 78 L 77 81 L 74 88 L 71 81 L 64 78 L 71 75 Z" fill="#F6C844" stroke="#9B6318" stroke-width="2" />
+      <path class="xx-sparkle-b" d="M 284 82 L 286.5 88 L 292.5 90.5 L 286.5 93 L 284 99 L 281.5 93 L 275.5 90.5 L 281.5 88 Z" fill="#F48EB2" stroke="#9A325C" stroke-width="2" />
+      <circle class="xx-pulse" cx="272" cy="134" r="4.5" fill="#98D6F4" />
     </g>
 
-    <!-- Protagonist: Vintage Green Mailbox Bear (upgraded hit OC!) -->
-    <g class="xx-breathe">
-      <!-- Popped-up Red Mailbox Flag waving joyfully! -->
-      <g class="xx-flag" filter="url(#${p}-crayon)">
+    <!-- Protagonist: Vintage Green Mailbox Bear bouncing eagerly! -->
+    <g class="xx-bob">
+      <!-- Popped-up Red Mailbox Flag waving joyfully on its exact hinge! -->
+      <g class="xx-flag" style="transform-box:view-box;transform-origin:118px 144px" filter="url(#${p}-crayon)">
         <path d="M 118 144 L 90 138 L 90 104" fill="none" stroke="#7A2434" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round" />
         <path d="M 118 144 L 90 138 L 90 104" fill="none" stroke="#E35664" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
         <rect x="88" y="98" width="24" height="17" rx="3" fill="#E35664" stroke="#7A2434" stroke-width="4.4" transform="rotate(-6 100 106)" />
@@ -963,18 +1005,22 @@ function buildLookForwardTo(p: string): string {
         <path d="M 240 148 C 258 154, 260 176, 246 182 C 238 185, 232 176, 232 168" fill="#467C53" stroke="#22402A" stroke-width="5.2" stroke-linecap="round" />
       </g>
 
-      <!-- Eager sparkling face + Star-sealed Envelope in mail-slot mouth -->
+      <!-- Eager sparkling face + Star-sealed Envelope popping excitedly out of mouth -->
       <g filter="url(#${p}-crayon-fine)">
-        <ellipse cx="162" cy="90" rx="5.2" ry="7.4" fill="#23422C" />
-        <ellipse cx="208" cy="90" rx="5.2" ry="7.4" fill="#23422C" />
+        <g class="xx-eye-blink">
+          <ellipse cx="162" cy="90" rx="5.2" ry="7.4" fill="#23422C" />
+          <ellipse cx="208" cy="90" rx="5.2" ry="7.4" fill="#23422C" />
+        </g>
         <ellipse cx="147" cy="100" rx="7" ry="4" fill="#F09E8C" opacity="0.72" />
         <ellipse cx="222" cy="100" rx="6.5" ry="3.8" fill="#F09E8C" opacity="0.72" />
         <rect x="152" y="126" width="66" height="14" rx="6" fill="#203A28" stroke="#16291C" stroke-width="3" />
+        <g class="xx-letter-peek">
         <g transform="rotate(-8 186 138)">
           <rect x="162" y="130" width="48" height="29" rx="4" fill="#FFF9EC" stroke="#8C4838" stroke-width="4.2" />
           <path d="M 164 132 L 186 148 L 208 132" fill="none" stroke="#8C4838" stroke-width="3.6" stroke-linejoin="round" />
           <!-- Golden star wax seal -->
           <path d="M 186 139 L 188 144 L 193.5 144.8 L 189.5 148.5 L 190.5 154 L 186 151.2 L 181.5 154 L 182.5 148.5 L 178.5 144.8 L 184 144 Z" fill="#F5C238" stroke="#8C5412" stroke-width="1.8" />
+        </g>
         </g>
       </g>
     </g>
@@ -1014,8 +1060,8 @@ function buildHaveALook(p: string): string {
       <g filter="url(#${p}-crayon)">
         <path d="M 102 82 C 96 62, 114 54, 126 68 L 130 82 Z" fill="#6BB6A6" stroke="#2D5E56" stroke-width="4.8" stroke-linejoin="round" />
         <path d="M 230 82 L 234 68 C 246 54, 264 62, 258 82 Z" fill="#6BB6A6" stroke="#2D5E56" stroke-width="4.8" stroke-linejoin="round" />
-        <!-- Coral shutter button -->
-        <rect x="146" y="66" width="28" height="16" rx="6" fill="#E26268" stroke="#7A262E" stroke-width="4.4" />
+        <!-- Coral shutter button depressing right before flash! -->
+        <rect class="xx-shutter-press" x="146" y="66" width="28" height="16" rx="6" fill="#E26268" stroke="#7A262E" stroke-width="4.4" />
       </g>
 
       <!-- Chunky 3/4 Boxy Retro Camera Body -->
@@ -1046,6 +1092,8 @@ function buildHaveALook(p: string): string {
         <circle cx="176" cy="138" r="28" fill="#6BC2C4" stroke="#2A5862" stroke-width="4.4" />
         <circle cx="176" cy="138" r="14" fill="#253A4E" />
       </g>
+      <!-- Camera flash starburst synced with shutter press -->
+      <circle class="xx-shutter-flash" cx="176" cy="138" r="36" fill="#FFFBE0" pointer-events="none" />
       <g filter="url(#${p}-crayon-fine)">
         ${jellyBlob(188, 124, 9, 5.5, "#FFFFFF", -30, 0.94, p)}
         ${jellyBlob(164, 152, 5.5, 3.2, "#F6B8F2", -20, 0.86, p)}
@@ -1057,7 +1105,7 @@ function buildHaveALook(p: string): string {
 
     </g>
     <!-- Shutter twinkle sparkle -->
-    <path class="xx-pulse" d="M 294 54 L 296.5 71 L 303.5 73.5 L 296.5 76 L 294 83 L 291.5 76 L 284.5 73.5 L 291.5 71 Z" fill="#F7C948" stroke="#9A6216" stroke-width="2" filter="url(#${p}-crayon-fine)" />
+    <path class="xx-sparkle" d="M 294 54 L 296.5 71 L 303.5 73.5 L 296.5 76 L 294 83 L 291.5 76 L 284.5 73.5 L 291.5 71 Z" fill="#F7C948" stroke="#9A6216" stroke-width="2" filter="url(#${p}-crayon-fine)" />
   </svg>`;
 }
 

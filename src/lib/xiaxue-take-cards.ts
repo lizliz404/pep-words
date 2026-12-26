@@ -21,19 +21,19 @@ function buildTakeOffPlane(p: string): string {
   return `${SVG_OPEN}
     ${sceneStage(p, "#F0F8FC", "#E0EEF5", 232)}
 
-    <!-- Fluffy runway clouds -->
-    <g filter="url(#${p}-crayon-fine)">
+    <!-- Fluffy runway clouds drifting gently -->
+    <g class="xx-cloud-drift" filter="url(#${p}-crayon-fine)">
       <path d="M 38 228 C 32 212, 54 202, 72 212 C 84 196, 118 200, 122 218 C 138 214, 150 228, 138 238 L 46 238 Z" fill="#FFFDF8" stroke="#9BB4C4" stroke-width="3.6" stroke-linejoin="round" />
       <path d="M 218 230 C 216 218, 232 210, 246 218 C 258 204, 286 208, 290 222 C 304 220, 314 232, 304 240 L 226 240 Z" fill="#FFFDF8" stroke="#9BB4C4" stroke-width="3.6" stroke-linejoin="round" />
     </g>
 
-    <!-- Curved dashed takeoff trail rising left-to-right -->
-    <path d="M 48 214 Q 112 204 152 162" fill="none" stroke="#68A4B8" stroke-width="4.2" stroke-dasharray="7 8" stroke-linecap="round" opacity="0.72" />
-    <path d="M 278 68 L 281 76 L 289 79 L 281 82 L 278 90 L 275 82 L 267 79 L 275 76 Z" fill="#F6C844" stroke="#8C5414" stroke-width="2.2" class="xx-pulse" />
+    <!-- Animated curved dashed takeoff trail rising left-to-right -->
+    <path class="xx-dash-flow" d="M 48 214 Q 112 204 152 162" fill="none" stroke="#68A4B8" stroke-width="4.6" stroke-dasharray="7 7" stroke-linecap="round" opacity="0.86" />
+    <path d="M 278 68 L 281 76 L 289 79 L 281 82 L 278 90 L 275 82 L 267 79 L 275 76 Z" fill="#F6C844" stroke="#8C5414" stroke-width="2.2" class="xx-sparkle" />
 
-    <!-- Protagonist: Vintage Toy Biplane Sprite tilted upward -->
+    <!-- Protagonist: Vintage Toy Biplane Sprite climbing diagonally skyward -->
+    <g class="xx-climb-diag">
     <g transform="rotate(-19 194 128)">
-    <g class="xx-float">
       <!-- Far top wing -->
       ${paintedForm({
         prefix: p, strokeWidth: 4.8,
@@ -86,8 +86,11 @@ function buildTakeOffPlane(p: string): string {
         stroke: "#6E231D",
       })}
 
-      <!-- Spinning propeller blur disc -->
-      <ellipse cx="280" cy="134" rx="6.5" ry="26" fill="#E8F4F8" stroke="#6892A2" stroke-width="3.2" opacity="0.88" class="xx-pulse" />
+      <!-- Rapidly spinning propeller blur disc & blade -->
+      <g class="xx-propeller-spin" style="transform-box:view-box;transform-origin:280px 134px">
+        <ellipse cx="280" cy="134" rx="6.5" ry="27" fill="#E8F4F8" stroke="#6892A2" stroke-width="3.2" opacity="0.92" />
+        <line x1="280" y1="108" x2="280" y2="160" stroke="#5B8696" stroke-width="4.4" stroke-linecap="round" />
+      </g>
       <circle cx="277" cy="134" r="5.5" fill="#F2B844" stroke="#6E4412" stroke-width="3" />
 
       <!-- Near lower wing -->
@@ -127,10 +130,10 @@ function buildTakeOffHat(p: string): string {
     ${sceneStage(p, "#FDF6EF", "#F0E2D4", 228)}
     ${groundShadow(180, 236, 56, 10, "#CBB6A2")}
 
-    <!-- Upward lift arrows -->
-    <g filter="url(#${p}-crayon-fine)" class="xx-pulse">
-      <path d="M 104 126 L 104 92 M 96 102 L 104 92 L 112 102" fill="none" stroke="#DF8642" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M 256 122 L 256 88 M 248 98 L 256 88 L 264 98" fill="none" stroke="#DF8642" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Surging upward lift arrows -->
+    <g filter="url(#${p}-crayon-fine)" class="xx-arrow-lift">
+      <path d="M 104 126 L 104 92 M 96 102 L 104 92 L 112 102" fill="none" stroke="#DF8642" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 256 122 L 256 88 M 248 98 L 256 88 L 264 98" fill="none" stroke="#DF8642" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
     </g>
 
     <!-- Protagonist base: Cheerful ceramic hat-stand / peg sprite -->
@@ -161,17 +164,19 @@ function buildTakeOffHat(p: string): string {
 
       <!-- Happy relieved eyes on the uncovered knob -->
       <g filter="url(#${p}-crayon-fine)">
-        <path d="M 164 130 Q 169 124 174 130" fill="none" stroke="#4E3422" stroke-width="3.6" stroke-linecap="round" />
-        <path d="M 186 130 Q 191 124 196 130" fill="none" stroke="#4E3422" stroke-width="3.6" stroke-linecap="round" />
+        <g class="xx-eye-blink">
+          <path d="M 164 130 Q 169 124 174 130" fill="none" stroke="#4E3422" stroke-width="3.6" stroke-linecap="round" />
+          <path d="M 186 130 Q 191 124 196 130" fill="none" stroke="#4E3422" stroke-width="3.6" stroke-linecap="round" />
+        </g>
         <ellipse cx="160" cy="136" rx="4.5" ry="2.6" fill="#F294A4" opacity="0.72" />
         <ellipse cx="200" cy="136" rx="4.5" ry="2.6" fill="#F294A4" opacity="0.72" />
         <path d="M 176 137 Q 180 142 184 137" fill="none" stroke="#4E3422" stroke-width="3" stroke-linecap="round" />
       </g>
     </g>
 
-    <!-- Chunky Yellow Pom-Pom Beanie being lifted off above -->
+    <!-- Chunky Yellow Pom-Pom Beanie unmistakably lifting off above -->
+    <g class="xx-lift-off">
     <g transform="rotate(-7 180 76)">
-    <g class="xx-bob">
       <!-- Fluffy pom-pom on top -->
       ${paintedForm({
         prefix: p, strokeWidth: 4.4, fine: true,
@@ -238,20 +243,21 @@ function buildTakeUp(p: string): string {
       stroke: "#422A56",
     })}
 
-    <!-- Floating colorful music notes (new hobby coming alive!) -->
-    <g class="xx-float" filter="url(#${p}-crayon-fine)">
+    <!-- Rising colorful music notes floating up out of the ukulele! -->
+    <g class="xx-note-rise" filter="url(#${p}-crayon-fine)">
       <path d="M 244 102 L 244 64 L 274 56 L 274 94" fill="none" stroke="#367C7A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
       <ellipse cx="238" cy="102" rx="9" ry="7" fill="#52B6B0" stroke="#245452" stroke-width="3.6" transform="rotate(-18 238 102)" />
       <ellipse cx="268" cy="94" rx="9" ry="7" fill="#52B6B0" stroke="#245452" stroke-width="3.6" transform="rotate(-18 268 94)" />
     </g>
-    <g class="xx-bob" filter="url(#${p}-crayon-fine)">
+    <g class="xx-note-rise-b" filter="url(#${p}-crayon-fine)">
       <path d="M 96 106 L 96 76 Q 112 74 114 88" fill="none" stroke="#8C362B" stroke-width="4.8" stroke-linecap="round" />
       <ellipse cx="90" cy="106" rx="8" ry="6.2" fill="#E8745E" stroke="#6E231D" stroke-width="3.4" transform="rotate(-18 90 106)" />
     </g>
+    <path class="xx-sparkle" d="M 294 128 L 296.5 134 L 302.5 136.5 L 296.5 139 L 294 145 L 291.5 139 L 285.5 136.5 L 291.5 134 Z" fill="#F6C844" stroke="#9A5E14" stroke-width="1.8" filter="url(#${p}-crayon-fine)" />
 
-    <!-- Protagonist: Tilted Honey-Amber Ukulele Sprite -->
+    <!-- Protagonist: Tilted Honey-Amber Ukulele Sprite strumming rhythmically -->
+    <g class="xx-strum" style="transform-box:view-box;transform-origin:178px 190px">
     <g transform="rotate(-22 178 156)">
-    <g class="xx-sway">
       <!-- Neck & headstock -->
       ${paintedForm({
         prefix: p, strokeWidth: 4.8,
@@ -292,10 +298,12 @@ function buildTakeUp(p: string): string {
       <!-- Sound hole with playful eyes above & bridge smile below -->
       <circle cx="178" cy="146" r="16" fill="#6E441A" stroke="#42260C" stroke-width="4" />
       <g filter="url(#${p}-crayon-fine)">
-        <ellipse cx="164" cy="174" rx="3.4" ry="4.4" fill="#42260C" />
-        <ellipse cx="192" cy="174" rx="3.4" ry="4.4" fill="#42260C" />
-        <circle cx="163" cy="172.5" r="1.2" fill="#FFFFFF" />
-        <circle cx="191" cy="172.5" r="1.2" fill="#FFFFFF" />
+        <g class="xx-eye-blink">
+          <ellipse cx="164" cy="174" rx="3.4" ry="4.4" fill="#42260C" />
+          <ellipse cx="192" cy="174" rx="3.4" ry="4.4" fill="#42260C" />
+          <circle cx="163" cy="172.5" r="1.2" fill="#FFFFFF" />
+          <circle cx="191" cy="172.5" r="1.2" fill="#FFFFFF" />
+        </g>
         <rect x="162" y="186" width="32" height="9" rx="4.5" fill="#7D4A20" stroke="#42260C" stroke-width="2.8" />
         <ellipse cx="152" cy="180" rx="4" ry="2.2" fill="#F294A4" opacity="0.8" />
         <ellipse cx="204" cy="180" rx="4" ry="2.2" fill="#F294A4" opacity="0.8" />
@@ -317,15 +325,15 @@ function buildTakeCareOf(p: string): string {
     ${groundShadow(124, 236, 56, 10, "#B4CCC0")}
     ${groundShadow(262, 236, 40, 8, "#B4CCC0")}
 
-    <!-- Falling sparkling water droplets -->
-    <g class="xx-rain" filter="url(#${p}-crayon-fine)">
-      <path d="M 224 128 C 224 128, 218 140, 224 143 C 230 140, 224 128, 224 128 Z" fill="#82D4F4" stroke="#367C9A" stroke-width="2.4" />
-      <path d="M 244 136 C 244 136, 238 148, 244 151 C 250 148, 244 136, 244 136 Z" fill="#82D4F4" stroke="#367C9A" stroke-width="2.4" />
-      <path d="M 234 156 C 234 156, 228 168, 234 171 C 240 168, 234 156, 234 156 Z" fill="#B2E8FC" stroke="#367C9A" stroke-width="2.4" />
+    <!-- Continuous falling sparkling water droplets (staggered stream!) -->
+    <g filter="url(#${p}-crayon-fine)">
+      <path class="xx-droplet-fall" d="M 224 128 C 224 128, 218 140, 224 143 C 230 140, 224 128, 224 128 Z" fill="#82D4F4" stroke="#367C9A" stroke-width="2.4" />
+      <path class="xx-droplet-fall-b" d="M 244 134 C 244 134, 238 146, 244 149 C 250 146, 244 134, 244 134 Z" fill="#82D4F4" stroke="#367C9A" stroke-width="2.4" />
+      <path class="xx-droplet-fall-c" d="M 234 142 C 234 142, 228 154, 234 157 C 240 154, 234 142, 234 142 Z" fill="#B2E8FC" stroke="#367C9A" stroke-width="2.4" />
     </g>
 
-    <!-- Happy little succulent sprout in a terracotta pot -->
-    <g class="xx-breathe">
+    <!-- Happy little succulent sprout perking up as it drinks! -->
+    <g class="xx-sprout-perk" style="transform-box:view-box;transform-origin:261px 228px">
       ${paintedForm({
         prefix: p, strokeWidth: 4.8,
         d: "M 234 196 L 288 196 L 282 228 C 282 234, 240 234, 240 228 Z",
@@ -347,9 +355,9 @@ function buildTakeCareOf(p: string): string {
       </g>
     </g>
 
-    <!-- Protagonist: Mint Enamel Watering Can tilted tenderly toward the sprout -->
+    <!-- Protagonist: Mint Enamel Watering Can rocking forward to pour -->
+    <g class="xx-pour-tilt" style="transform-box:view-box;transform-origin:136px 176px">
     <g transform="rotate(14 134 166)">
-    <g class="xx-sway">
       <!-- Curved loop handle on left -->
       <path d="M 88 128 C 46 118, 42 186, 86 190" fill="none" stroke="#245852" stroke-width="15" stroke-linecap="round" filter="url(#${p}-crayon)" />
       <path d="M 88 128 C 46 118, 42 186, 86 190" fill="none" stroke="#6AC4BA" stroke-width="6.5" stroke-linecap="round" filter="url(#${p}-crayon)" />
@@ -404,11 +412,12 @@ function buildTakeOut(p: string): string {
     ${sceneStage(p, "#F6F9F2", "#E4ECE0", 228)}
     ${groundShadow(180, 236, 62, 10, "#BAC6B2")}
 
-    <!-- Tied sage-lavender rubbish bag popping upward out of the bin -->
-    <g class="xx-bob">
-      <!-- Upward whoosh curves -->
-      <path d="M 102 106 Q 110 82 124 72" fill="none" stroke="#6FA4B4" stroke-width="3.6" stroke-dasharray="5 6" stroke-linecap="round" />
-      <path d="M 258 106 Q 250 82 236 72" fill="none" stroke="#6FA4B4" stroke-width="3.6" stroke-dasharray="5 6" stroke-linecap="round" />
+    <!-- Tied sage-lavender rubbish bag popping boldly upward out of the bin -->
+    <g>
+      <!-- Animated upward whoosh curves -->
+      <path class="xx-dash-flow-rev" d="M 102 106 Q 110 82 124 72" fill="none" stroke="#6FA4B4" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round" />
+      <path class="xx-dash-flow-rev" d="M 258 106 Q 250 82 236 72" fill="none" stroke="#6FA4B4" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round" />
+      <g class="xx-bin-bag-pop">
       ${paintedForm({
         prefix: p, strokeWidth: 4.8,
         d: "M 136 122 C 128 96, 146 72, 166 72 C 160 58, 170 46, 180 54 C 190 46, 200 58, 194 72 C 214 72, 232 96, 224 122 Z",
@@ -422,11 +431,12 @@ function buildTakeOut(p: string): string {
       })}
       <!-- Cute coral tie bow -->
       <rect x="164" y="68" width="32" height="8" rx="4" fill="#E8745E" stroke="#6E231D" stroke-width="3" filter="url(#${p}-crayon-fine)" />
+      </g>
     </g>
 
-    <!-- Hinged dome lid flipped open to the left -->
-    <g transform="rotate(-58 128 124)">
-    <g class="xx-head-up">
+    <!-- Hinged dome lid swinging dramatically open/closed on its left hinge! -->
+    <g transform="rotate(-12 128 124)">
+    <g class="xx-lid-swing" style="transform-box:view-box;transform-origin:128px 124px">
       ${paintedForm({
         prefix: p, strokeWidth: 5,
         d: "M 120 124 C 122 92, 232 92, 234 124 Z",
@@ -464,10 +474,12 @@ function buildTakeOut(p: string): string {
 
     <!-- Cheerful front face -->
     <g filter="url(#${p}-crayon-fine)">
-      <ellipse cx="164" cy="172" rx="4.2" ry="5.5" fill="#28442C" />
-      <ellipse cx="196" cy="172" rx="4.2" ry="5.5" fill="#28442C" />
-      <circle cx="162.5" cy="170" r="1.5" fill="#FFFFFF" />
-      <circle cx="194.5" cy="170" r="1.5" fill="#FFFFFF" />
+      <g class="xx-eye-blink">
+        <ellipse cx="164" cy="172" rx="4.2" ry="5.5" fill="#28442C" />
+        <ellipse cx="196" cy="172" rx="4.2" ry="5.5" fill="#28442C" />
+        <circle cx="162.5" cy="170" r="1.5" fill="#FFFFFF" />
+        <circle cx="194.5" cy="170" r="1.5" fill="#FFFFFF" />
+      </g>
       <ellipse cx="152" cy="180" rx="5" ry="2.8" fill="#F4A4B4" opacity="0.82" />
       <ellipse cx="208" cy="180" rx="5" ry="2.8" fill="#F4A4B4" opacity="0.82" />
       <path d="M 172 180 Q 180 189 188 180" fill="none" stroke="#28442C" stroke-width="3.4" stroke-linecap="round" />
@@ -485,21 +497,26 @@ function buildTakeIn(p: string): string {
     ${sceneStage(p, "#F0F6FD", "#DCE8F6", 228)}
     ${groundShadow(168, 236, 62, 10, "#B4C4D8")}
 
-    <!-- Swirling pastel breeze ribbons curving IN toward the spout -->
-    <g class="xx-lens" filter="url(#${p}-crayon-fine)">
-      <path d="M 318 118 C 288 106, 272 126, 244 132" fill="none" stroke="#5EB8C8" stroke-width="4.4" stroke-linecap="round" />
-      <path d="M 254 122 L 240 133 L 256 140" fill="none" stroke="#5EB8C8" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M 310 158 C 284 166, 266 150, 242 146" fill="none" stroke="#9AC8E8" stroke-width="3.8" stroke-linecap="round" />
-      <circle cx="294" cy="138" r="4.5" fill="#F6D05A" stroke="#9E6E14" stroke-width="2" />
-      <circle cx="272" cy="112" r="3.5" fill="#F4A8D4" opacity="0.85" />
+    <!-- Swirling pastel breeze ribbons rushing IN toward the spout (staggered) -->
+    <g filter="url(#${p}-crayon-fine)">
+      <g class="xx-wind-in">
+        <path d="M 318 118 C 288 106, 272 126, 244 132" fill="none" stroke="#5EB8C8" stroke-width="4.6" stroke-linecap="round" />
+        <path d="M 254 122 L 240 133 L 256 140" fill="none" stroke="#5EB8C8" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="272" cy="112" r="4" fill="#F4A8D4" />
+      </g>
+      <g class="xx-wind-in-b">
+        <path d="M 312 158 C 284 166, 266 150, 242 146" fill="none" stroke="#7EBCE6" stroke-width="4.2" stroke-linecap="round" />
+        <circle cx="294" cy="138" r="4.8" fill="#F6D05A" stroke="#9E6E14" stroke-width="2" />
+      </g>
     </g>
 
     <!-- Glazed porcelain ring foot -->
     <rect x="116" y="216" width="102" height="14" rx="7" fill="#4C6D9A" stroke="#243A58" stroke-width="4.2" filter="url(#${p}-crayon-fine)" />
 
-    <!-- Protagonist: Plump Sky-Blue Whale Kettle inhaling happily -->
-    <g class="xx-breathe">
-      <!-- Tail fin on the left -->
+    <!-- Protagonist: Plump Sky-Blue Whale Kettle visibly puffing & inhaling deeply -->
+    <g class="xx-breathe-inhale" style="transform-box:view-box;transform-origin:156px 218px">
+      <!-- Tail fin wagging happily on the left -->
+      <g class="xx-sway" style="transform-box:view-box;transform-origin:94px 168px">
       ${paintedForm({
         prefix: p, strokeWidth: 4.8,
         d: "M 92 178 C 66 176, 52 152, 62 138 C 72 144, 78 156, 86 156 C 90 140, 102 136, 106 150 C 108 164, 100 176, 92 178 Z",
@@ -508,6 +525,7 @@ function buildTakeIn(p: string): string {
         lightPath: "M 50 134 L 110 134 L 110 162 L 50 162 Z",
         stroke: "#26446B",
       })}
+      </g>
 
       <!-- Wide curved inhale snout on right -->
       ${paintedForm({
@@ -591,7 +609,7 @@ function buildTakeDown(p: string): string {
           <circle cx="118" cy="138" r="4" fill="#E8745E" />
           <path d="M 128 139 Q 140 133 152 139 T 182 139" fill="none" stroke="#367C7A" stroke-width="3.6" stroke-linecap="round" />
           <circle cx="118" cy="164" r="4" fill="#6AC4BA" />
-          <path d="M 128 165 Q 142 159 156 165" fill="none" stroke="#367C7A" stroke-width="3.6" stroke-linecap="round" />
+          <path class="xx-dash-flow" d="M 128 165 Q 142 159 156 165 T 184 165" fill="none" stroke="#367C7A" stroke-width="3.8" stroke-dasharray="8 4" stroke-linecap="round" />
         `,
         strokeLight: "#8A6A42", stroke: "#5C4224",
       })}
@@ -605,20 +623,22 @@ function buildTakeDown(p: string): string {
         <path d="M 194 68 C 194 48, 206 48, 206 68" fill="none" stroke="#6E5232" stroke-width="4.6" stroke-linecap="round" />
       </g>
 
-      <!-- Cute focused eyes in top-right corner of the pad -->
+      <!-- Cute focused eyes scanning the note lines -->
       <g filter="url(#${p}-crayon-fine)">
-        <ellipse cx="182" cy="196" rx="3.4" ry="4.4" fill="#4E3824" />
-        <ellipse cx="198" cy="196" rx="3.4" ry="4.4" fill="#4E3824" />
-        <circle cx="181" cy="194.5" r="1.2" fill="#FFFFFF" />
-        <circle cx="197" cy="194.5" r="1.2" fill="#FFFFFF" />
+        <g class="xx-eye-scan-lr">
+          <ellipse cx="182" cy="196" rx="3.4" ry="4.4" fill="#4E3824" />
+          <ellipse cx="198" cy="196" rx="3.4" ry="4.4" fill="#4E3824" />
+          <circle cx="181" cy="194.5" r="1.2" fill="#FFFFFF" />
+          <circle cx="197" cy="194.5" r="1.2" fill="#FFFFFF" />
+        </g>
         <path d="M 186 204 Q 190 208 194 204" fill="none" stroke="#4E3824" stroke-width="2.6" stroke-linecap="round" />
       </g>
     </g>
     </g>
 
-    <!-- Animated Teal Fountain Pen scribbling notes -->
+    <!-- Animated Teal Fountain Pen unmistakably scribbling across the pad! -->
+    <g class="xx-pen-scribble">
     <g transform="rotate(34 226 122)">
-    <g class="xx-bob">
       ${paintedForm({
         prefix: p, strokeWidth: 4.8,
         d: "M 214 54 C 214 40, 238 40, 238 54 L 238 148 L 226 178 L 214 148 Z",
@@ -649,14 +669,16 @@ function buildTakeAfter(p: string): string {
     ${groundShadow(124, 236, 48, 9, "#BCC4DC")}
     ${groundShadow(242, 236, 36, 8, "#BCC4DC")}
 
-    <!-- Playful matching "ditto" badge floating above -->
+    <!-- Playful matching "ditto" badge floating & pulsing above -->
     <g class="xx-float" filter="url(#${p}-crayon-fine)">
-      <ellipse cx="192" cy="70" rx="22" ry="15" fill="#FCE27C" stroke="#9A6216" stroke-width="3.8" />
-      <path d="M 183 66 L 201 66 M 183 74 L 201 74" stroke="#9A6216" stroke-width="4" stroke-linecap="round" />
+      <g class="xx-pulse">
+        <ellipse cx="192" cy="70" rx="22" ry="15" fill="#FCE27C" stroke="#9A6216" stroke-width="3.8" />
+        <path d="M 183 66 L 201 66 M 183 74 L 201 74" stroke="#9A6216" stroke-width="4" stroke-linecap="round" />
+      </g>
     </g>
 
-    <!-- Big Parent Moka-Pot (left) -->
-    <g class="xx-breathe">
+    <!-- Big Parent Moka-Pot (left, nodding in mirror sync!) -->
+    <g class="xx-tilt-twin-a" style="transform-box:view-box;transform-origin:124px 232px">
       <!-- Curved black handle -->
       <path d="M 86 106 C 52 106, 48 158, 76 168" fill="none" stroke="#2C3248" stroke-width="14" stroke-linecap="round" filter="url(#${p}-crayon)" />
       <!-- Spout -->
@@ -700,8 +722,8 @@ function buildTakeAfter(p: string): string {
       </g>
     </g>
 
-    <!-- Mini Baby Moka-Pot (right, identical silhouette scaled down!) -->
-    <g class="xx-bob">
+    <!-- Mini Baby Moka-Pot (right, identical silhouette nodding in mirror sync!) -->
+    <g class="xx-tilt-twin-b" style="transform-box:view-box;transform-origin:242px 232px">
       <path d="M 270 156 C 294 156, 296 194, 276 200" fill="none" stroke="#2C3248" stroke-width="10" stroke-linecap="round" filter="url(#${p}-crayon)" />
       <path d="M 216 154 L 200 158 L 214 172 Z" fill="#526FA8" stroke="#243458" stroke-width="4" stroke-linejoin="round" filter="url(#${p}-crayon-fine)" />
       ${paintedForm({
@@ -766,10 +788,10 @@ function buildTakeOver(p: string): string {
       </g>
     </g>
 
-    <!-- Glowing handoff arc & golden relay baton soaring right -->
-    <g class="xx-float">
-      <path d="M 108 124 Q 170 64 230 112" fill="none" stroke="#E5A238" stroke-width="4" stroke-dasharray="6 7" stroke-linecap="round" opacity="0.82" />
-      <g transform="rotate(-22 174 88)">
+    <!-- Glowing handoff arc & golden relay baton soaring right onto the bell! -->
+    <path class="xx-dash-flow" d="M 108 124 Q 170 64 230 112" fill="none" stroke="#E5A238" stroke-width="4.4" stroke-dasharray="7 6" stroke-linecap="round" opacity="0.92" />
+    <g class="xx-baton-arc">
+      <g transform="rotate(-14 174 88)">
         ${paintedForm({
           prefix: p, strokeWidth: 4.4, fine: true,
           d: "M 142 78 L 206 78 C 214 78, 214 98, 206 98 L 142 98 C 134 98, 134 78, 142 78 Z",
@@ -782,8 +804,10 @@ function buildTakeOver(p: string): string {
       </g>
     </g>
 
-    <!-- Protagonist: Energetic Teal Service Bell taking charge -->
-    <g class="xx-bob">
+    <!-- Protagonist: Energetic Teal Service Bell ringing when baton arrives! -->
+    <g class="xx-bell-ring" style="transform-box:view-box;transform-origin:238px 226px">
+      <!-- Ringing sound sparkles -->
+      <path class="xx-sparkle" d="M 288 126 L 290.5 132 L 296.5 134.5 L 290.5 137 L 288 143 L 285.5 137 L 279.5 134.5 L 285.5 132 Z" fill="#F6C844" stroke="#9A5E14" stroke-width="1.8" filter="url(#${p}-crayon-fine)" />
       <!-- Brass plunger on top -->
       <rect x="232" y="128" width="12" height="18" fill="#D8A034" stroke="#6E4412" stroke-width="3.6" filter="url(#${p}-crayon-fine)" />
       <ellipse cx="238" cy="126" rx="18" ry="8" fill="#F6C844" stroke="#6E4412" stroke-width="4.2" filter="url(#${p}-crayon-fine)" />
@@ -828,14 +852,14 @@ function buildTakeBack(p: string): string {
     ${sceneStage(p, "#FBF6F0", "#EFE2D4", 228)}
     ${groundShadow(180, 236, 78, 10, "#CBB6A0")}
 
-    <!-- Rewind arrow circling back above the tape -->
-    <g class="xx-pulse" filter="url(#${p}-crayon-fine)">
-      <path d="M 236 68 C 204 42, 148 44, 120 72" fill="none" stroke="#DE6854" stroke-width="4.8" stroke-linecap="round" />
-      <path d="M 118 54 L 116 74 L 136 72" fill="none" stroke="#DE6854" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Animated rewind arrow circling back above the tape -->
+    <g filter="url(#${p}-crayon-fine)">
+      <path class="xx-dash-flow" d="M 236 68 C 204 42, 148 44, 120 72" fill="none" stroke="#DE6854" stroke-width="5" stroke-dasharray="8 5" stroke-linecap="round" />
+      <path class="xx-pulse" d="M 118 54 L 116 74 L 136 72" fill="none" stroke="#DE6854" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
     </g>
 
-    <!-- Fluttering tape ribbon being pulled back in from right -->
-    <g class="xx-sway">
+    <!-- Fluttering tape ribbon being retracted back into the cassette -->
+    <g class="xx-ribbon-retract" style="transform-box:view-box;transform-origin:262px 160px">
       <path d="M 262 192 C 296 192, 314 166, 294 146 C 280 132, 296 112, 316 118" fill="none" stroke="#3D2B24" stroke-width="5.2" stroke-linecap="round" filter="url(#${p}-crayon-fine)" />
     </g>
 
@@ -860,12 +884,18 @@ function buildTakeBack(p: string): string {
 
       <!-- Smoked glass spool window -->
       <rect x="116" y="138" width="128" height="44" rx="14" fill="#465266" stroke="#262E3C" stroke-width="4.2" filter="url(#${p}-crayon-fine)" />
-      <!-- Left reel -->
-      <circle cx="148" cy="160" r="14" fill="#FFFDF6" stroke="#262E3C" stroke-width="3.6" />
-      <circle cx="148" cy="160" r="5" fill="#465266" />
-      <!-- Right reel -->
-      <circle cx="212" cy="160" r="14" fill="#FFFDF6" stroke="#262E3C" stroke-width="3.6" />
-      <circle cx="212" cy="160" r="5" fill="#465266" />
+      <!-- Left reel spinning counter-clockwise (rewinding!) -->
+      <g class="xx-gear-ccw" style="transform-box:view-box;transform-origin:148px 160px">
+        <circle cx="148" cy="160" r="14" fill="#FFFDF6" stroke="#262E3C" stroke-width="3.6" />
+        <path d="M 148 148 L 148 172 M 136 160 L 160 160 M 140 152 L 156 168 M 156 152 L 140 168" stroke="#DE6854" stroke-width="2.6" stroke-linecap="round" />
+        <circle cx="148" cy="160" r="5" fill="#465266" />
+      </g>
+      <!-- Right reel spinning counter-clockwise (rewinding!) -->
+      <g class="xx-gear-ccw" style="transform-box:view-box;transform-origin:212px 160px">
+        <circle cx="212" cy="160" r="14" fill="#FFFDF6" stroke="#262E3C" stroke-width="3.6" />
+        <path d="M 212 148 L 212 172 M 200 160 L 224 160 M 204 152 L 220 168 M 220 152 L 204 168" stroke="#DE6854" stroke-width="2.6" stroke-linecap="round" />
+        <circle cx="212" cy="160" r="5" fill="#465266" />
+      </g>
 
       <!-- Trapezoid bottom magnetic read guard + cute smile -->
       <path d="M 118 228 L 130 194 L 230 194 L 242 228 Z" fill="#D4BEA0" stroke="#543C20" stroke-width="4" stroke-linejoin="round" filter="url(#${p}-crayon-fine)" />
@@ -888,20 +918,26 @@ function buildTakeApart(p: string): string {
     ${sceneStage(p, "#F9F6F0", "#ECE4D6", 228)}
     ${groundShadow(180, 236, 68, 10, "#C6BBA8")}
 
-    <!-- Tiny brass gears peeking out & floating slightly upward -->
-    <g class="xx-float" filter="url(#${p}-crayon-fine)">
-      <circle cx="156" cy="138" r="16" fill="#F2BE48" stroke="#754A14" stroke-width="4" />
-      <circle cx="156" cy="138" r="5.5" fill="#FFF4DC" stroke="#754A14" stroke-width="2.8" />
-      <path d="M 156 116 L 156 122 M 156 154 L 156 160 M 134 138 L 140 138 M 172 138 L 178 138" stroke="#754A14" stroke-width="5.2" stroke-linecap="round" />
+    <!-- Exposed brass & teal gears continuously meshing CW/CCW inside! -->
+    <g filter="url(#${p}-crayon-fine)">
+      <g class="xx-gear-cw" style="transform-box:view-box;transform-origin:156px 138px">
+        <path d="M 156 116 L 156 160 M 134 138 L 178 138 M 140 122 L 172 154 M 172 122 L 140 154" stroke="#754A14" stroke-width="6.4" stroke-linecap="round" />
+        <circle cx="156" cy="138" r="16" fill="#F2BE48" stroke="#754A14" stroke-width="4" />
+        <circle cx="156" cy="138" r="5.5" fill="#FFF4DC" stroke="#754A14" stroke-width="2.8" />
+        <circle cx="156" cy="128" r="2.2" fill="#754A14" />
+      </g>
 
-      <circle cx="204" cy="144" r="13" fill="#6AC4BA" stroke="#245852" stroke-width="3.8" />
-      <circle cx="204" cy="144" r="4.5" fill="#E8F9FF" stroke="#245852" stroke-width="2.6" />
-      <path d="M 204 126 L 204 131 M 204 157 L 204 162 M 186 144 L 191 144 M 217 144 L 222 144" stroke="#245852" stroke-width="4.6" stroke-linecap="round" />
+      <g class="xx-gear-ccw" style="transform-box:view-box;transform-origin:204px 144px">
+        <path d="M 204 126 L 204 162 M 186 144 L 222 144 M 191 131 L 217 157 M 217 131 L 191 157" stroke="#245852" stroke-width="5.6" stroke-linecap="round" />
+        <circle cx="204" cy="144" r="13" fill="#6AC4BA" stroke="#245852" stroke-width="3.8" />
+        <circle cx="204" cy="144" r="4.5" fill="#E8F9FF" stroke="#245852" stroke-width="2.6" />
+        <circle cx="204" cy="136" r="2" fill="#245852" />
+      </g>
     </g>
 
-    <!-- Lifted top dome cap floating gently apart from the base -->
+    <!-- Lifted top dome cap opening cleanly apart from the base! -->
+    <g class="xx-lift-off">
     <g transform="rotate(-8 180 78)">
-    <g class="xx-bob">
       ${paintedForm({
         prefix: p, strokeWidth: 5.2,
         d: "M 118 96 C 118 46, 242 46, 242 96 Z",
@@ -917,8 +953,8 @@ function buildTakeApart(p: string): string {
     </g>
     </g>
 
-    <!-- Subtle separation dashes -->
-    <path d="M 118 112 L 118 134 M 242 112 L 242 134" stroke="#B6A28A" stroke-width="3.2" stroke-dasharray="4 6" stroke-linecap="round" />
+    <!-- Animated separation dashes -->
+    <path class="xx-dash-flow-rev" d="M 118 112 L 118 138 M 242 112 L 242 138" stroke="#A68E72" stroke-width="3.6" stroke-dasharray="5 5" stroke-linecap="round" />
 
     <!-- Protagonist base: Square beveled wood-block toy box -->
     ${paintedForm({
@@ -938,12 +974,14 @@ function buildTakeApart(p: string): string {
       `,
       stroke: "#5E3C1A",
     })}
-    <!-- Curious surprised eyes -->
+    <!-- Curious surprised eyes glancing up at the floating lid! -->
     <g filter="url(#${p}-crayon-fine)">
-      <circle cx="162" cy="192" r="5" fill="#462812" />
-      <circle cx="198" cy="192" r="5" fill="#462812" />
-      <circle cx="160.5" cy="190" r="1.6" fill="#FFFFFF" />
-      <circle cx="196.5" cy="190" r="1.6" fill="#FFFFFF" />
+      <g class="xx-eye-scan-ud">
+        <circle cx="162" cy="192" r="5" fill="#462812" />
+        <circle cx="198" cy="192" r="5" fill="#462812" />
+        <circle cx="160.5" cy="190" r="1.6" fill="#FFFFFF" />
+        <circle cx="196.5" cy="190" r="1.6" fill="#FFFFFF" />
+      </g>
       <circle cx="180" cy="204" r="4.2" fill="#E67A62" stroke="#5E241A" stroke-width="2.4" />
     </g>
   </svg>`;
@@ -959,17 +997,17 @@ function buildTakeTurns(p: string): string {
     ${sceneStage(p, "#F4F9F9", "#E2EEEE", 228)}
     ${groundShadow(180, 236, 56, 10, "#B4CACA")}
 
-    <!-- Twin curved swap arrows framing the hourglass -->
-    <g class="xx-pulse" filter="url(#${p}-crayon-fine)">
-      <path d="M 96 168 C 72 134, 86 90, 120 78" fill="none" stroke="#DE6854" stroke-width="4.4" stroke-linecap="round" />
-      <path d="M 108 72 L 122 77 L 116 92" fill="none" stroke="#DE6854" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Twin curved swap arrows chasing around the hourglass -->
+    <g filter="url(#${p}-crayon-fine)">
+      <path class="xx-dash-flow" d="M 96 168 C 72 134, 86 90, 120 78" fill="none" stroke="#DE6854" stroke-width="4.6" stroke-dasharray="8 5" stroke-linecap="round" />
+      <path class="xx-pulse" d="M 108 72 L 122 77 L 116 92" fill="none" stroke="#DE6854" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
 
-      <path d="M 264 102 C 288 136, 274 180, 240 192" fill="none" stroke="#4FB4AE" stroke-width="4.4" stroke-linecap="round" />
-      <path d="M 252 198 L 238 193 L 244 178" fill="none" stroke="#4FB4AE" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+      <path class="xx-dash-flow" d="M 264 102 C 288 136, 274 180, 240 192" fill="none" stroke="#4FB4AE" stroke-width="4.6" stroke-dasharray="8 5" stroke-linecap="round" />
+      <path class="xx-pulse" d="M 252 198 L 238 193 L 244 178" fill="none" stroke="#4FB4AE" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
     </g>
 
-    <!-- Protagonist: Charming Two-Tone Hourglass Sprite -->
-    <g class="xx-sway">
+    <!-- Protagonist: Charming Two-Tone Hourglass Sprite rocking side-to-side -->
+    <g class="xx-hourglass-rock" style="transform-box:view-box;transform-origin:180px 224px">
       <!-- Glass bulbs -->
       ${paintedForm({
         prefix: p, strokeWidth: 5,
@@ -980,9 +1018,9 @@ function buildTakeTurns(p: string): string {
         extraInside: `
           <!-- Upper coral sand chamber -->
           <path d="M 142 94 L 218 94 C 214 116, 192 128, 180 134 C 168 128, 146 116, 142 94 Z" fill="#F08A74" />
-          <!-- Falling sand grains -->
-          <circle cx="180" cy="144" r="3" fill="#F08A74" />
-          <circle cx="180" cy="156" r="2.8" fill="#5CC2BA" />
+          <!-- Continuous falling sand grains streaming down the waist! -->
+          <circle class="xx-sand-stream" cx="180" cy="142" r="3.4" fill="#F08A74" />
+          <circle class="xx-sand-stream-b" cx="180" cy="144" r="3.2" fill="#5CC2BA" />
           <!-- Lower mint sand dune -->
           <path d="M 136 212 C 148 176, 212 176, 224 212 Z" fill="#6AC8C0" />
           ${jellyBlob(154, 84, 5.5, 14, "#FFFFFF", 14, 0.85, p)}
@@ -1010,12 +1048,16 @@ function buildTakeTurns(p: string): string {
 
       <!-- Tiny cheerful eyes inside the top coral dune & bottom mint dune -->
       <g filter="url(#${p}-crayon-fine)">
-        <circle cx="170" cy="110" r="3" fill="#5A2418" />
-        <circle cx="190" cy="110" r="3" fill="#5A2418" />
+        <g class="xx-eye-blink">
+          <circle cx="170" cy="110" r="3" fill="#5A2418" />
+          <circle cx="190" cy="110" r="3" fill="#5A2418" />
+        </g>
         <path d="M 176 116 Q 180 120 184 116" fill="none" stroke="#5A2418" stroke-width="2.4" stroke-linecap="round" />
 
-        <circle cx="170" cy="198" r="3" fill="#1E4C48" />
-        <circle cx="190" cy="198" r="3" fill="#1E4C48" />
+        <g class="xx-eye-blink">
+          <circle cx="170" cy="198" r="3" fill="#1E4C48" />
+          <circle cx="190" cy="198" r="3" fill="#1E4C48" />
+        </g>
         <path d="M 176 203 Q 180 207 184 203" fill="none" stroke="#1E4C48" stroke-width="2.4" stroke-linecap="round" />
       </g>
     </g>

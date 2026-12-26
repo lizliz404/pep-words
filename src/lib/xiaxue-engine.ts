@@ -170,3 +170,108 @@ export function sceneStage(
     <path d="M 0 ${groundY} Q 180 ${groundY - 12} 360 ${groundY + 2} L 360 270 L 0 270 Z" fill="${groundColor}" />
   `;
 }
+
+/** Semantic motion primitives defined in src/styles/xiaxue-motion.css */
+export const XIAXUE_MOTION = {
+  breathe: "xx-breathe",
+  float: "xx-float",
+  bob: "xx-bob",
+  sway: "xx-sway",
+  headUp: "xx-head-up",
+  lens: "xx-lens",
+  pulse: "xx-pulse",
+  hop: "xx-hop",
+  shadowHop: "xx-shadow-hop",
+  page: "xx-page",
+  rain: "xx-rain",
+  rainB: "xx-rain-b",
+  flag: "xx-flag",
+  photo: "xx-photo",
+  lidSwing: "xx-lid-swing",
+  binBagPop: "xx-bin-bag-pop",
+  liftOff: "xx-lift-off",
+  pourTilt: "xx-pour-tilt",
+  gearCw: "xx-gear-cw",
+  gearCcw: "xx-gear-ccw",
+  eyeScanLR: "xx-eye-scan-lr",
+  eyeScanUD: "xx-eye-scan-ud",
+  eyeBlink: "xx-eye-blink",
+  leanRight: "xx-lean-right",
+  lampSweep: "xx-lamp-sweep",
+  magnifierSweep: "xx-magnifier-sweep",
+  pageFan1: "xx-page-fan-1",
+  pageFan2: "xx-page-fan-2",
+  pageFan3: "xx-page-fan-3",
+  dropletFall: "xx-droplet-fall",
+  dropletFallB: "xx-droplet-fall-b",
+  dropletFallC: "xx-droplet-fall-c",
+  noteRise: "xx-note-rise",
+  noteRiseB: "xx-note-rise-b",
+  ribbonRetract: "xx-ribbon-retract",
+  beaconPulse: "xx-beacon-pulse",
+  beaconPulseB: "xx-beacon-pulse-b",
+  beaconBeam: "xx-beacon-beam",
+  batonArc: "xx-baton-arc",
+  bellRing: "xx-bell-ring",
+  sandStream: "xx-sand-stream",
+  sandStreamB: "xx-sand-stream-b",
+  hourglassRock: "xx-hourglass-rock",
+  breatheInhale: "xx-breathe-inhale",
+  windIn: "xx-wind-in",
+  windInB: "xx-wind-in-b",
+  penScribble: "xx-pen-scribble",
+  propellerSpin: "xx-propeller-spin",
+  climbDiag: "xx-climb-diag",
+  dashFlow: "xx-dash-flow",
+  dashFlowRev: "xx-dash-flow-rev",
+  cloudDrift: "xx-cloud-drift",
+  wingFlap: "xx-wing-flap",
+  sparkle: "xx-sparkle",
+  sparkleB: "xx-sparkle-b",
+  arrowLift: "xx-arrow-lift",
+  heartRise: "xx-heart-rise",
+  highlightSweep: "xx-highlight-sweep",
+  tiltTwinA: "xx-tilt-twin-a",
+  tiltTwinB: "xx-tilt-twin-b",
+  alarmShake: "xx-alarm-shake",
+  checkPop1: "xx-check-pop-1",
+  checkPop2: "xx-check-pop-2",
+  checkPop3: "xx-check-pop-3",
+  letterPeek: "xx-letter-peek",
+  shutterFlash: "xx-shutter-flash",
+  shutterPress: "xx-shutter-press",
+  strum: "xx-strum",
+  sproutPerk: "xx-sprout-perk",
+} as const;
+
+export type XiaxueMotionClass = (typeof XIAXUE_MOTION)[keyof typeof XIAXUE_MOTION];
+
+/**
+ * Wrap SVG content in an animated `<g>` nested cleanly inside an optional
+ * static transform wrapper so CSS keyframes never clobber SVG transforms.
+ */
+export function motionGroup(
+  cls: XiaxueMotionClass | string,
+  inner: string,
+  opts?: { origin?: string; staticTransform?: string; filter?: string; opacity?: number },
+): string {
+  const styleAttr = opts?.origin ? ` style="transform-origin:${opts.origin}"` : "";
+  const filterAttr = opts?.filter ? ` filter="${opts.filter}"` : "";
+  const opacityAttr = opts?.opacity !== undefined ? ` opacity="${opts.opacity}"` : "";
+  const animNode = `<g class="${cls}"${styleAttr}${filterAttr}${opacityAttr}>${inner}</g>`;
+  if (opts?.staticTransform) {
+    return `<g transform="${opts.staticTransform}">${animNode}</g>`;
+  }
+  return animNode;
+}
+
+/** Shared animated ground shadow (shrinks & fades smoothly when character hops) */
+export function hopShadow(
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  color = "#D4C6B4",
+): string {
+  return `<ellipse class="xx-shadow-hop" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${color}" opacity="0.38" />`;
+}

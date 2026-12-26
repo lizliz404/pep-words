@@ -1,67 +1,363 @@
-/* Smooth, zero-jump-cut CSS micro-animations for Xiaxue-style SVG cards */
+/* ============================================================================
+   Xiaxue-Inspired Pure-Code SVG Motion Primitives
+   Smooth, expressive, zero-jump-cut CSS animations for all phrasal verb cards.
+
+   Rules:
+   - Every transform keyframe uses `transform-box: fill-box` and an explicit
+     `transform-origin` pivot so parts rotate around real physical joints.
+   - Always nest animated `<g class="xx-...">` inside static `<g transform="...">`
+     wrappers so CSS transforms NEVER override SVG transform attributes.
+   - Keep `prefers-reduced-motion: reduce` and `print` completely static.
+   ============================================================================ */
+
+/* --- Core expressive living motion (upgraded amplitudes) --- */
 @keyframes xx-breathe {
-  0%, 100% { transform: translateY(0px) scaleY(1); }
-  50% { transform: translateY(-2.5px) scaleY(1.015); }
+  0%, 100% { transform: translateY(0px) scale(1, 1); }
+  50% { transform: translateY(-4.5px) scale(1.022, 1.032); }
 }
 @keyframes xx-float {
-  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
-  50% { transform: translate(3px, -5.5px) rotate(2.8deg); }
+  0%, 100% { transform: translate(0px, 0px) rotate(-2deg); }
+  50% { transform: translate(5px, -11px) rotate(6deg); }
 }
 @keyframes xx-bob {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-3.5px); }
+  0%, 100% { transform: translateY(0px) scale(1.01, 0.99); }
+  50% { transform: translateY(-9.5px) scale(0.99, 1.02); }
 }
 @keyframes xx-sway {
-  0%, 100% { transform: rotate(-1.8deg); }
-  50% { transform: rotate(2.2deg); }
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6.5deg); }
 }
 @keyframes xx-head-up {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-3.5deg); }
+  0%, 100% { transform: translateY(1px) rotate(2deg); }
+  45%, 65% { transform: translateY(-4px) rotate(-15deg); }
 }
 @keyframes xx-lens {
-  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
-  50% { transform: translate(4px, -3px) rotate(3.5deg); }
+  0%, 100% { transform: translate(-4px, 2px) rotate(-5deg); }
+  50% { transform: translate(11px, -5px) rotate(8deg); }
 }
 @keyframes xx-pulse {
-  0%, 100% { opacity: 0.86; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.08); }
+  0%, 100% { opacity: 0.62; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.24); }
 }
 @keyframes xx-hop {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  35% { transform: translateY(-10px) rotate(-3deg); }
-  65% { transform: translateY(-6px) rotate(3deg); }
+  0%, 100% { transform: translateY(0px) rotate(0deg) scale(1.06, 0.92); }
+  14% { transform: translateY(-6px) rotate(-3deg) scale(0.96, 1.06); }
+  38% { transform: translateY(-22px) rotate(-6deg) scale(0.95, 1.06); }
+  62% { transform: translateY(-15px) rotate(6deg) scale(0.98, 1.03); }
+  86% { transform: translateY(0px) rotate(0deg) scale(1.08, 0.9); }
+}
+@keyframes xx-shadow-hop {
+  0%, 100% { transform: scaleX(1.08); opacity: 0.44; }
+  40% { transform: scaleX(0.62); opacity: 0.18; }
+  62% { transform: scaleX(0.74); opacity: 0.26; }
 }
 @keyframes xx-page-flip {
-  0%, 100% { transform: rotate(-6deg); }
-  50% { transform: rotate(9deg); }
+  0%, 100% { transform: rotate(-9deg); }
+  50% { transform: rotate(13deg); }
 }
 @keyframes xx-rain {
-  0% { transform: translate(0px, -4px); opacity: 0.45; }
-  50% { transform: translate(-2px, 4px); opacity: 0.72; }
-  100% { transform: translate(0px, -4px); opacity: 0.45; }
+  0% { transform: translate(8px, -20px); opacity: 0; }
+  18% { opacity: 0.85; }
+  80% { opacity: 0.78; }
+  100% { transform: translate(-12px, 32px); opacity: 0; }
 }
 @keyframes xx-flag {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-12deg); }
+  0%, 100% { transform: rotate(-28deg); }
+  42% { transform: rotate(12deg); }
+  60% { transform: rotate(3deg); }
+  78% { transform: rotate(10deg); }
 }
 @keyframes xx-photo-pop {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(4px); }
+  0%, 100% { transform: translateY(-22px); }
+  32%, 68% { transform: translateY(14px); }
+  86% { transform: translateY(-6px); }
 }
 
-.xx-svg .xx-breathe { transform-box: fill-box; transform-origin: 50% 92%; animation: xx-breathe 2.6s ease-in-out infinite; }
-.xx-svg .xx-float { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-float 2.8s ease-in-out infinite; }
-.xx-svg .xx-bob { transform-box: fill-box; transform-origin: 50% 85%; animation: xx-bob 2.2s ease-in-out infinite; }
-.xx-svg .xx-sway { transform-box: fill-box; transform-origin: 50% 85%; animation: xx-sway 3.1s ease-in-out infinite; }
-.xx-svg .xx-head-up { transform-box: fill-box; transform-origin: 50% 80%; animation: xx-head-up 2.6s ease-in-out infinite; }
-.xx-svg .xx-lens { transform-box: fill-box; transform-origin: 30% 60%; animation: xx-lens 2.5s ease-in-out infinite; }
-.xx-svg .xx-pulse { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-pulse 2.0s ease-in-out infinite; }
-.xx-svg .xx-hop { transform-box: fill-box; transform-origin: 50% 85%; animation: xx-hop 1.6s ease-in-out infinite; }
-.xx-svg .xx-page { transform-box: fill-box; transform-origin: 50% 85%; animation: xx-page-flip 2.0s ease-in-out infinite; }
-.xx-svg .xx-rain { animation: xx-rain 2.4s ease-in-out infinite; }
-.xx-svg .xx-flag { transform-box: fill-box; transform-origin: 90% 90%; animation: xx-flag 1.9s ease-in-out infinite; }
+/* --- Semantic phrasal-verb action primitives --- */
+@keyframes xx-lid-swing {
+  0%, 100% { transform: rotate(0deg); }
+  22%, 72% { transform: rotate(-54deg); }
+  82% { transform: rotate(-44deg); }
+}
+@keyframes xx-bin-bag-pop {
+  0%, 18%, 100% { transform: translateY(20px) scale(0.92); opacity: 0.7; }
+  44%, 66% { transform: translateY(-16px) scale(1.04); opacity: 1; }
+}
+@keyframes xx-lift-off {
+  0%, 100% { transform: translateY(6px) rotate(3deg); }
+  45%, 65% { transform: translateY(-19px) rotate(-10deg); }
+}
+@keyframes xx-pour-tilt {
+  0%, 100% { transform: rotate(-12deg) translate(-4px, 2px); }
+  35%, 68% { transform: rotate(16deg) translate(8px, -4px); }
+}
+@keyframes xx-gear-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes xx-gear-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes xx-eye-scan-lr {
+  0%, 100% { transform: translateX(-5.5px); }
+  50% { transform: translateX(6.5px); }
+}
+@keyframes xx-eye-scan-ud {
+  0%, 100% { transform: translateY(-5px); }
+  50% { transform: translateY(5.5px); }
+}
+@keyframes xx-eye-blink {
+  0%, 42%, 48%, 92%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(0.12); }
+}
+@keyframes xx-lean-right {
+  0%, 100% { transform: translateX(-5px) rotate(-2.5deg); }
+  50% { transform: translateX(9px) rotate(3.5deg); }
+}
+@keyframes xx-lamp-sweep {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(13deg); }
+}
+@keyframes xx-magnifier-sweep {
+  0%, 100% { transform: translate(0px, -22px) rotate(-5deg); }
+  33% { transform: translate(8px, -2px) rotate(3deg); }
+  66% { transform: translate(4px, 22px) rotate(6deg); }
+}
+@keyframes xx-page-fan-1 {
+  0%, 100% { transform: rotate(-12deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes xx-page-fan-2 {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(2deg); }
+}
+@keyframes xx-page-fan-3 {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(1deg); }
+}
+@keyframes xx-droplet-fall {
+  0% { transform: translate(0px, -10px) scale(0.85); opacity: 0; }
+  18% { opacity: 1; }
+  85% { opacity: 0.95; }
+  100% { transform: translate(18px, 44px) scale(1.05); opacity: 0; }
+}
+@keyframes xx-note-rise {
+  0% { transform: translate(0px, 14px) rotate(-10deg) scale(0.75); opacity: 0; }
+  22% { opacity: 1; }
+  80% { opacity: 0.92; }
+  100% { transform: translate(14px, -34px) rotate(12deg) scale(1.08); opacity: 0; }
+}
+@keyframes xx-ribbon-retract {
+  0%, 100% { transform: translateX(12px) scaleX(1.12); opacity: 1; }
+  55%, 70% { transform: translateX(-18px) scaleX(0.32); opacity: 0.72; }
+}
+@keyframes xx-beacon-pulse {
+  0% { transform: scale(0.65); opacity: 0.85; }
+  75% { transform: scale(1.68); opacity: 0.12; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+@keyframes xx-beacon-beam {
+  0%, 100% { transform: rotate(-22deg); opacity: 0.5; }
+  50% { transform: rotate(16deg); opacity: 0.88; }
+}
+@keyframes xx-baton-arc {
+  0%, 100% { transform: translate(-48px, 26px) rotate(-26deg); }
+  45% { transform: translate(0px, -16px) rotate(12deg); }
+  72% { transform: translate(48px, 28px) rotate(42deg); }
+  85% { transform: translate(42px, 22px) rotate(36deg); }
+}
+@keyframes xx-bell-ring {
+  0%, 58%, 100% { transform: rotate(0deg) translateY(0px); }
+  68% { transform: rotate(-9deg) translateY(-5px); }
+  76% { transform: rotate(9deg) translateY(-2px); }
+  84% { transform: rotate(-6deg) translateY(0px); }
+  92% { transform: rotate(4deg) translateY(0px); }
+}
+@keyframes xx-sand-stream {
+  0% { transform: translateY(-6px) scale(0.8); opacity: 0; }
+  20% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(36px) scale(1); opacity: 0; }
+}
+@keyframes xx-hourglass-rock {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(14deg); }
+}
+@keyframes xx-breathe-inhale {
+  0%, 100% { transform: scale(0.95, 0.94) translateX(2px); }
+  48%, 62% { transform: scale(1.08, 1.1) translateX(-4px); }
+}
+@keyframes xx-wind-in {
+  0% { transform: translateX(26px) scaleX(1.18); opacity: 0; }
+  25% { opacity: 0.95; }
+  80% { opacity: 0.9; }
+  100% { transform: translateX(-16px) scaleX(0.35); opacity: 0; }
+}
+@keyframes xx-pen-scribble {
+  0%, 100% { transform: translate(-24px, -16px) rotate(-6deg); }
+  20% { transform: translate(-4px, -10px) rotate(4deg); }
+  38% { transform: translate(-22px, 6px) rotate(-4deg); }
+  58% { transform: translate(4px, 12px) rotate(6deg); }
+  78% { transform: translate(-18px, 24px) rotate(-3deg); }
+}
+@keyframes xx-propeller-spin {
+  0%, 100% { transform: scaleY(1); opacity: 0.95; }
+  50% { transform: scaleY(0.18); opacity: 0.5; }
+}
+@keyframes xx-climb-diag {
+  0%, 100% { transform: translate(-20px, 14px); }
+  50% { transform: translate(18px, -16px); }
+}
+@keyframes xx-dash-flow {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes xx-dash-flow-rev {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 24; }
+}
+@keyframes xx-cloud-drift {
+  0%, 100% { transform: translateX(-10px); }
+  50% { transform: translateX(12px); }
+}
+@keyframes xx-wing-flap {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(16deg); }
+}
+@keyframes xx-sparkle {
+  0%, 100% { transform: scale(0.55) rotate(-18deg); opacity: 0.45; }
+  50% { transform: scale(1.28) rotate(22deg); opacity: 1; }
+}
+@keyframes xx-arrow-lift {
+  0% { transform: translateY(12px); opacity: 0; }
+  25% { opacity: 1; }
+  78% { opacity: 0.9; }
+  100% { transform: translateY(-18px); opacity: 0; }
+}
+@keyframes xx-heart-rise {
+  0% { transform: translateY(8px) scale(0.75); opacity: 0; }
+  25% { opacity: 1; }
+  80% { opacity: 0.9; }
+  100% { transform: translateY(-28px) scale(1.18); opacity: 0; }
+}
+@keyframes xx-highlight-sweep {
+  0%, 100% { transform: scaleX(0.32); opacity: 0.65; }
+  45%, 65% { transform: scaleX(1.04); opacity: 1; }
+}
+@keyframes xx-tilt-twin-a {
+  0%, 100% { transform: rotate(-4deg) translateY(0px); }
+  50% { transform: rotate(7deg) translateY(-7px); }
+}
+@keyframes xx-tilt-twin-b {
+  0%, 100% { transform: rotate(4deg) translateY(0px); }
+  50% { transform: rotate(-7deg) translateY(-7px); }
+}
+@keyframes xx-alarm-shake {
+  0%, 100% { transform: scale(0.92) rotate(-4deg); opacity: 0.55; }
+  25% { transform: scale(1.16) rotate(5deg); opacity: 1; }
+  50% { transform: scale(1.04) rotate(-5deg); opacity: 0.85; }
+  75% { transform: scale(1.2) rotate(4deg); opacity: 1; }
+}
+@keyframes xx-check-pop {
+  0%, 18%, 100% { transform: scale(0.88); opacity: 0.55; }
+  36%, 68% { transform: scale(1.28); opacity: 1; }
+}
+@keyframes xx-letter-peek {
+  0%, 100% { transform: translateY(6px) rotate(-8deg); }
+  45%, 65% { transform: translateY(-13px) rotate(4deg); }
+}
+@keyframes xx-shutter-flash {
+  0%, 58%, 100% { transform: scale(0.5); opacity: 0; }
+  66% { transform: scale(1.45); opacity: 0.85; }
+  78% { transform: scale(1.8); opacity: 0; }
+}
+@keyframes xx-shutter-press {
+  0%, 56%, 100% { transform: translateY(0px); }
+  64% { transform: translateY(5px); }
+}
+@keyframes xx-strum {
+  0%, 100% { transform: rotate(-7deg) translateY(0px); }
+  25% { transform: rotate(6deg) translateY(-4px); }
+  50% { transform: rotate(-5deg) translateY(-2px); }
+  75% { transform: rotate(8deg) translateY(-6px); }
+}
+@keyframes xx-sprout-perk {
+  0%, 100% { transform: scale(0.96, 0.94) rotate(-3deg); }
+  50% { transform: scale(1.06, 1.1) rotate(5deg); }
+}
+
+/* --- Class bindings (explicit fill-box + joint pivots) --- */
+.xx-svg .xx-breathe { transform-box: fill-box; transform-origin: 50% 92%; animation: xx-breathe 2.2s ease-in-out infinite; }
+.xx-svg .xx-float { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-float 2.2s ease-in-out infinite; }
+.xx-svg .xx-bob { transform-box: fill-box; transform-origin: 50% 85%; animation: xx-bob 1.7s ease-in-out infinite; }
+.xx-svg .xx-sway { transform-box: fill-box; transform-origin: 50% 88%; animation: xx-sway 2.2s ease-in-out infinite; }
+.xx-svg .xx-head-up { transform-box: fill-box; transform-origin: 48% 82%; animation: xx-head-up 2.0s ease-in-out infinite; }
+.xx-svg .xx-lens { transform-box: fill-box; transform-origin: 30% 60%; animation: xx-lens 2.2s ease-in-out infinite; }
+.xx-svg .xx-pulse { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-pulse 1.5s ease-in-out infinite; }
+.xx-svg .xx-hop { transform-box: fill-box; transform-origin: 50% 92%; animation: xx-hop 1.4s ease-in-out infinite; }
+.xx-svg .xx-shadow-hop { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-shadow-hop 1.4s ease-in-out infinite; }
+.xx-svg .xx-page { transform-box: fill-box; transform-origin: 20% 90%; animation: xx-page-flip 1.9s ease-in-out infinite; }
+.xx-svg .xx-rain { animation: xx-rain 1.15s linear infinite; }
+.xx-svg .xx-rain-b { animation: xx-rain 1.15s linear -0.58s infinite; }
+.xx-svg .xx-flag { transform-box: fill-box; transform-origin: 92% 92%; animation: xx-flag 1.3s ease-in-out infinite; }
 .xx-svg .xx-photo { transform-box: fill-box; transform-origin: 50% 0%; animation: xx-photo-pop 2.4s ease-in-out infinite; }
+
+.xx-svg .xx-lid-swing { transform-box: fill-box; transform-origin: 8% 92%; animation: xx-lid-swing 2.2s ease-in-out infinite; }
+.xx-svg .xx-bin-bag-pop { transform-box: fill-box; transform-origin: 50% 90%; animation: xx-bin-bag-pop 2.2s ease-in-out infinite; }
+.xx-svg .xx-lift-off { transform-box: fill-box; transform-origin: 50% 80%; animation: xx-lift-off 2.1s ease-in-out infinite; }
+.xx-svg .xx-pour-tilt { transform-box: fill-box; transform-origin: 48% 68%; animation: xx-pour-tilt 1.9s ease-in-out infinite; }
+.xx-svg .xx-gear-cw { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-gear-cw 2.6s linear infinite; }
+.xx-svg .xx-gear-ccw { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-gear-ccw 2.2s linear infinite; }
+.xx-svg .xx-eye-scan-lr { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-eye-scan-lr 1.9s ease-in-out infinite; }
+.xx-svg .xx-eye-scan-ud { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-eye-scan-ud 2.0s ease-in-out infinite; }
+.xx-svg .xx-eye-blink { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-eye-blink 3.0s ease-in-out infinite; }
+.xx-svg .xx-lean-right { transform-box: fill-box; transform-origin: 48% 92%; animation: xx-lean-right 1.9s ease-in-out infinite; }
+.xx-svg .xx-lamp-sweep { transform-box: fill-box; transform-origin: 14% 88%; animation: xx-lamp-sweep 2.2s ease-in-out infinite; }
+.xx-svg .xx-magnifier-sweep { transform-box: fill-box; transform-origin: 50% 55%; animation: xx-magnifier-sweep 2.4s ease-in-out infinite; }
+.xx-svg .xx-page-fan-1 { transform-box: fill-box; transform-origin: 20% 90%; animation: xx-page-fan-1 2.0s ease-in-out infinite; }
+.xx-svg .xx-page-fan-2 { transform-box: fill-box; transform-origin: 20% 90%; animation: xx-page-fan-2 2.0s ease-in-out -0.25s infinite; }
+.xx-svg .xx-page-fan-3 { transform-box: fill-box; transform-origin: 20% 90%; animation: xx-page-fan-3 2.0s ease-in-out -0.5s infinite; }
+.xx-svg .xx-droplet-fall { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-droplet-fall 1.05s linear infinite; }
+.xx-svg .xx-droplet-fall-b { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-droplet-fall 1.05s linear -0.52s infinite; }
+.xx-svg .xx-droplet-fall-c { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-droplet-fall 1.05s linear -0.28s infinite; }
+.xx-svg .xx-note-rise { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-note-rise 1.9s ease-out infinite; }
+.xx-svg .xx-note-rise-b { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-note-rise 2.2s ease-out -0.95s infinite; }
+.xx-svg .xx-ribbon-retract { transform-box: fill-box; transform-origin: 0% 50%; animation: xx-ribbon-retract 1.9s ease-in-out infinite; }
+.xx-svg .xx-beacon-pulse { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-beacon-pulse 1.8s ease-out infinite; }
+.xx-svg .xx-beacon-pulse-b { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-beacon-pulse 1.8s ease-out -0.9s infinite; }
+.xx-svg .xx-beacon-beam { transform-box: fill-box; transform-origin: 90% 50%; animation: xx-beacon-beam 2.6s ease-in-out infinite; }
+.xx-svg .xx-baton-arc { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-baton-arc 1.9s ease-in-out infinite; }
+.xx-svg .xx-bell-ring { transform-box: fill-box; transform-origin: 50% 92%; animation: xx-bell-ring 1.9s ease-in-out infinite; }
+.xx-svg .xx-sand-stream { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-sand-stream 0.95s linear infinite; }
+.xx-svg .xx-sand-stream-b { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-sand-stream 0.95s linear -0.48s infinite; }
+.xx-svg .xx-hourglass-rock { transform-box: fill-box; transform-origin: 50% 88%; animation: xx-hourglass-rock 2.2s ease-in-out infinite; }
+.xx-svg .xx-breathe-inhale { transform-box: fill-box; transform-origin: 48% 92%; animation: xx-breathe-inhale 1.9s ease-in-out infinite; }
+.xx-svg .xx-wind-in { transform-box: fill-box; transform-origin: 0% 50%; animation: xx-wind-in 1.35s linear infinite; }
+.xx-svg .xx-wind-in-b { transform-box: fill-box; transform-origin: 0% 50%; animation: xx-wind-in 1.35s linear -0.68s infinite; }
+.xx-svg .xx-pen-scribble { transform-box: fill-box; transform-origin: 50% 80%; animation: xx-pen-scribble 2.0s ease-in-out infinite; }
+.xx-svg .xx-propeller-spin { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-propeller-spin 0.28s linear infinite; }
+.xx-svg .xx-climb-diag { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-climb-diag 2.2s ease-in-out infinite; }
+.xx-svg .xx-dash-flow { stroke-dasharray: 6 6; animation: xx-dash-flow 0.9s linear infinite; }
+.xx-svg .xx-dash-flow-rev { stroke-dasharray: 6 6; animation: xx-dash-flow-rev 0.9s linear infinite; }
+.xx-svg .xx-cloud-drift { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-cloud-drift 2.8s ease-in-out infinite; }
+.xx-svg .xx-wing-flap { transform-box: fill-box; transform-origin: 72% 28%; animation: xx-wing-flap 1.2s ease-in-out infinite; }
+.xx-svg .xx-sparkle { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-sparkle 1.4s ease-in-out infinite; }
+.xx-svg .xx-sparkle-b { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-sparkle 1.4s ease-in-out -0.7s infinite; }
+.xx-svg .xx-arrow-lift { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-arrow-lift 1.35s ease-out infinite; }
+.xx-svg .xx-heart-rise { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-heart-rise 1.9s ease-out infinite; }
+.xx-svg .xx-highlight-sweep { transform-box: fill-box; transform-origin: 0% 50%; animation: xx-highlight-sweep 2.1s ease-in-out infinite; }
+.xx-svg .xx-tilt-twin-a { transform-box: fill-box; transform-origin: 50% 94%; animation: xx-tilt-twin-a 1.85s ease-in-out infinite; }
+.xx-svg .xx-tilt-twin-b { transform-box: fill-box; transform-origin: 50% 94%; animation: xx-tilt-twin-b 1.85s ease-in-out infinite; }
+.xx-svg .xx-alarm-shake { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-alarm-shake 1.4s ease-in-out infinite; }
+.xx-svg .xx-check-pop-1 { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-check-pop 2.4s ease-in-out 0s infinite; }
+.xx-svg .xx-check-pop-2 { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-check-pop 2.4s ease-in-out 0.45s infinite; }
+.xx-svg .xx-check-pop-3 { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-check-pop 2.4s ease-in-out 0.9s infinite; }
+.xx-svg .xx-letter-peek { transform-box: fill-box; transform-origin: 50% 80%; animation: xx-letter-peek 1.75s ease-in-out infinite; }
+.xx-svg .xx-shutter-flash { transform-box: fill-box; transform-origin: 50% 50%; animation: xx-shutter-flash 2.4s ease-out infinite; }
+.xx-svg .xx-shutter-press { transform-box: fill-box; transform-origin: 50% 90%; animation: xx-shutter-press 2.4s ease-in-out infinite; }
+.xx-svg .xx-strum { transform-box: fill-box; transform-origin: 50% 82%; animation: xx-strum 1.5s ease-in-out infinite; }
+.xx-svg .xx-sprout-perk { transform-box: fill-box; transform-origin: 50% 94%; animation: xx-sprout-perk 1.9s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce), print {
   .xx-svg * { animation: none !important; }
