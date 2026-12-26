@@ -28,12 +28,16 @@
 - 中英文界面切换
 - 原始 Markdown 词表阅读
 
-## 页面入口
+## 信息架构与页面入口
 
-- `#/middle-school`：初中词汇学习
-- `#/primary-school`：小学词汇学习
-- `#/docs/middle-school`：初中词表原文
-- `#/docs/primary-school`：小学词表原文
+详见根目录权威蓝图：**[`IA.md`](./IA.md)** 与 **[`USER_JOURNEY.md`](./USER_JOURNEY.md)**。
+
+- `/`：首页学习中枢（全局 `⌘K` 搜词、继续上次学习、高频短语课与分级词库直达）
+- `/vocab/:track`：教材同步词库（`pep-3-1` / `pep-3-2` / `primary-school` / `middle-school`）
+- `/phrases` · `/phrases/:pack`：高频动词短语视觉课（`look` / `take` / `get` 36 张纯代码动态卡）
+- `/reading/:stage`：教材词表原文速查（`primary-school` / `middle-school`）
+- `/studio`：自建闪卡、Quizlet 粘贴导入、免登录 URL 分享与 A4 双面打印工坊
+- 向后兼容：所有历史路径（`/lesson-look`、`/#/primary-school`、`/#/middle-school`、`/#/docs/*`、`/#/custom`）与 535 个 `/seo/**` 静态页面均自动无缝兼容。
 
 ## 技术栈
 

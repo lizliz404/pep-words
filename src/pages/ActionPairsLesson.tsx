@@ -51,6 +51,14 @@ type LessonMode = "grid" | "cards";
 interface ActionPairsLessonProps {
   /** Optional pack ID extracted from route path (e.g. /phrases/:packId). */
   routePackId?: string;
+  /** When embedded inside unified App shell, omit duplicate top header. */
+  embedded?: boolean;
+  /** Optional locale passed from unified App shell. */
+  locale?: import("@/types").Locale;
+  /** Client-side pack selection handler from unified router. */
+  onSelectPack?: (packId: string) => void;
+  /** Client-side navigation back to /phrases hub. */
+  onBackToHub?: () => void;
 }
 
 function readInitialPackId(packs: ResolvedPhrasePack[], routePackId?: string): string {
@@ -87,8 +95,14 @@ function syncPackUrl(nextPackId: string, defaultPackId: string) {
   window.history.replaceState({}, "", url.toString());
 }
 
-export default function ActionPairsLesson({ routePackId }: ActionPairsLessonProps) {
-  const locale = getStoredLocale();
+export default function ActionPairsLesson({
+  routePackId,
+  embedded = false,
+  locale: localeProp,
+  onSelectPack,
+  onBackToHub,
+}: ActionPairsLessonProps) {
+  const locale = localeProp ?? getStoredLocale();
   const isZh = locale === "zh";
   const dictionary = getDictionary(locale);
 
@@ -103,6 +117,16 @@ export default function ActionPairsLesson({ routePackId }: ActionPairsLessonProp
     () => packs.find((p) => p.id === activePackId) ?? packs[0],
     [activePackId, packs],
   );
+
+  // Sync activePackId when routePackId prop changes via client-side router.
+  useEffect(() => {
+    if (routePackId) {
+      const match = packs.find((p) => p.id.toLowerCase() === routePackId.toLowerCase());
+      if (match && match.id !== activePackId) {
+        setActivePackId(match.id);
+      }
+    }
+  }, [routePackId, packs]);
 
   // Keep activePackId valid if a custom pack is reverted or removed.
   useEffect(() => {
@@ -405,7 +429,8 @@ export default function ActionPairsLesson({ routePackId }: ActionPairsLessonProp
   }
 
   return (
-    <div className="min-h-screen">
+    <div className={embedded ? "" : "min-h-screen"}>
+      {!embedded && (
       <header className="pt-6 sm:pt-8">
         <div className="container">
           <div className="flex flex-col gap-5">
@@ -450,8 +475,23 @@ export default function ActionPairsLesson({ routePackId }: ActionPairsLessonProp
           </div>
         </div>
       </header>
+      )}
 
-      <main className="container py-7 sm:py-9">
+      <main className={embedded ? "pb-8" : "container py-7 sm:py-9"}>
+        {embedded && onBackToHub && (
+          <div className="mb-4 flex items-center gap-2 text-xs font-medium text-[#7a6d5e]">
+            <button
+              type="button"
+              onClick={onBackToHub}
+              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 transition hover:bg-[#efe7da] hover:text-[#241f1a]"
+            >
+              <ChevronLeftIcon className="h-3.5 w-3.5" />
+              <span>{isZh ? "全部短语课" : "All phrase packs"}</span>
+            </button>
+            <span>/</span>
+            <span className="font-semibold text-[#312a22]">{isZh ? activePack.tabZh : activePack.tabEn}</span>
+          </div>
+        )}
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.22em] text-sky-700/90">

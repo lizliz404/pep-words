@@ -63,8 +63,12 @@ export default function VocabularyLearner({
   const favorites = useFavorites(dataset);
   const quiz = useQuiz();
 
-  const [searchQuery, setSearchQuery] = useState("");
+  const initialQueryParam = queryParams?.get("q") ?? "";
+  const [searchQuery, setSearchQuery] = useState(initialQueryParam);
   const deferredSearchQuery = useDeferredValue(searchQuery);
+  useEffect(() => {
+    if (initialQueryParam) setSearchQuery(initialQueryParam);
+  }, [initialQueryParam]);
   const initialLetterParam = queryParams?.get("unit") || queryParams?.get("letter");
   const initialModeParam = queryParams?.get("mode");
   const [selectedLetter, setSelectedLetter] = useState(() => {

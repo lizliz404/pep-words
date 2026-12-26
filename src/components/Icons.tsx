@@ -211,3 +211,54 @@ export function LayersIcon(props: IconProps) {
     <path key="c" d="M3.5 16.5L12 21l8.5-4.5" />
   );
 }
+
+
+/* Iconoir-style linear icons for 100x Unified IA & Navigation */
+export function HomeIcon(props: IconProps) {
+  return icon(
+    props,
+    <path key="a" d="M3 10.5L12 3l9 7.5" />,
+    <path key="b" d="M5.5 9.5V19a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V9.5" />,
+    <path key="c" d="M10 21v-6h4v6" />
+  );
+}
+
+export function SparklesIcon(props: IconProps) {
+  return icon(
+    props,
+    <path key="a" d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3z" />,
+    <path key="b" d="M19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16z" />
+  );
+}
+
+export function ArrowRightIcon(props: IconProps) {
+  return icon(
+    props,
+    <path key="a" d="M5 12h14" />,
+    <path key="b" d="M13 6l6 6-6 6" />
+  );
+}
+
+
+export function ClockIcon(props: IconProps) {
+  return icon(
+    props,
+    <circle key="a" cx="12" cy="12" r="8.5" />,
+    <path key="b" d="M12 7.5V12l3 2" />
+  );
+}
+
+export function LanguageIcon(props: IconProps) {
+  return icon(
+    props,
+    <path key="a" d="M3 5h9M7.5 3v2M5 5c0 4 2.5 7 6 8.5M10 5c-.7 3.2-2.7 6-5.5 7.8" />,
+    <path key="b" d="M13 20l3.5-9 3.5 9M14.3 16.8h4.4" />
+  );
+}
+
+export function WrenchIcon(props: IconProps) {
+  return icon(
+    props,
+    <path key="a" d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-5.6 5.6a1.6 1.6 0 1 0 2.3 2.3l5.6-5.6a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.3-2.3 2.3-2.3z" />
+  );
+}

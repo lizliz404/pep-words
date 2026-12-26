@@ -304,7 +304,21 @@ def build_index(urls: list[str]) -> None:
 
 
 def write_sitemap(urls: Iterable[str]) -> None:
-    static_urls = [SITE_URL + "/", SITE_URL + "/legacy-blue"]
+    static_urls = [
+        SITE_URL + "/",
+        SITE_URL + "/vocab/pep-3-1",
+        SITE_URL + "/vocab/pep-3-2",
+        SITE_URL + "/vocab/primary-school",
+        SITE_URL + "/vocab/middle-school",
+        SITE_URL + "/phrases",
+        SITE_URL + "/phrases/look",
+        SITE_URL + "/phrases/take",
+        SITE_URL + "/phrases/get",
+        SITE_URL + "/reading/primary-school",
+        SITE_URL + "/reading/middle-school",
+        SITE_URL + "/studio",
+        SITE_URL + "/legacy-blue",
+    ]
     all_urls = static_urls + list(urls)
     body = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
     body += "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
