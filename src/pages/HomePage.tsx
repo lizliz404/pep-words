@@ -1,22 +1,20 @@
+import HomeInlineSearch from "@/components/HomeInlineSearch";
 import {
   ArrowRightIcon,
   ClockIcon,
   FileTextIcon,
   LayersIcon,
-  SearchIcon,
 } from "@/components/Icons";
 import MochiCardArt from "@/components/MochiCardArt";
 import { resolveAllPacks } from "@/data/phrase-packs/registry";
 import { getLearningSummaryStats, loadRecentLearning } from "@/lib/learning-progress";
 import { loadPhraseOverlay } from "@/lib/phrase-packs/overlay-store";
-import { prewarmSearchIndex } from "@/lib/search-store";
 import type { DatasetKey, Locale } from "@/types";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 
 interface HomePageProps {
   locale: Locale;
   onNavigate: (path: string) => void;
-  onOpenSearch: (initialQuery?: string) => void;
 }
 
 const VOCAB_TRACKS: Array<{
@@ -103,50 +101,9 @@ const PACK_SHOWCASE_META: Record<
   },
 };
 
-const QUICK_CHIPS: Array<{ query: string; hintZh?: string; hintEn?: string }> = [
-  { query: "went", hintZh: "→ go", hintEn: "→ go" },
-  { query: "libary", hintZh: "容错", hintEn: "typo" },
-  { query: "三上 U2", hintZh: "单元", hintEn: "unit" },
-  { query: "get over" },
-  { query: "look after" },
-  { query: "起床" },
-];
-
-const PLACEHOLDER_ROTATION_ZH = [
-  "搜 library、get over，或中文「起床」…",
-  "输变形词也能还原：went → go、libraries → library…",
-  "拼错也能出：试试 libary、beutiful…",
-  "按年级单元直搜：三上 U2、三下 U5、初中…",
-];
-
-const PLACEHOLDER_ROTATION_EN = [
-  "Search library, get over, or Chinese meanings…",
-  "Inflections supported: went → go, libraries → library…",
-  "Typo-tolerant: try libary or beutiful…",
-  "Jump by grade or unit: PEP 3A U2, Primary, Middle…",
-];
-
-export default function HomePage({ locale, onNavigate, onOpenSearch }: HomePageProps) {
+export default function HomePage({ locale, onNavigate }: HomePageProps) {
   const isZh = locale === "zh";
   const packs = useMemo(() => resolveAllPacks(loadPhraseOverlay()), []);
-  const [placeholderIdx, setPlaceholderIdx] = useState(0);
-  const [searchHovered, setSearchHovered] = useState(false);
-
-  const placeholders = isZh ? PLACEHOLDER_ROTATION_ZH : PLACEHOLDER_ROTATION_EN;
-
-  useEffect(() => {
-    if (searchHovered) return;
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
-    const timer = window.setInterval(() => {
-      setPlaceholderIdx((prev) => (prev + 1) % placeholders.length);
-    }, 3400);
-    return () => window.clearInterval(timer);
-  }, [searchHovered, placeholders.length]);
   const recent = useMemo(() => loadRecentLearning(), []);
   const stats = useMemo(() => getLearningSummaryStats(), []);
 
@@ -176,63 +133,8 @@ export default function HomePage({ locale, onNavigate, onOpenSearch }: HomePageP
               : "4,200+ primary and middle school words alongside illustrated verb phrases. Search below, or pick a shelf."}
           </p>
 
-          {/* Lively Floating Warm-Paper Search Bar (Focused Elevation) */}
-          <div className="mt-9 max-w-2xl">
-            <button
-              type="button"
-              onClick={() => onOpenSearch("")}
-              onMouseEnter={() => {
-                setSearchHovered(true);
-                prewarmSearchIndex(true);
-              }}
-              onMouseLeave={() => setSearchHovered(false)}
-              onFocus={() => prewarmSearchIndex(true)}
-              className="group relative flex w-full items-center justify-between gap-3 rounded-2xl border border-[rgba(31,27,22,0.14)] bg-[#fdfbf7] px-3.5 py-3 text-left shadow-[0_2px_4px_rgba(31,27,22,0.04),0_14px_32px_-16px_rgba(92,74,54,0.18)] transition-all duration-200 hover:-translate-y-[1.5px] hover:border-[var(--accent-copper)]/60 hover:shadow-[0_4px_10px_rgba(31,27,22,0.06),0_20px_40px_-16px_rgba(154,90,46,0.22)] active:translate-y-0 sm:px-4 sm:py-3.5"
-            >
-              <span className="flex min-w-0 flex-1 items-center gap-3.5">
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#f3ece0] text-[var(--accent-copper)] transition-colors duration-200 group-hover:bg-[#ecdcc6]">
-                  <SearchIcon className="h-[18px] w-[18px]" />
-                </span>
-                <span className="relative flex min-w-0 flex-1 flex-col">
-                  <span
-                    key={placeholderIdx}
-                    className="animate-fade-in truncate text-[14px] font-normal text-[var(--ink-secondary)] transition-colors group-hover:text-[var(--ink-primary)] sm:text-[15px]"
-                  >
-                    {placeholders[placeholderIdx]}
-                  </span>
-                </span>
-              </span>
-
-              <span className="flex shrink-0 items-center gap-2">
-                <span className="hidden text-[11px] tabular-nums text-[var(--ink-muted)] sm:inline">
-                  {isZh ? "4,480+ 词" : "4,480+"}
-                </span>
-                <kbd className="hidden shrink-0 rounded-lg border border-[rgba(31,27,22,0.16)] border-b-[2px] bg-[#f6f1e8] px-2 py-1 font-mono text-[11px] font-medium leading-none text-[var(--ink-secondary)] shadow-[0_1px_0_rgba(31,27,22,0.05)] transition-colors group-hover:border-[var(--accent-copper)]/40 group-hover:text-[var(--ink-primary)] sm:inline-block">
-                  ⌘K
-                </kbd>
-              </span>
-            </button>
-
-            <div className="mt-3.5 flex flex-wrap items-center gap-1.5 text-xs">
-              <span className="mr-1 text-[var(--ink-muted)]">{isZh ? "试试查" : "Try"}</span>
-              {QUICK_CHIPS.map((chip) => (
-                <button
-                  key={chip.query}
-                  type="button"
-                  onMouseEnter={() => prewarmSearchIndex(true)}
-                  onClick={() => onOpenSearch(chip.query)}
-                  className="group/chip inline-flex items-center gap-1 rounded-full border border-[var(--rule)] bg-[#fbf8f2]/90 px-2.5 py-1 text-[var(--ink-secondary)] shadow-[0_1px_2px_rgba(31,27,22,0.03)] transition-all duration-150 hover:-translate-y-[0.5px] hover:border-[var(--accent-copper)]/55 hover:bg-[#fdfbf7] hover:text-[var(--ink-primary)] hover:shadow-[0_4px_10px_-4px_rgba(92,74,54,0.16)]"
-                >
-                  <span className="font-medium">{chip.query}</span>
-                  {(chip.hintZh || chip.hintEn) && (
-                    <span className="text-[10px] text-[var(--ink-muted)] transition-colors group-hover/chip:text-[var(--accent-copper)]">
-                      {isZh ? chip.hintZh : chip.hintEn}
-                    </span>
-                  )}
-                </button>
-              ))}
-            </div>
-          </div>
+          {/* Direct Inline Warm-Paper Search (No Modal Curtain, Zero Geek Clutter) */}
+          <HomeInlineSearch locale={locale} onNavigate={onNavigate} />
 
           {/* Inline Hairline Resume Strip — No Nested Card */}
           <div className="mt-10 flex flex-col gap-3 border-t border-[var(--rule)] pt-6 sm:flex-row sm:items-center sm:justify-between">

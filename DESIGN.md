@@ -18,7 +18,7 @@ We do **not** reject cards or soft drop shadows—well-crafted cards with warm l
    - The 4 PEP Graded Wordlists, Full Wordlist Reference, Custom Studio entry, and dictionary word list rows are laid out as **open grids and lists separated by `1px` hairline rules (`rgba(31, 27, 22, 0.11)`)**, tabular index numbers (`01–04`), and restrained hover ink shifts.
 3. **Micro-Elevated Paper Cards + Soft Warm Shadows for Focal Points & Physical Exhibits**.
    - Elevated warm-white paper surfaces (`#fdfbf7` / `#fbf8f2`) paired with **soft, multi-layered warm shadows** (`rgba(92, 74, 54, 0.14–0.22)`) and subtle hover lift (`-1.5px`) are intentionally used where the eye and hand should land first:
-     - **Primary interactive focal points**: the Home Hero search bar (with tactile `⌘K` keycap & rotating examples) and the focused `⌘K` search modal sheet.
+     - **Primary interactive focal points**: the Home Hero direct inline search input and its soft-elevated paper results panel (plus the calm secondary-page search overlay).
      - **Physical exhibits**: illustrated phrase cards & gallery previews (`look`, `take`, `get`) and interactive flip flashcards (`VocabularyLearner` card mode).
    - Keep the ratio crisp: 1–2 elevated focal cards per viewport surrounded by open hairline breathing room, never a wall of identical shadowed boxes.
 
@@ -33,7 +33,7 @@ We do **not** reject cards or soft drop shadows—well-crafted cards with warm l
 | **Display & Headwords** | `--font-display` | `"Newsreader", "Noto Serif SC", Georgia, "Songti SC", serif` | 400–600 (Latin optical `opsz 6..72`, italic 400) / 500–700 (CJK) | `Newsreader` is an optical-size editorial serif with warm bookish poise; `Noto Serif SC` matches its stroke contrast and warm weight without looking brittle. Used for `h1–h3`, English dictionary headwords, and italic index numerals. |
 | **UI & Reading Body** | `--font-sans` | `"Inter", "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif` | 400, 500, 600 | Clean humanist-neutral sans with balanced Chinese center-of-gravity (中宫) and crisp punctuation. Eliminates the jagged, cramped Songti body text that previously hurt legibility at 13–16px. |
 | **IPA Phonetics** | `--font-ipa` | `"Noto Sans", "Inter", "Lucida Sans Unicode", sans-serif` | 400, 500 | Verified `latin-ext` `U+0100–02BA` + `U+02BD–02FF` coverage includes 100% of English IPA symbols (`ə ʊ ɪ ʌ æ ɔ ɜ ŋ θ ð ʃ ʒ ˈ ˌ ː`). Never use `font-mono` for IPA. |
-| **Shortcuts / Code** | `--font-mono` | `ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace` | 400, 500 | Strictly for `⌘K` keycaps and technical snippets only. |
+| **Code / Snippets** | `--font-mono` | `ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace` | 400, 500 | Strictly for technical snippets only—never scatter keycaps across student-facing UI. |
 
 ### 2.2 Mainland China + Global Delivery Strategy
 
@@ -113,3 +113,21 @@ We do **not** reject cards or soft drop shadows—well-crafted cards with warm l
 Phrase packs are physical exhibits with distinct, non-diluted art directions:
 - **`look` & `take`**: Mochi / Xiaxue-inspired illustrated object-creature & motion SVG cards (`src/lib/mochi-engine.ts`). Every card has an independent silhouette—never reuse a generic egg body.
 - **`get`**: Blind-box humanoid art-toy figurine SVG cards (`src/lib/sumi-toy-engine.ts`). Matte soft-vinyl shading, translucent resin props, and diorama bases.
+
+---
+
+## 8. Zero-Pressure Direct Search for Students & Teachers（面向师生的零压直搜原则）
+
+PEP Words serves ordinary primary and middle school students and English teachers across China—not power-user developers. Search must feel as natural and unintimidating as opening a paper dictionary:
+
+1. **Inline Direct Search First on Home（首页原位直搜优先）**:
+   - The Home Hero search bar is a **real `<input>`** where anyone can type immediately. Results unfold gently in a warm-white paper panel directly beneath the input—**never** hijacking the screen with a dark-curtain modal on click.
+   - Inside the idle input: left quiet search icon + one short static placeholder (`查单词或中文，如 library、起床`) + **empty right side** (only a clean clear `×` button appears after typing). Below the input: at most one plain-text line of 3 examples (`试试：library · get over · 起床`), zero bordered capsules.
+2. **Hide Geek Shortcuts & Engine Telemetry（隐藏极客快捷键与耗时噪音）**:
+   - Never display `⌘K`, `Tab 切换`, `↑↓ 选择 ↵ 直达 → 就地朗读 Esc 关闭`, `4,480+ 词`, or `0.8 ms` latency readouts in user-facing UI.
+   - Keyboard shortcuts (`⌘K`, `/`, `↑↓`, `Enter`, `Esc`, `Shift+Space`) still work silently in the background for keyboard users without intimidating everyone else.
+3. **Smart Engine Silently Underneath, Calm Surface Above（后台智能，前台克制）**:
+   - Keep full <1 ms fuzzy typo tolerance (`libary` → `library`), inflection lemmatization (`went` → `go`), multi-word AND queries, and unit queries (`三上 U2`) 100% active underneath.
+   - Surface only quiet, plain-language hints (`原形`, `相近拼写`) rather than technical arrow badges or jargon.
+4. **Accessible, High-Contrast, Touch-Friendly Rows（无障碍与多端友好）**:
+   - Input uses `16px` font size to prevent mobile Safari auto-zoom; every result row pairs a generous clickable reading area (18–19px serif headword, IPA phonetics, 2-line Chinese meaning, concise grade source) with a dedicated sibling **≥44×44px** pronunciation button and standard `combobox` / `listbox` / `option` ARIA semantics.

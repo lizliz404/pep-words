@@ -152,13 +152,17 @@ export default function App() {
     prewarmSearchIndex(false);
   }, []);
 
-  // Global Cmd+K / Ctrl+K and "/" shortcuts for instant search
+  // Silent Cmd+K / Ctrl+K and "/" shortcuts: focus inline input on Home, open calm overlay elsewhere
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setSearchInitialQuery("");
-        setSearchOpen((prev) => !prev);
+        if (route.section === "home") {
+          window.dispatchEvent(new CustomEvent("pep-focus-home-search"));
+        } else {
+          setSearchInitialQuery("");
+          setSearchOpen((prev) => !prev);
+        }
         return;
       }
       if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
@@ -170,13 +174,17 @@ export default function App() {
           return;
         }
         e.preventDefault();
-        setSearchInitialQuery("");
-        setSearchOpen(true);
+        if (route.section === "home") {
+          window.dispatchEvent(new CustomEvent("pep-focus-home-search"));
+        } else {
+          setSearchInitialQuery("");
+          setSearchOpen(true);
+        }
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [route.section]);
 
   // Record recent learning entry for Home resume strip
   useEffect(() => {
@@ -371,15 +379,18 @@ export default function App() {
               type="button"
               onMouseEnter={() => prewarmSearchIndex(true)}
               onFocus={() => prewarmSearchIndex(true)}
-              onClick={() => openSearch("")}
-              aria-label={isZh ? "全局搜索" : "Search"}
-              className="inline-flex h-9 items-center gap-2 rounded-full border border-[#d6cbbb] bg-[#fbf7f0] px-3 text-xs font-medium text-[#5f564d] transition hover:border-[#9c5d30]/50 hover:text-[#241f1a]"
+              onClick={() => {
+                if (route.section === "home") {
+                  window.dispatchEvent(new CustomEvent("pep-focus-home-search"));
+                } else {
+                  openSearch("");
+                }
+              }}
+              aria-label={isZh ? "搜词" : "Search"}
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#d6cbbb] bg-[#fbf7f0] px-3 text-xs font-medium text-[#4e463e] transition hover:border-[#9c5d30]/50 hover:text-[#1f1b16]"
             >
               <SearchIcon className="h-4 w-4 text-[#526a7f]" />
-              <span className="hidden lg:inline">{isZh ? "搜词" : "Search"}</span>
-              <kbd className="hidden rounded bg-[#efe7da] px-1.5 py-0.5 font-sans text-[10px] font-semibold text-[#7a6d5e] lg:inline">
-                ⌘K
-              </kbd>
+              <span>{isZh ? "搜词" : "Search"}</span>
             </button>
 
             <button
@@ -411,7 +422,7 @@ export default function App() {
       {/* Main Content Stage */}
       <main className="container py-8 sm:py-10">
         {route.section === "home" && (
-          <HomePage locale={locale} onNavigate={navigate} onOpenSearch={openSearch} />
+          <HomePage locale={locale} onNavigate={navigate} />
         )}
 
         {route.section === "vocab" && (
