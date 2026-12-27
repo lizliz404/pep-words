@@ -160,7 +160,14 @@ th{font-size:13px;font-weight:600;color:var(--muted);background:var(--soft)}
 .faq summary{cursor:pointer;font-weight:600;font-size:15.5px}
 .faq p{margin:8px 0 0;color:var(--muted);font-size:15px}
 .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px}
-footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.9}
+.foot-links{display:flex;flex-wrap:wrap;gap:2px 28px}
+.foot-links>span{display:inline-flex;flex-wrap:wrap;gap:0 12px}
+.foot-links a{color:var(--muted)}
+.foot-links a:hover{color:var(--ink)}
+.foot-label{opacity:.75}
+.foot-site{margin:14px 0 0}
+.foot-site a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 code{background:var(--soft);padding:2px 6px;border-radius:4px;font-size:13.5px}
 """.strip()
 
@@ -250,6 +257,15 @@ def page_shell(
 ) -> str:
     graph: list[dict[str, Any]] = [
         {
+            "@type": "Organization",
+            "@id": f"{SITE_URL}/#organization",
+            "name": "PEP Words",
+            "url": f"{SITE_URL}/",
+            "logo": f"{SITE_URL}/pep-words-logo.svg",
+            "sameAs": ["https://lizliz.xyz/"],
+            "founder": {"@type": "Person", "name": "Liz", "url": "https://lizliz.xyz/"},
+        },
+        {
             "@type": "WebPage",
             "name": title,
             "url": canonical,
@@ -300,10 +316,13 @@ def page_shell(
     <main class="wrap">
       {body}
       <footer>
-        <span>PEP Words · 人教版 PEP 中小学英语词库与短语课 · 更新于 {esc(SITEMAP_LASTMOD)}</span>
-        <span>
-          <a href="/">主应用</a> · <a href="/seo/">词表总览</a> · <a href="/seo/phrases/">短语专题</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a>
-        </span>
+        <nav class="foot-links" aria-label="站内链接">
+          <span><span class="foot-label">词表</span> <a href="/vocab/pep-3-1">新版三上</a> <a href="/vocab/pep-3-2">新版三下</a> <a href="/vocab/primary-school">小学全册</a> <a href="/vocab/middle-school">初中全册</a></span>
+          <span><span class="foot-label">短语</span> <a href="/phrases/look">look</a> <a href="/phrases/take">take</a> <a href="/phrases/get">get</a></span>
+          <span><span class="foot-label">原文</span> <a href="/reading/primary-school">小学词表原文</a> <a href="/reading/middle-school">初中词表原文</a> <a href="/studio">自建闪卡</a></span>
+          <span><span class="foot-label">索引</span> <a href="/">首页</a> <a href="/seo/">词表总览</a> <a href="/seo/phrases/">短语专题</a> <a href="/llms.txt">llms.txt</a> <a href="/sitemap.xml">sitemap.xml</a></span>
+        </nav>
+        <p class="foot-site">Website — <a href="https://lizliz.xyz/" rel="noopener">lizliz.xyz</a></p>
       </footer>
     </main>
   </body>
@@ -720,6 +739,14 @@ def build_dataset_pages(
             if dataset.group_kind == "unit"
             else f"{dataset.app_route}?letter={quote(g)}"
         )
+        same_grade_pills = "".join(
+            (
+                f'<a class="active" href="../{slugify_group(other, dataset.group_kind)}/" aria-current="page">{esc(display_group(other))}</a>'
+                if other == g
+                else f'<a href="../{slugify_group(other, dataset.group_kind)}/">{esc(display_group(other))}</a>'
+            )
+            for other in groups_order
+        )
 
         g_body = f"""
 <nav class="crumb" aria-label="面包屑导航">
@@ -740,8 +767,16 @@ def build_dataset_pages(
   {word_table_html(g_words, dataset, g_slug_map, show_examples=has_examples)}
 </section>
 {sentences_html}
-{g_faq_html}
 <nav class="pager" aria-label="相邻分页">{prev_link}{next_link}</nav>
+<section>
+  <h2>{esc(dataset.short_title)}全部{group_unit_label}</h2>
+  <nav class="pills" aria-label="同册{group_unit_label}">{same_grade_pills}</nav>
+</section>
+<section>
+  <h2>相关动词短语</h2>
+  <nav class="pills" aria-label="相关动词短语"><a href="/seo/phrases/look/">look 短语</a><a href="/seo/phrases/take/">take 短语</a><a href="/seo/phrases/get/">get 短语</a><a href="{esc(dataset.app_route)}">打开{esc(dataset.short_title)}交互词库</a><a href="/">返回首页</a></nav>
+</section>
+{g_faq_html}
 """
         write_page(
             f"seo/{dataset.path_slug}/{g_slug}/index.html",
@@ -824,6 +859,10 @@ def build_dataset_pages(
   </dl>
 </section>
 <nav class="pager" aria-label="相邻词条">{prev_w}{next_w}</nav>
+<section>
+  <h2>相关动词短语</h2>
+  <nav class="pills" aria-label="相关动词短语"><a href="/seo/phrases/look/">look 短语</a><a href="/seo/phrases/take/">take 短语</a><a href="/seo/phrases/get/">get 短语</a><a href="{esc(dataset.app_route)}">{esc(dataset.short_title)}交互词库</a><a href="/">返回首页</a></nav>
+</section>
 """
         w_extra_ld = [
             breadcrumb_schema(
@@ -1079,7 +1118,7 @@ def build_phrase_pages(
 {render_faq_section(p_faq)}
 <section>
   <h2>其他动词短语系列</h2>
-  <nav class="pills" aria-label="其他短语系列">{sibling_packs}<a href="/seo/">返回教材词表总览</a></nav>
+  <nav class="pills" aria-label="其他短语系列">{sibling_packs}<a href="/phrases/{esc(pid)}">打开 {esc(head)} 交互短语课</a><a href="/seo/pep-3-1/">2024 新三上</a><a href="/seo/pep-3-2/">2024 新三下</a><a href="/seo/primary-school/">小学全册词表</a><a href="/seo/middle-school/">初中全册词表</a><a href="/">返回首页</a></nav>
 </section>
 """
         write_page(
@@ -1251,7 +1290,7 @@ def write_llms_files(
         "- Creator: Liz (https://lizliz.xyz/)",
         "- Category: EducationalApplication / K12 English Vocabulary & Phrasal Verbs",
         "- Access & Price: 100% free, browser-based, no account or paywall (localStorage persistence + CSV export + shareable URL decks)",
-        "- Languages: Simplified Chinese (zh-CN) with English UI toggle",
+        "- Languages: Simplified Chinese (zh-CN) interface; English headwords, phrases, IPA and bilingual examples",
         f"- Textbook Vocabulary Total: {total_words:,} entries across 4 tracks:",
     ]
     for s in dataset_summaries:

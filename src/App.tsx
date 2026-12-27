@@ -436,11 +436,11 @@ export default function App() {
                 onTouchStart={() => prefetchSection("search")}
                 onFocus={() => prefetchSection("search")}
                 onClick={() => openSearch("")}
-                aria-label="搜词"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#d6cbbb] bg-[#fbf7f0] px-3.5 text-xs font-medium text-[#4e463e] transition hover:border-[#9c5d30]/50 hover:text-[#1f1b16]"
+                aria-label="搜索词条"
+                title="搜索词条"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#526a7f] transition hover:bg-[#efe5d5]/70 hover:text-[#1f1b16]"
               >
-                <SearchIcon className="h-4 w-4 text-[#526a7f]" />
-                <span>搜词</span>
+                <SearchIcon className="h-[19px] w-[19px]" />
               </button>
             )}
 
@@ -599,21 +599,6 @@ export default function App() {
           </Suspense>
         )}
       </main>
-
-      {/* Clean Minimal Editorial Footer (desktop) */}
-      <footer className="mt-10 hidden border-t border-[#e3d9c9] py-6 text-xs text-[#7a6d5e] md:block print:hidden">
-        <div className="container flex items-center justify-between gap-4">
-          <span>PEP Words · 免登录、无广告的轻量英语词汇学习工具</span>
-          <div className="flex items-center gap-4">
-            <a href="/seo/" className="transition hover:text-[#241f1a]">
-              词表索引
-            </a>
-            <a href="https://lizliz.xyz/" className="transition hover:text-[#241f1a]">
-              lizliz.xyz
-            </a>
-          </div>
-        </div>
-      </footer>
 
       {/* Mobile Fixed Bottom TabBar */}
       <nav

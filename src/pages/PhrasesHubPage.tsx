@@ -4,6 +4,12 @@ import { resolveAllPacks } from "@/data/phrase-packs/registry";
 import { loadPhraseOverlay } from "@/lib/phrase-packs/overlay-store";
 import { useMemo } from "react";
 
+const PACK_SENSE_ZH: Record<string, string> = {
+  look: "关于「看」",
+  take: "关于「拿与带」",
+  get: "关于「到达与状态转换」",
+};
+
 interface PhrasesHubPageProps {
   onSelectPack: (packId: string) => void;
 }
@@ -16,10 +22,7 @@ export default function PhrasesHubPage({ onSelectPack }: PhrasesHubPageProps) {
     <div className="pb-12 sm:pb-16">
       {/* Open Editorial Header on Warm Paper Canvas */}
       <section className="border-b border-[var(--rule)] pb-10 pt-4 sm:pb-12 sm:pt-8">
-        <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--accent-slate)]">
-          {isZh ? "插画短语册" : "Illustrated Phrases"}
-        </p>
-        <h1 className="font-editorial mt-3.5 text-3xl font-semibold leading-[1.24] text-[var(--ink-primary)] sm:text-[2.5rem]">
+        <h1 className="font-editorial text-3xl font-semibold leading-[1.24] text-[var(--ink-primary)] sm:text-[2.5rem]">
           {isZh ? "用画面记住一组常用动词短语" : "Everyday verb phrases, told in small scenes"}
         </h1>
         <p className="mt-4 max-w-2xl text-[15px] leading-[1.85] text-[var(--ink-secondary)]">
@@ -48,14 +51,14 @@ export default function PhrasesHubPage({ onSelectPack }: PhrasesHubPageProps) {
                         {String(idx + 1).padStart(2, "0")}
                       </span>
                       <h2 className="font-editorial text-2xl font-semibold text-[var(--ink-primary)] sm:text-[1.75rem]">
-                        {isZh ? pack.tabZh : pack.tabEn}
+                        {pack.headword}
                       </h2>
                       <span className="tabular-nums text-xs font-medium text-[var(--ink-muted)]">
                         {visible.length} {isZh ? "张" : "cards"}
                       </span>
                     </div>
                     <p className="mt-2 text-sm leading-[1.75] text-[var(--ink-secondary)]">
-                      {isZh ? pack.subtitleZh : pack.subtitleEn}
+                      {PACK_SENSE_ZH[pack.id] ?? pack.subtitleZh}
                     </p>
                     <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--ink-muted)]">
                       {primaryCount > 0 && (

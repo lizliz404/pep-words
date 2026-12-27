@@ -1,4 +1,3 @@
-import { BookIcon } from "@/components/Icons";
 import { Fragment, useMemo } from "react";
 
 type MarkdownBlock =
@@ -171,27 +170,15 @@ function renderInline(text: string) {
     });
 }
 
-export default function MarkdownDocument({
-  badge,
-  title,
-  description,
-  markdown,
-}: MarkdownDocumentProps) {
+export default function MarkdownDocument({ title, markdown }: MarkdownDocumentProps) {
   const blocks = useMemo(() => parseMarkdown(markdown), [markdown]);
 
   return (
     <section className="space-y-6">
       <header>
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#526a7f]">
-          <BookIcon className="h-4 w-4" />
-          <p>{badge}</p>
-        </div>
-        <h1 className="mt-4 text-3xl font-semibold text-[#241f1a] sm:text-4xl">
+        <h1 className="font-editorial text-[1.7rem] font-semibold leading-[1.35] text-[#241f1a] sm:text-4xl">
           {title}
         </h1>
-        <p className="mt-3 max-w-3xl text-sm leading-7 text-[#6c6258] sm:text-base">
-          {description}
-        </p>
       </header>
 
       <article className="markdown-body border-t border-[#d6cbbb]/80 pt-6 sm:pt-8">

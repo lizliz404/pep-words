@@ -149,3 +149,13 @@ PEP Words serves ordinary primary and middle school students and English teacher
 - **首屏与切页性能**：
   - 非首屏路由（词库、短语、原文、工坊、搜词弹窗、LegacyBlue）全部 `React.lazy` 按需拆包，三大插画引擎（`mochi-look-cards` / `mochi-take-cards` / `sumi-get-cards`）按动词包动态 `import()`，`audio-manifest.json` 与 `unit-sentences.json` 改为使用或进入对应教材时按需加载；
   - 首页首屏 0 个词库大 JSON 预拉（词库索引仅在用户悬停/聚焦/输入搜索框时按需预热），Web 字体采用 `media="print" onload="this.media='all'"` 非阻塞加载，导航项悬停/触摸时静默预取目标路由 chunk。
+
+## 认知减负与首页 Footer（2026-12-27 终极收口）
+
+- **不重复品牌眉标**：顶栏已有 `PEP Words`，首页与所有子页面正文不再出现 `PEP WORDS` / `PEP Words · 词表与短语册` 小眉标；词库页去掉 `PEP 初中` / `PEP 小学` 徽标与「浏览、筛选并练习……」式说明书句；原文页去掉重复徽标与「直接浏览整理后的 Markdown 原文。」；工坊页去掉「免登录 · 粘贴即用 · 链接分享 · 双面打印」眉标。
+- **首页**：删除「从这里开始 / 上次读到」+「已收藏 X 词」整条；hero 搜索框之后直接以分隔线与 64px 段距过渡到「常用动词短语」。
+- **短语小课堂**：动词切换器只显示纯英文 `look` / `take` / `get`（首页短语卡与短语总览标题同步）；切换器下只保留一句 `关于「到达与状态转换」 · 12 张`，删除操作说明句；删除「分享链接」按钮（地址栏即链接）。
+- **统一工具条**：视图切换、打印、管理统一为 36px 高、全圆角、同一发丝边框 `#d6cbbb` 与同一纸面白 `#fbf7f0`、13px 字；当前视图用深墨填充区分，管理收为 36px 图标按钮（`aria-label`/`title` 保留），390px 下保持单行。
+- **短语卡朗读按钮**：视觉 32×32px、15px 细线喇叭、透明底 + 淡边，`before:-inset-1.5` 扩展到 44px 触控区。
+- **顶栏搜索**：非首页只显示纯搜索图标，40×40px 点击区，`aria-label="搜索词条"`、`title="搜索词条"`；首页仍隐藏。
+- **首页 Footer（参考 brainrush.run 底部小集合）**：brainrush.run 底部是一句自述 + `Website — lizliz.xyz` / `X — @lizliz404` 的紧凑清单。本站只取这种「标签 — 链接」的克制写法：四组站内真实 `<a href>` 链接（词表 / 短语 / 原文 / 索引），下一行 `Website — lizliz.xyz`，`rel="noopener"`，不加 `nofollow`。手机与桌面都显示，位于底部导航之上。

@@ -8,7 +8,7 @@
 - Creator: Liz (https://lizliz.xyz/)
 - Category: EducationalApplication / K12 English Vocabulary & Phrasal Verbs
 - Access & Price: 100% free, browser-based, no account or paywall (localStorage persistence + CSV export + shareable URL decks)
-- Languages: Simplified Chinese (zh-CN) with English UI toggle
+- Languages: Simplified Chinese (zh-CN) interface; English headwords, phrases, IPA and bilingual examples
 - Textbook Vocabulary Total: 4,445 entries across 4 tracks:
   - 2024 新课标人教版 PEP 三年级上册英语单词表: 106 entries (6 units) — https://pep-words.lizliz.xyz/vocab/pep-3-1
   - 2024 新课标人教版 PEP 三年级下册英语单词表: 113 entries (6 units) — https://pep-words.lizliz.xyz/vocab/pep-3-2

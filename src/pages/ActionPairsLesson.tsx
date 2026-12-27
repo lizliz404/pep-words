@@ -2,8 +2,6 @@ import { NAVIGATION_ROUTES, activeNavClass, inactiveNavClass, routeIconMap } fro
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
-  GridIcon,
-  LayersIcon,
   LogoIcon,
   EyeIcon,
   PlusIcon,
@@ -13,7 +11,6 @@ import {
 } from "@/components/Icons";
 import { NewPackModal, PhraseCardModal } from "@/components/PhrasePackEditorModal";
 import PrintableFlashcards from "@/components/PrintableFlashcards";
-import ShareButton from "@/components/ShareButton";
 import MochiCardArt from "@/components/MochiCardArt";
 import type {
   PhraseCardData,
@@ -43,7 +40,7 @@ import {
   savePhraseOverlay,
   toggleHideCard,
 } from "@/lib/phrase-packs/overlay-store";
-import { secondaryButtonClass, speakerButtonClass } from "@/pages/VocabularyLearner";
+import { secondaryButtonClass } from "@/pages/VocabularyLearner";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 type LessonMode = "grid" | "cards";
@@ -96,6 +93,22 @@ function syncPackUrl(nextPackId: string, defaultPackId: string) {
   url.searchParams.delete("focus");
   window.history.replaceState({}, "", url.toString());
 }
+
+const PACK_SENSE_ZH: Record<string, string> = {
+  look: "关于「看」",
+  take: "关于「拿与带」",
+  get: "关于「到达与状态转换」",
+};
+
+/** Unified 36px toolbar language: same height, pill radius, hairline border, 13px label. */
+const toolButtonClass =
+  "inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#d6cbbb] bg-[#fbf7f0] px-3 text-[13px] font-medium text-[#4a4138] transition hover:border-[#b8a893] hover:text-[#241f1a] sm:px-3.5";
+const toolSegmentClass =
+  "inline-flex h-[28px] items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium transition";
+
+/** Quiet 32px speaker that sits inside the warm paper card; 44px hit area via invisible padding. */
+const quietSpeakerClass =
+  "relative flex h-8 w-8 items-center justify-center rounded-full border border-[#e3d8c6] bg-transparent text-[#8a7c6b] transition-colors before:absolute before:-inset-1.5 before:content-[''] hover:border-[#c9b99f] hover:bg-[#f1e8d8] hover:text-[#312a22]";
 
 export default function ActionPairsLesson({
   routePackId,
@@ -306,26 +319,6 @@ export default function ActionPairsLesson({
     return list;
   }, [activePack]);
 
-  const getShareUrl = () => {
-    const url = new URL(window.location.href);
-    const path = url.pathname.replace(/\/+$/, "");
-    url.search = "";
-    if (activePack && path !== "/phrases" && !path.startsWith("/phrases/")) {
-      if (activePack.id !== defaultPackId) {
-        url.searchParams.set("set", activePack.id);
-      }
-    }
-    if (mode === "cards") {
-      url.searchParams.set("mode", "cards");
-    } else if (focusId && activePack) {
-      const matched = activePack.cards.find((c) => c.id === focusId);
-      if (matched) {
-        url.searchParams.set("focus", matched.word);
-      }
-    }
-    return url.toString();
-  };
-
   const handleSaveCard = useCallback(
     (cardInput: Omit<PhraseCardData, "id">, existingId?: string) => {
       if (!activePack) return;
@@ -459,9 +452,6 @@ export default function ActionPairsLesson({
                     <LogoIcon className="h-6 w-6" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#526a7f]">
-                      PEP Words
-                    </p>
                     <p className="mt-1 text-lg font-semibold text-[#2a241f]">
                       {dictionary.site.title}
                     </p>
@@ -507,22 +497,19 @@ export default function ActionPairsLesson({
               <span>{isZh ? "全部短语课" : "All phrase packs"}</span>
             </button>
             <span>/</span>
-            <span className="font-semibold text-[#312a22]">{isZh ? activePack.tabZh : activePack.tabEn}</span>
+            <span className="font-semibold text-[#312a22]">{activePack.headword}</span>
           </div>
         )}
         <div className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-sky-700/90">
-              PEP Words
-            </p>
-            <h1 className="font-editorial mt-2 text-[1.65rem] font-semibold leading-[1.35] text-[#241f1a] sm:text-3xl">
+            <h1 className="font-editorial text-[1.65rem] font-semibold leading-[1.35] text-[#241f1a] sm:text-3xl">
               {isZh ? "短语小课堂" : "Phrase Studio"}
             </h1>
 
             <div
               role="tablist"
               aria-label={isZh ? "选择动词家族" : "Choose verb family"}
-              className="mt-3 inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#d6cbbb] bg-[#efe4d3]/80 p-1"
+              className="mt-4 inline-flex flex-wrap items-center gap-0.5 rounded-full border border-[#d6cbbb] bg-[#efe4d3]/80 p-[3px]"
             >
               {packs.map((pack) => {
                 const isActive = pack.id === activePack.id;
@@ -533,13 +520,13 @@ export default function ActionPairsLesson({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => handleSelectPack(pack.id)}
-                    className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition sm:text-sm ${
+                    className={`font-editorial inline-flex h-8 min-w-[3.25rem] items-center justify-center rounded-full px-4 text-[15px] font-semibold transition ${
                       isActive
                         ? "bg-[#312a22] text-[#f8f2e7] shadow-sm"
                         : "text-[#6c6258] hover:text-[#312a22]"
                     }`}
                   >
-                    <span>{isZh ? pack.tabZh : pack.tabEn}</span>
+                    <span className="font-editorial">{pack.headword}</span>
                     {pack.hasOverrides ? (
                       <span
                         className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full bg-amber-400 align-middle"
@@ -551,8 +538,9 @@ export default function ActionPairsLesson({
               })}
             </div>
 
-            <p className="mt-2.5 text-sm font-semibold text-[#6c6258]">
-              {isZh ? activePack.subtitleZh : activePack.subtitleEn}
+            <p className="mt-3 text-sm leading-[1.8] text-[#6c6258]">
+              {PACK_SENSE_ZH[activePack.id] ?? `关于「${activePack.headword}」`} ·{" "}
+              {activePack.cards.length} 张
               {activePack.hasOverrides ? (
                 <span className="ml-2 inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-900">
                   {isZh
@@ -561,61 +549,51 @@ export default function ActionPairsLesson({
                 </span>
               ) : null}
             </p>
-            <p className="mt-2.5 text-[15px] leading-[1.82] text-[#6c6258] sm:text-sm">
-              {mode === "grid"
-                ? isZh
-                  ? "点一张卡聚焦单独看，或切到翻卡模式自测、一键分享与双面打印。"
-                  : "Tap any card to focus, or switch to flip cards to test, share, or print."
-                : isZh
-                  ? "看动画猜短语，轻点或按空格翻看释义与记忆口诀。"
-                  : "Watch the animation, then tap or press Space to reveal meaning."}
-            </p>
           </div>
 
-          <div className="-mx-1 flex flex-nowrap items-center gap-2 overflow-x-auto px-1 pb-0.5 no-scrollbar sm:mx-0 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:px-0">
-            <div className="inline-flex shrink-0 items-center rounded-xl bg-[#e8dfd1] p-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <div
+              role="tablist"
+              aria-label={isZh ? "切换视图" : "Switch view"}
+              className="inline-flex h-9 shrink-0 items-center gap-0.5 rounded-full border border-[#d6cbbb] bg-[#fbf7f0] p-[3px]"
+            >
               <button
                 type="button"
+                role="tab"
+                aria-selected={mode === "grid"}
                 onClick={() => setMode("grid")}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition sm:text-sm ${
+                className={`${toolSegmentClass} ${
                   mode === "grid"
-                    ? "bg-[#f8f2e7] text-[#312a22] shadow-sm"
+                    ? "bg-[#312a22] text-[#f8f2e7]"
                     : "text-[#6c6258] hover:text-[#312a22]"
                 }`}
               >
-                <GridIcon className="h-4 w-4" />
                 <span>{isZh ? "动画网格" : "Grid"}</span>
               </button>
               <button
                 type="button"
+                role="tab"
+                aria-selected={mode === "cards"}
                 onClick={() => {
                   setMode("cards");
                   setIsFlipped(false);
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition sm:text-sm ${
+                className={`${toolSegmentClass} ${
                   mode === "cards"
-                    ? "bg-[#f8f2e7] text-[#312a22] shadow-sm"
+                    ? "bg-[#312a22] text-[#f8f2e7]"
                     : "text-[#6c6258] hover:text-[#312a22]"
                 }`}
               >
-                <LayersIcon className="h-4 w-4" />
                 <span>{isZh ? "翻卡复习" : "Flip Cards"}</span>
               </button>
             </div>
 
-            <ShareButton
-              getUrl={getShareUrl}
-              label={isZh ? "分享链接" : "Share"}
-              copiedLabel={isZh ? "已复制链接" : "Copied"}
-              className={secondaryButtonClass}
-            />
-
             <button
               type="button"
               onClick={() => setShowPrint(true)}
-              className={secondaryButtonClass}
+              className={toolButtonClass}
             >
-              <PrinterIcon className="h-[18px] w-[18px]" />
+              <PrinterIcon className="h-3.5 w-3.5" />
               <span>{isZh ? "打印双面卡" : "Print"}</span>
             </button>
 
@@ -623,14 +601,16 @@ export default function ActionPairsLesson({
               type="button"
               onClick={() => setManageMode((v) => !v)}
               aria-pressed={manageMode}
-              className={`inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+              aria-label={manageMode ? (isZh ? "完成编辑" : "Done") : isZh ? "管理短语" : "Edit phrases"}
+              title={manageMode ? (isZh ? "完成编辑" : "Done") : isZh ? "管理短语" : "Edit phrases"}
+              className={
                 manageMode
-                  ? "border-[#312a22] bg-[#312a22] text-[#f8f2e7]"
-                  : "border-[#d6cbbb] bg-[#f8f2e7]/92 text-[#312a22] hover:bg-[#f3eadc]"
-              }`}
+                  ? "inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#312a22] bg-[#312a22] px-3.5 text-[13px] font-medium text-[#f8f2e7] transition"
+                  : "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#d6cbbb] bg-[#fbf7f0] text-[#6c6258] transition hover:border-[#b8a893] hover:text-[#241f1a]"
+              }
             >
-              <WrenchIcon className="h-4 w-4" />
-              <span>{manageMode ? (isZh ? "完成编辑" : "Done") : isZh ? "管理" : "Edit"}</span>
+              <WrenchIcon className="h-3.5 w-3.5" />
+              {manageMode ? <span>{isZh ? "完成编辑" : "Done"}</span> : null}
             </button>
           </div>
         </div>
@@ -807,10 +787,10 @@ export default function ActionPairsLesson({
                 <button
                   type="button"
                   onClick={() => playWordAudio(activeCard.word)}
-                  className={speakerButtonClass}
+                  className={quietSpeakerClass}
                   aria-label={isZh ? `朗读 ${activeCard.word}` : `Pronounce ${activeCard.word}`}
                 >
-                  <VolumeIcon className="h-5 w-5" />
+                  <VolumeIcon className="h-[15px] w-[15px]" />
                 </button>
                 <span className="text-sm font-medium tabular-nums text-[#6c6258]">
                   {cardIndex + 1} / {studyCards.length}
@@ -917,10 +897,10 @@ export default function ActionPairsLesson({
                               event.stopPropagation();
                               playWordAudio(card.word);
                             }}
-                            className={`${speakerButtonClass} shrink-0`}
+                            className={`${quietSpeakerClass} shrink-0`}
                             aria-label={`朗读 ${card.word}`}
                           >
-                            <VolumeIcon className="h-5 w-5" />
+                            <VolumeIcon className="h-[15px] w-[15px]" />
                           </button>
                         </div>
 
@@ -1002,10 +982,10 @@ export default function ActionPairsLesson({
                 <button
                   type="button"
                   onClick={() => playWordAudio(noteInfo.card.word)}
-                  className={`${speakerButtonClass} shrink-0 self-start sm:self-center`}
+                  className={`${quietSpeakerClass} shrink-0 self-start sm:self-center`}
                   aria-label={`朗读 ${noteInfo.card.word}`}
                 >
-                  <VolumeIcon className="h-5 w-5" />
+                  <VolumeIcon className="h-[15px] w-[15px]" />
                 </button>
               </aside>
             ) : null}

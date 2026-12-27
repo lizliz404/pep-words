@@ -47,3 +47,12 @@ python3 scripts/audit-seo-geo.py
 - `public/robots.txt` allows all required traditional + AI crawlers and references `sitemap.xml` and `llms.txt`.
 - `public/sitemap.xml` parses as valid XML with zero duplicate URLs, zero dead `/seo/` paths, and all 12 core SPA routes.
 - `index.html` and 100% of generated `public/seo/**/index.html` files have valid `<title>`, `<meta name="description">`, exact `<link rel="canonical">`, 100% valid JSON-LD with required Schema.org types, and zero legacy `#/` hash links.
+
+## 内链与友链架构（2026-12-27）
+
+- **首页 Footer**：真实 `<a href>` 串联 `/vocab/pep-3-1`、`/vocab/pep-3-2`、`/vocab/primary-school`、`/vocab/middle-school`、`/phrases/look|take|get`、`/reading/primary-school`、`/reading/middle-school`、`/studio`、`/seo/`、`/seo/pep-3-1/`、`/seo/pep-3-2/`、`/sitemap.xml`；友链仅 `https://lizliz.xyz/`（锚文本 `lizliz.xyz`，`rel="noopener"`，不带 `nofollow`，保留站群权重传递）。
+- **静态页 Footer（772 页统一）**：同一套分组内链 + `Website — lizliz.xyz`。
+- **单元 / 首字母分组页**：上一组 / 下一组横向分页 + 同册全部分组 pills（当前项 `aria-current`）+ look / take / get 短语专题交叉链接 + 对应交互词库 + 首页。
+- **单词页**：上一词 / 下一词 + 所属分组 + 三组短语专题 + 交互词库 + 首页。
+- **短语静态页**：互相链接另外两组短语，并链接四套教材静态词表与首页。
+- **权威信号**：`index.html` 与每个静态页 JSON-LD 均含 `Organization`（`sameAs: ["https://lizliz.xyz/"]`，`founder` 指向 lizliz.xyz）；`llms.txt` 语言说明改为「简体中文界面」，不再提已删除的英文 UI 切换。

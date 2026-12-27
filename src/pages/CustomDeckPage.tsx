@@ -170,15 +170,12 @@ export default function CustomDeckPage({ locale = "zh", sharedDeckParam }: Custo
       <section className="rounded-[2rem] border border-[#d6cbbb] bg-[#f8f2e7]/92 p-6 shadow-[0_24px_56px_-44px_rgba(49,42,34,0.42)] sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-sky-700/90">
-              {isZh ? "免登录 · 粘贴即用 · 链接分享 · 双面打印" : "No Login · Paste & Study · Share URL · Double-Sided Print"}
-            </p>
-            <h1 className="mt-1 text-2xl font-semibold text-[#241f1a] sm:text-3xl">
+            <h1 className="font-editorial text-2xl font-semibold text-[#241f1a] sm:text-3xl">
               {isZh ? "自建闪卡 / 导入 Quizlet" : "Custom Flashcards & Quizlet Import"}
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-[#6c6258]">
               {isZh
-                ? "直接粘贴 Quizlet 导出文本或任意「词 + 释义」列表，1 秒生成可翻卡、可测验、可 A4 双面打印、可一键发链接给同学或家长的闪卡组。"
+                ? "粘贴 Quizlet 导出文本或任意「词 + 释义」列表，生成可翻卡、测验与 A4 双面打印的闪卡组。"
                 : "Paste exported Quizlet text or any term/definition list to study with flip cards, quiz yourself, print double-sided A4 cards, or share with a link."}
             </p>
           </div>
@@ -500,11 +497,6 @@ export default function CustomDeckPage({ locale = "zh", sharedDeckParam }: Custo
             <h2 className="text-lg font-semibold text-[#241f1a]">
               {isZh ? "我的本地卡组" : "Your Saved Decks"}
             </h2>
-            <p className="mt-1 text-xs leading-5 text-[#6c6258]">
-              {isZh
-                ? "保存在当前浏览器本地，免注册即可随时复习、打印或生成分享链接。"
-                : "Stored locally in your browser — study, print, or share anytime with no account."}
-            </p>
 
             {savedDecks.length === 0 ? (
               <div className="mt-5 rounded-2xl border border-dashed border-[#c9bca9] bg-[#fffaf0]/60 p-5 text-center text-xs leading-6 text-[#7c7164]">

@@ -15,8 +15,7 @@ import FavoritesList from "@/components/FavoritesList";
 import { playExampleAudio, playUnitSentence, playWordAudio } from "@/lib/audio";
 import PrintableFlashcards from "@/components/PrintableFlashcards";
 import QuizMode from "@/components/QuizMode";
-import ShareButton from "@/components/ShareButton";
-import { buildRouteShareUrl, wordToFlashcard } from "@/lib/custom-decks";
+import { wordToFlashcard } from "@/lib/custom-decks";
 import { filterDatasetWords } from "@/lib/search-engine";
 import { useFavorites } from "@/hooks/useFavorites";
 import { useQuiz } from "@/hooks/useQuiz";
@@ -298,15 +297,9 @@ export default function VocabularyLearner({
       {/* 优雅的头部区域 */}
       <header className="flex flex-col gap-5 pt-0 md:flex-row md:items-end md:justify-between sm:gap-6 sm:pt-4">
         <div className="max-w-2xl space-y-2.5 sm:space-y-4">
-          <div className="inline-flex items-center rounded-md bg-[#e8dfd1] px-2.5 py-1 text-xs font-medium text-[#6c6258]">
-            {datasetInfo.learnerBadge}
-          </div>
           <h1 className="font-editorial text-[1.7rem] font-semibold leading-[1.35] text-[#241f1a] sm:text-4xl">
             {datasetInfo.learnerTitle}
           </h1>
-          <p className="text-[15px] leading-[1.85] text-[#6c6258] sm:text-base">
-            {datasetInfo.learnerDescription}
-          </p>
           <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm">
             {stats.map((item) => (
               <div key={item.label} className="flex items-center gap-2">
@@ -352,17 +345,6 @@ export default function VocabularyLearner({
             <PrinterIcon className="h-[18px] w-[18px]" />
             <span>打印双面卡</span>
           </button>
-          <ShareButton
-            getUrl={() =>
-              buildRouteShareUrl(route ?? dataset, {
-                [hasUnits ? "unit" : "letter"]: selectedLetter,
-                mode: viewMode === "cards" ? "cards" : undefined,
-              })
-            }
-            label="分享链接"
-            copiedLabel="已复制链接"
-            className={secondaryButtonClass}
-          />
           <button
             type="button"
             onClick={exportFavorites}
