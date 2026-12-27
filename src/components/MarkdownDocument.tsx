@@ -171,7 +171,11 @@ function renderInline(text: string) {
 }
 
 export default function MarkdownDocument({ title, markdown }: MarkdownDocumentProps) {
-  const blocks = useMemo(() => parseMarkdown(markdown), [markdown]);
+  const blocks = useMemo(() => {
+    const parsed = parseMarkdown(markdown);
+    // Avoid double H1: the page header already renders the single semantic <h1>.
+    return parsed[0]?.type === "heading-1" ? parsed.slice(1) : parsed;
+  }, [markdown]);
 
   return (
     <section className="space-y-6">
@@ -185,9 +189,9 @@ export default function MarkdownDocument({ title, markdown }: MarkdownDocumentPr
         {blocks.map((block, index) => {
           if (block.type === "heading-1") {
             return (
-              <h1 key={`${block.type}-${index}`} className="markdown-h1">
+              <h2 key={`${block.type}-${index}`} className="markdown-h2">
                 {block.text}
-              </h1>
+              </h2>
             );
           }
 

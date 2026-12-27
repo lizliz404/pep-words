@@ -21,25 +21,27 @@ import { useFavorites } from "@/hooks/useFavorites";
 import { useQuiz } from "@/hooks/useQuiz";
 import type { Dictionary } from "@/i18n";
 import type { DatasetKey, Locale, QuizResult, RouteKey, Word } from "@/types";
+import {
+  primaryPillClass,
+  quietIconButtonClass,
+  secondaryPillClass,
+  viewSwitchActiveClass,
+  viewSwitchInactiveClass,
+  viewSwitchWrapClass,
+} from "@/lib/ui-classes";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 
 type ViewMode = "list" | "cards" | "favorites" | "quiz";
 
-//  Apple/Linear Style Buttons: Clean, subtle scaling, precise borders
-export const primaryButtonClass =
-  "inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#312a22] px-4 py-2 text-[13px] font-medium text-[#f8f2e7] transition-all duration-200 hover:bg-[#241f1a] hover:shadow-md active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm";
-
-export const secondaryButtonClass =
-  "inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#d6cbbb] bg-[#f8f2e7] px-3.5 py-2 text-[13px] font-medium text-[#4a4138] transition-all duration-200 hover:border-[#b8a893] hover:bg-[#f3eadc] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm";
-
-export const speakerButtonClass =
-  "flex h-11 w-11 items-center justify-center rounded-full bg-[#e8dfd1] text-[#6c6258] transition-colors hover:bg-[#d6cbbb] hover:text-[#312a22]";
+export const primaryButtonClass = primaryPillClass;
+export const secondaryButtonClass = secondaryPillClass;
+export const speakerButtonClass = quietIconButtonClass;
 
 const activeChipClass =
-  "inline-flex items-center justify-center min-w-[2.5rem] h-10 rounded-lg bg-[#312a22] px-4 text-sm font-medium text-[#f8f2e7] shadow-sm transition-all duration-200";
+  "inline-flex h-8 min-w-[2.15rem] shrink-0 items-center justify-center rounded-full bg-[#312a22] px-3 text-[13px] font-semibold text-[#f8f2e7] shadow-xs transition";
 
 const inactiveChipClass =
-  "inline-flex items-center justify-center min-w-[2.5rem] h-10 rounded-lg bg-transparent px-4 text-sm font-medium text-[#6c6258] transition-all duration-200 hover:bg-[#e8dfd1] hover:text-[#312a22]";
+  "inline-flex h-8 min-w-[2.15rem] shrink-0 items-center justify-center rounded-full bg-transparent px-3 text-[13px] font-medium text-[#6c6258] transition hover:bg-[#e8dfd1]/80 hover:text-[#312a22]";
 
 interface VocabularyLearnerProps {
   dataset: DatasetKey;
@@ -282,32 +284,21 @@ export default function VocabularyLearner({
       ? ((currentCardIndex + 1) / filteredWords.length) * 100
       : 0;
 
-  const resultsLabel = deferredSearchQuery.trim()
-    ? dictionary.learner.searchResults(filteredWords.length)
-    : dictionary.learner.letterResults(selectedLetter, filteredWords.length);
-
-  const stats = [
-    { label: dictionary.learner.words, value: words.length.toLocaleString() },
-    { label: dictionary.learner.visible, value: filteredWords.length.toLocaleString() },
-    { label: dictionary.learner.favorites, value: favorites.favoriteCount.toLocaleString() },
-  ];
+  const summaryLine = deferredSearchQuery.trim()
+    ? `命中 ${filteredWords.length.toLocaleString()} / ${words.length.toLocaleString()} 词`
+    : selectedLetter && selectedLetter !== "All" && filteredWords.length < words.length
+      ? `${selectedLetter} · ${filteredWords.length.toLocaleString()} 词（共 ${words.length.toLocaleString()} 词）`
+      : `共 ${words.length.toLocaleString()} 词`;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 pb-12 text-[#312a22] sm:space-y-10 sm:pb-20">
-      {/* 优雅的头部区域 */}
-      <header className="flex flex-col gap-5 pt-0 md:flex-row md:items-end md:justify-between sm:gap-6 sm:pt-4">
-        <div className="max-w-2xl space-y-2.5 sm:space-y-4">
+    <div className="mx-auto max-w-6xl space-y-6 pb-12 text-[#312a22] sm:space-y-9 sm:pb-20">
+      {/* Open Editorial Header */}
+      <header className="flex flex-col gap-4 pt-0 md:flex-row md:items-end md:justify-between sm:gap-6 sm:pt-2">
+        <div className="max-w-2xl space-y-2">
           <h1 className="font-editorial text-[1.7rem] font-semibold leading-[1.35] text-[#241f1a] sm:text-4xl">
             {datasetInfo.learnerTitle}
           </h1>
-          <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm">
-            {stats.map((item) => (
-              <div key={item.label} className="flex items-center gap-2">
-                <span className="text-[#8a7f72]">{item.label}</span>
-                <span className="font-medium text-[#312a22]">{item.value}</span>
-              </div>
-            ))}
-          </div>
+          <p className="text-sm tabular-nums text-[#7a6d5e]">{summaryLine}</p>
         </div>
 
         <div className="-mx-1 flex flex-nowrap items-center gap-2 overflow-x-auto px-1 pb-0.5 no-scrollbar sm:mx-0 sm:flex-wrap sm:gap-3 sm:overflow-visible sm:px-0">
@@ -317,7 +308,7 @@ export default function VocabularyLearner({
             disabled={filteredWords.length === 0}
             className={primaryButtonClass}
           >
-            <QuizIcon className="h-[18px] w-[18px]" />
+            <QuizIcon className="h-3.5 w-3.5" />
             {dictionary.learner.startQuiz}
           </button>
           <button
@@ -330,9 +321,9 @@ export default function VocabularyLearner({
             className={secondaryButtonClass}
           >
             {favorites.favoriteCount > 0 ? (
-              <HeartFilledIcon className="h-[18px] w-[18px] text-rose-500" />
+              <HeartFilledIcon className="h-3.5 w-3.5 text-rose-500" />
             ) : (
-              <HeartIcon className="h-[18px] w-[18px] text-slate-500" />
+              <HeartIcon className="h-3.5 w-3.5 text-[#7a6d5e]" />
             )}
             {dictionary.learner.favoritesButton(favorites.favoriteCount)}
           </button>
@@ -342,27 +333,28 @@ export default function VocabularyLearner({
             disabled={filteredWords.length === 0}
             className={secondaryButtonClass}
           >
-            <PrinterIcon className="h-[18px] w-[18px]" />
+            <PrinterIcon className="h-3.5 w-3.5" />
             <span>打印双面卡</span>
           </button>
-          <button
-            type="button"
-            onClick={exportFavorites}
-            disabled={favorites.favoriteCount === 0}
-            className={secondaryButtonClass}
-          >
-            {dictionary.learner.exportFavorites}
-          </button>
+          {favorites.favoriteCount > 0 ? (
+            <button
+              type="button"
+              onClick={exportFavorites}
+              className={secondaryButtonClass}
+            >
+              {dictionary.learner.exportFavorites}
+            </button>
+          ) : null}
         </div>
       </header>
 
 
 
-      {/* 极简的工具栏：搜索与视图切换 */}
-      <section className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      {/* 工具栏：搜索与统一视图切换 */}
+      <section className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full max-w-md">
-          <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
-            <SearchIcon className="h-5 w-5" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-[#8a7f72]">
+            <SearchIcon className="h-4 w-4" />
           </div>
           <input
             id={`search-${dataset}`}
@@ -374,43 +366,38 @@ export default function VocabularyLearner({
               setViewMode("list");
               setCurrentCardIndex(0);
             }}
-            className="block w-full rounded-xl border border-[#d6cbbb] bg-[#e8dfd1]/70 py-3 pl-11 pr-4 text-[16px] text-[#312a22] transition-all placeholder:text-[#8a7f72] focus:bg-[#f8f2e7] focus:ring-2 focus:ring-[#312a22] focus:outline-none sm:text-sm"
+            className="block h-10 w-full rounded-full border border-[#d6cbbb] bg-[#fbf7f0] pl-10 pr-4 text-[15px] text-[#312a22] transition placeholder:text-[#8a7f72] focus:border-[#312a22] focus:outline-none sm:text-sm"
           />
         </div>
 
-        <div className="flex items-center gap-4">
-          <span className="hidden text-sm font-medium text-[#8a7f72] sm:block">{resultsLabel}</span>
-          
-          {/* iOS风格的分段控制器 */}
-          <div className="flex items-center rounded-xl bg-[#e8dfd1] p-1">
-            <button
-              type="button"
-              onClick={() => setViewMode("list")}
-              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all ${
-                viewMode === "list"
-                  ? "bg-[#f8f2e7] text-[#312a22] shadow-sm"
-                  : "text-[#6c6258] hover:text-[#312a22]"
-              }`}
-            >
-              <ListIcon className="h-4 w-4" />
-              {dictionary.learner.list}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setViewMode("cards");
-                setCurrentCardIndex(0);
-              }}
-              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all ${
-                viewMode === "cards"
-                  ? "bg-[#f8f2e7] text-[#312a22] shadow-sm"
-                  : "text-[#6c6258] hover:text-[#312a22]"
-              }`}
-            >
-              <GridIcon className="h-4 w-4" />
-              {dictionary.learner.cards}
-            </button>
-          </div>
+        <div
+          role="tablist"
+          aria-label="切换视图"
+          className={`${viewSwitchWrapClass} self-start sm:self-auto`}
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={viewMode === "list"}
+            onClick={() => setViewMode("list")}
+            className={viewMode === "list" ? viewSwitchActiveClass : viewSwitchInactiveClass}
+          >
+            <ListIcon className="h-3.5 w-3.5" />
+            <span>{dictionary.learner.list}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={viewMode === "cards"}
+            onClick={() => {
+              setViewMode("cards");
+              setCurrentCardIndex(0);
+            }}
+            className={viewMode === "cards" ? viewSwitchActiveClass : viewSwitchInactiveClass}
+          >
+            <GridIcon className="h-3.5 w-3.5" />
+            <span>{dictionary.learner.cards}</span>
+          </button>
         </div>
       </section>
 
@@ -599,7 +586,7 @@ export default function VocabularyLearner({
                   </button>
                 </div>
               </div>
-              <p className="text-center text-sm text-[#8a7f72]">
+              <p className="hidden text-center text-xs text-[#8a7f72] sm:block">
                 {dictionary.learner.shortcutsHint}
               </p>
             </>
@@ -680,7 +667,7 @@ export default function VocabularyLearner({
           )}
 
           {/* 列表视图 — 词典式发丝线索引 */}
-          <div className="divide-y divide-[var(--rule)] border-t border-[var(--rule)]">
+          <div className="divide-y divide-[var(--rule)]">
             {filteredWords.map((word, index) => {
               const isFavorite = favorites.isFavorite(word.id);
 
@@ -716,7 +703,7 @@ export default function VocabularyLearner({
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-2 sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100 focus-within:opacity-100">
+                  <div className="flex items-center gap-2.5 sm:opacity-75 sm:transition-opacity sm:group-hover:opacity-100 focus-within:opacity-100">
                     <button
                       type="button"
                       onClick={() => {
@@ -724,33 +711,33 @@ export default function VocabularyLearner({
                         setViewMode("cards");
                         setIsFlipped(false);
                       }}
-                      className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#eee6d8] text-[#6c6258] transition-colors hover:bg-[#e8dfd1] hover:text-[#312a22]"
+                      className={quietIconButtonClass}
                       aria-label={dictionary.learner.openCard}
                     >
-                      <CardsIcon className="h-5 w-5" />
+                      <CardsIcon className="h-[15px] w-[15px]" />
                     </button>
                     <button
                       type="button"
                       onClick={() => playPronunciation(word.word)}
-                      className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#eee6d8] text-[#6c6258] transition-colors hover:bg-[#e8dfd1] hover:text-[#312a22]"
+                      className={quietIconButtonClass}
                       aria-label={dictionary.learner.playPronunciation}
                     >
-                      <VolumeIcon className="h-5 w-5" />
+                      <VolumeIcon className="h-[15px] w-[15px]" />
                     </button>
                     <button
                       type="button"
                       onClick={() => favorites.toggleFavorite(word.id)}
-                      className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors ${
+                      className={`${quietIconButtonClass} ${
                         isFavorite
-                          ? "bg-rose-50 text-rose-500 hover:bg-rose-100"
-                          : "bg-[#eee6d8] text-[#6c6258] hover:bg-[#e8dfd1] hover:text-[#312a22]"
+                          ? "!border-rose-200 !bg-rose-50 !text-rose-500 hover:!bg-rose-100"
+                          : ""
                       }`}
                       aria-label={isFavorite ? dictionary.learner.saved : dictionary.learner.save}
                     >
                       {isFavorite ? (
-                        <HeartFilledIcon className="h-5 w-5" />
+                        <HeartFilledIcon className="h-[15px] w-[15px]" />
                       ) : (
-                        <HeartIcon className="h-5 w-5" />
+                        <HeartIcon className="h-[15px] w-[15px]" />
                       )}
                     </button>
                   </div>
@@ -782,9 +769,6 @@ export default function VocabularyLearner({
         </section>
       )}
 
-      <footer className="pt-12 text-center">
-        <p className="text-xs text-[#8a7f72]">{dictionary.learner.privacyNote}</p>
-      </footer>
       {showPrint ? (
         <PrintableFlashcards
           title={`${datasetInfo.learnerTitle} · ${selectedLetter}`}

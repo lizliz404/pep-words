@@ -167,16 +167,14 @@ export default function CustomDeckPage({ locale = "zh", sharedDeckParam }: Custo
 
   return (
     <div className="space-y-6">
-      <section className="rounded-[2rem] border border-[#d6cbbb] bg-[#f8f2e7]/92 p-6 shadow-[0_24px_56px_-44px_rgba(49,42,34,0.42)] sm:p-8">
+      <header className="border-b border-[var(--rule)] pb-6 pt-2 sm:pb-8 sm:pt-4">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="font-editorial text-2xl font-semibold text-[#241f1a] sm:text-3xl">
-              {isZh ? "自建闪卡 / 导入 Quizlet" : "Custom Flashcards & Quizlet Import"}
+            <h1 className="font-editorial text-[1.7rem] font-semibold leading-[1.35] text-[#241f1a] sm:text-4xl">
+              闪卡工坊
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#6c6258]">
-              {isZh
-                ? "粘贴 Quizlet 导出文本或任意「词 + 释义」列表，生成可翻卡、测验与 A4 双面打印的闪卡组。"
-                : "Paste exported Quizlet text or any term/definition list to study with flip cards, quiz yourself, print double-sided A4 cards, or share with a link."}
+            <p className="mt-3 max-w-2xl text-[15px] leading-[1.85] text-[#6c6258]">
+              粘贴 Quizlet 导出文本或任意词表，生成发音闪卡与 A4 双面打印稿。
             </p>
           </div>
           {view !== "create" ? (
@@ -188,12 +186,12 @@ export default function CustomDeckPage({ locale = "zh", sharedDeckParam }: Custo
               }}
               className={secondaryButtonClass}
             >
-              <PlusIcon className="h-[18px] w-[18px]" />
-              <span>{isZh ? "新建 / 粘贴卡组" : "New / Paste Deck"}</span>
+              <PlusIcon className="h-3.5 w-3.5" />
+              <span>新建卡组</span>
             </button>
           ) : null}
         </div>
-      </section>
+      </header>
 
       {view === "study" && activeDeck && currentCard ? (
         <section className="space-y-5">
@@ -221,7 +219,7 @@ export default function CustomDeckPage({ locale = "zh", sharedDeckParam }: Custo
                   onClick={handleSaveSharedCopy}
                   className={secondaryButtonClass}
                 >
-                  <PlusIcon className="h-[18px] w-[18px]" />
+                  <PlusIcon className="h-3.5 w-3.5" />
                   <span>{isZh ? "存到我的卡组" : "Save copy"}</span>
                 </button>
               ) : null}
@@ -236,7 +234,7 @@ export default function CustomDeckPage({ locale = "zh", sharedDeckParam }: Custo
                 onClick={() => setShowPrint(true)}
                 className={secondaryButtonClass}
               >
-                <PrinterIcon className="h-[18px] w-[18px]" />
+                <PrinterIcon className="h-3.5 w-3.5" />
                 <span>{isZh ? "打印双面卡" : "Print Cards"}</span>
               </button>
               {activeDeck.cards.length >= 2 ? (
@@ -245,7 +243,7 @@ export default function CustomDeckPage({ locale = "zh", sharedDeckParam }: Custo
                   onClick={handleStartQuiz}
                   className={primaryButtonClass}
                 >
-                  <QuizIcon className="h-[18px] w-[18px]" />
+                  <QuizIcon className="h-3.5 w-3.5" />
                   <span>{isZh ? "开始测验" : "Quiz"}</span>
                 </button>
               ) : null}
@@ -377,7 +375,7 @@ export default function CustomDeckPage({ locale = "zh", sharedDeckParam }: Custo
           <section className="rounded-[1.75rem] border border-[#d6cbbb] bg-[#f8f2e7]/92 p-6 shadow-[0_24px_56px_-44px_rgba(49,42,34,0.42)]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-lg font-semibold text-[#241f1a]">
-                {isZh ? "粘贴词表一键成组" : "Paste Terms & Definitions"}
+                粘贴词表
               </h2>
               <button
                 type="button"
@@ -387,7 +385,7 @@ export default function CustomDeckPage({ locale = "zh", sharedDeckParam }: Custo
                 }}
                 className="rounded-full border border-[#d6cbbb] bg-[#fffaf0] px-3 py-1 text-xs font-semibold text-[#526a7f] transition hover:border-[#312a22] hover:text-[#241f1a]"
               >
-                {isZh ? "填入示例（8 词）" : "Load sample"}
+                填入示例
               </button>
             </div>
 
@@ -473,9 +471,7 @@ export default function CustomDeckPage({ locale = "zh", sharedDeckParam }: Custo
                     </span>
                   ) : (
                     <span>
-                      {isZh
-                        ? "粘贴任意词表后会实时显示识别出的闪卡数（单组最多 500 张）"
-                        : "Live card count appears here as you paste (up to 500 cards)"}
+                      粘贴词表后实时预览识别结果（单组最多 500 张）
                     </span>
                   )}
                 </div>
@@ -486,7 +482,7 @@ export default function CustomDeckPage({ locale = "zh", sharedDeckParam }: Custo
                   onClick={handleCreateDeck}
                   className={primaryButtonClass + " disabled:cursor-not-allowed disabled:opacity-40"}
                 >
-                  <LayersIcon className="h-[18px] w-[18px]" />
+                  <LayersIcon className="h-3.5 w-3.5" />
                   <span>{isZh ? "生成闪卡组" : "Create Deck"}</span>
                 </button>
               </div>
@@ -500,9 +496,7 @@ export default function CustomDeckPage({ locale = "zh", sharedDeckParam }: Custo
 
             {savedDecks.length === 0 ? (
               <div className="mt-5 rounded-2xl border border-dashed border-[#c9bca9] bg-[#fffaf0]/60 p-5 text-center text-xs leading-6 text-[#7c7164]">
-                {isZh
-                  ? "还没有自建卡组。在左侧粘贴词表，或点「填入示例」立刻体验。"
-                  : "No custom decks yet. Paste a list on the left or click Load sample."}
+                暂无本地卡组，粘贴词表或点「填入示例」即可生成。
               </div>
             ) : (
               <ul className="mt-4 space-y-3">

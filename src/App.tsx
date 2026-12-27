@@ -7,8 +7,13 @@ import {
   LogoIcon,
   SearchIcon,
   SparklesIcon,
-  WrenchIcon,
 } from "@/components/Icons";
+import AppLink from "@/components/AppLink";
+import {
+  segmentedActiveClass,
+  segmentedInactiveClass,
+  segmentedWrapClass,
+} from "@/lib/ui-classes";
 import { loadDatasetMarkdown, loadDatasetWords } from "@/content";
 import { getDictionary } from "@/i18n";
 import { recordRecentLearning } from "@/lib/learning-progress";
@@ -101,8 +106,8 @@ const VOCAB_TRACK_OPTIONS: Array<{ key: DatasetKey; label: string; count: string
 ];
 
 const READING_STAGE_OPTIONS: Array<{ key: ReadingStage; label: string }> = [
-  { key: "primary-school", label: "小学词表原文（3–6 年级）" },
-  { key: "middle-school", label: "初中词表原文（A–Z）" },
+  { key: "primary-school", label: "小学词表（3–6 年级）" },
+  { key: "middle-school", label: "初中词表（A–Z）" },
 ];
 
 const PRIMARY_NAV: Array<{
@@ -132,9 +137,6 @@ function RouteStatus({
   return (
     <section className="border-y border-[var(--rule)] py-12 sm:py-16">
       <div className="max-w-2xl space-y-3">
-        <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#526a7f]">
-          PEP Words
-        </p>
         <h2 className="text-2xl font-semibold text-[#241f1a] sm:text-3xl">{title}</h2>
         <p className="text-[15px] leading-[1.85] text-[#6c6258] sm:text-base">{description}</p>
         {actionLabel && onAction ? (
@@ -383,23 +385,18 @@ export default function App() {
       <header className="sticky top-0 z-30 border-b border-[var(--rule)] bg-[#f4efe6]/92 backdrop-blur-md print:hidden">
         <div className="container flex h-[60px] items-center justify-between gap-3 sm:h-16">
           {/* Brand */}
-          <button
-            type="button"
-            onClick={() => navigate("/")}
+          <AppLink
+            to="/"
+            onNavigate={navigate}
             className="flex shrink-0 items-center gap-2.5 text-left"
           >
             <span className="inline-flex h-8 w-8 items-center justify-center text-[var(--accent-slate)]">
               <LogoIcon className="h-5 w-5" />
             </span>
-            <div className="leading-none">
-              <span className="font-editorial block text-[17px] font-semibold tracking-tight text-[var(--ink-primary)]">
-                PEP Words
-              </span>
-              <span className="hidden text-[10px] font-medium tracking-[0.14em] text-[#7a6d5e] sm:block">
-                人教版英语词汇与短语
-              </span>
-            </div>
-          </button>
+            <span className="font-editorial text-[17px] font-semibold leading-none tracking-tight text-[var(--ink-primary)]">
+              PEP Words
+            </span>
+          </AppLink>
 
           {/* Desktop 5-Item Primary Navigation */}
           <nav aria-label="主导航" className="hidden items-center gap-1 md:flex">
@@ -407,12 +404,12 @@ export default function App() {
               const Icon = item.icon;
               const isActive = route.section === item.section;
               return (
-                <button
+                <AppLink
                   key={item.section}
-                  type="button"
+                  to={item.path}
+                  onNavigate={navigate}
                   onPointerEnter={() => prefetchSection(item.section)}
                   onFocus={() => prefetchSection(item.section)}
-                  onClick={() => navigate(item.path)}
                   aria-current={isActive ? "page" : undefined}
                   className={
                     isActive
@@ -422,7 +419,7 @@ export default function App() {
                 >
                   <Icon className="h-4 w-4" />
                   <span>{item.label}</span>
-                </button>
+                </AppLink>
               );
             })}
           </nav>
@@ -451,10 +448,9 @@ export default function App() {
                 setFeedbackClosing(false);
                 setFeedbackOpen(true);
               }}
-              aria-label={dictionary.learner.feedback}
-              className="hidden h-9 w-9 items-center justify-center rounded-full border border-[#d6cbbb] bg-[#fbf7f0] text-[#526a7f] transition hover:border-[#9c5d30]/50 hover:text-[#241f1a] sm:inline-flex"
+              className="hidden h-9 items-center justify-center rounded-full px-2.5 text-[13px] font-medium text-[#7a6d5e] transition hover:bg-[#efe5d5]/70 hover:text-[#241f1a] sm:inline-flex"
             >
-              <WrenchIcon className="h-4 w-4" />
+              反馈
             </button>
           </div>
         </div>
@@ -470,34 +466,25 @@ export default function App() {
           <div className="space-y-7">
             {/* Clean Unified Track Segmented Switcher */}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div
-                role="tablist"
-                aria-label="选择教材词库"
-                className="inline-flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-2xl border border-[#d6cbbb] bg-[#efe5d5]/85 p-1.5 no-scrollbar sm:flex-wrap"
-              >
+              <nav aria-label="选择教材词库" className={segmentedWrapClass}>
                 {VOCAB_TRACK_OPTIONS.map((opt) => {
                   const active = route.track === opt.key;
                   return (
-                    <button
+                    <AppLink
                       key={opt.key}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => navigate(`/vocab/${opt.key}`)}
-                      className={
-                        active
-                          ? "inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#312a22] px-3 py-1.5 text-[13px] font-semibold text-[#f8f2e7] shadow-xs sm:px-3.5 sm:py-2 sm:text-sm"
-                          : "inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-[13px] font-medium text-[#6c6258] transition hover:text-[#241f1a] sm:px-3.5 sm:py-2 sm:text-sm"
-                      }
+                      to={`/vocab/${opt.key}`}
+                      onNavigate={navigate}
+                      aria-current={active ? "page" : undefined}
+                      className={`${active ? segmentedActiveClass : segmentedInactiveClass} !px-2.5 sm:!px-4`}
                     >
                       <span>{opt.label}</span>
-                      <span className={`text-[11px] ${active ? "text-[#d9cbb8]" : "text-[#948778]"}`}>
+                      <span className={`hidden text-[11px] font-normal sm:inline ${active ? "text-[#d9cbb8]" : "text-[#948778]"}`}>
                         {opt.count}
                       </span>
-                    </button>
+                    </AppLink>
                   );
                 })}
-              </div>
+              </nav>
             </div>
 
             {failedRouteKey === `vocab:${route.track}` ? (
@@ -533,43 +520,35 @@ export default function App() {
                 queryParams={queryParams}
                 onSelectPack={(packId) => navigate(`/phrases/${encodeURIComponent(packId)}`)}
                 onBackToHub={() => navigate("/phrases")}
+                onNavigate={navigate}
               />
             </Suspense>
           ) : (
             <Suspense fallback={<LightRouteFallback />}>
               <PhrasesHubPage
-                onSelectPack={(packId) => navigate(`/phrases/${encodeURIComponent(packId)}`)}
+                onNavigate={navigate}
               />
             </Suspense>
           ))}
 
         {route.section === "reading" && (
           <div className="space-y-7">
-            <div
-              role="tablist"
-              aria-label="选择词表原文"
-              className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#d6cbbb] bg-[#efe5d5]/85 p-1.5"
-            >
+            <nav aria-label="选择词表原文" className={segmentedWrapClass}>
               {READING_STAGE_OPTIONS.map((opt) => {
                 const active = route.stage === opt.key;
                 return (
-                  <button
+                  <AppLink
                     key={opt.key}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => navigate(`/reading/${opt.key}`)}
-                    className={
-                      active
-                        ? "rounded-xl bg-[#312a22] px-4 py-2 text-[13px] font-semibold text-[#f8f2e7] shadow-xs sm:text-sm"
-                        : "rounded-xl px-4 py-2 text-[13px] font-medium text-[#6c6258] transition hover:text-[#241f1a] sm:text-sm"
-                    }
+                    to={`/reading/${opt.key}`}
+                    onNavigate={navigate}
+                    aria-current={active ? "page" : undefined}
+                    className={active ? segmentedActiveClass : segmentedInactiveClass}
                   >
                     {opt.label}
-                  </button>
+                  </AppLink>
                 );
               })}
-            </div>
+            </nav>
 
             {failedRouteKey === `reading:${route.stage}` ? (
               <RouteStatus
@@ -611,12 +590,12 @@ export default function App() {
             const Icon = item.icon;
             const isActive = route.section === item.section;
             return (
-              <button
+              <AppLink
                 key={item.section}
-                type="button"
+                to={item.path}
+                onNavigate={navigate}
                 onPointerEnter={() => prefetchSection(item.section)}
                 onTouchStart={() => prefetchSection(item.section)}
-                onClick={() => navigate(item.path)}
                 aria-current={isActive ? "page" : undefined}
                 className={
                   isActive
@@ -628,7 +607,7 @@ export default function App() {
                   className={isActive ? "h-[19px] w-[19px] text-[#9a5a2e]" : "h-[19px] w-[19px]"}
                 />
                 <span>{item.label}</span>
-              </button>
+              </AppLink>
             );
           })}
         </div>
