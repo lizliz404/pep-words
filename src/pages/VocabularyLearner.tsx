@@ -336,15 +336,6 @@ export default function VocabularyLearner({
             <PrinterIcon className="h-3.5 w-3.5" />
             <span>打印双面卡</span>
           </button>
-          {favorites.favoriteCount > 0 ? (
-            <button
-              type="button"
-              onClick={exportFavorites}
-              className={secondaryButtonClass}
-            >
-              {dictionary.learner.exportFavorites}
-            </button>
-          ) : null}
         </div>
       </header>
 
@@ -429,12 +420,14 @@ export default function VocabularyLearner({
           favorites={favoriteWords}
           onRemoveFavorite={favorites.toggleFavorite}
           onPlayPronunciation={(word) => playPronunciation(word)}
+          onExport={exportFavorites}
           messages={{
             emptyTitle: dictionary.favorites.emptyTitle,
             emptyDescription: dictionary.favorites.emptyDescription,
             count: dictionary.favorites.count(favoriteWords.length),
             play: dictionary.favorites.play,
             remove: dictionary.favorites.remove,
+            export: "导出",
           }}
         />
       ) : viewMode === "cards" ? (

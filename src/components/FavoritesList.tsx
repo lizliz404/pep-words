@@ -3,38 +3,41 @@ import {
   HeartFilledIcon,
   VolumeIcon,
 } from "@/components/Icons";
+import { quietIconButtonClass, secondaryPillClass } from "@/lib/ui-classes";
 import type { Word } from "@/types";
 
 interface FavoritesListProps {
   favorites: Word[];
   onRemoveFavorite: (wordId: string) => void;
   onPlayPronunciation: (word: string) => void;
+  onExport?: () => void;
   messages: {
     emptyTitle: string;
     emptyDescription: string;
     count: string;
     play: string;
     remove: string;
+    export?: string;
   };
 }
-
-const buttonClass =
-  "inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-[0_12px_28px_-24px_rgba(15,23,42,0.4)] transition hover:border-slate-300 hover:bg-slate-50";
 
 export default function FavoritesList({
   favorites,
   onRemoveFavorite,
   onPlayPronunciation,
+  onExport,
   messages,
 }: FavoritesListProps) {
   if (favorites.length === 0) {
     return (
-      <div className="rounded-[30px] border border-white/70 bg-white/86 p-12 text-center shadow-[0_28px_64px_-50px_rgba(15,23,42,0.4)] backdrop-blur">
-        <div className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-rose-50 text-rose-500">
-          <HeartFilledIcon className="h-6 w-6" />
+      <div className="py-16 text-center">
+        <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--rule)] bg-[var(--paper-surface)] text-[var(--ink-muted)]">
+          <HeartFilledIcon className="h-4 w-4" />
         </div>
-        <p className="text-xl font-semibold text-slate-900">{messages.emptyTitle}</p>
-        <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-500">
+        <p className="font-editorial mt-4 text-lg font-semibold text-[var(--ink-primary)]">
+          {messages.emptyTitle}
+        </p>
+        <p className="mx-auto mt-2 max-w-md text-[14px] leading-[1.85] text-[var(--ink-secondary)]">
           {messages.emptyDescription}
         </p>
       </div>
@@ -42,58 +45,69 @@ export default function FavoritesList({
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-2 border-b border-slate-200/70 pb-3 text-sm font-semibold text-slate-700">
-        <HeartFilledIcon className="h-4 w-4 text-rose-500" />
-        <p>{messages.count}</p>
+    <div>
+      <div className="flex items-center justify-between gap-4 border-b border-[var(--rule)] pb-4">
+        <div className="flex items-center gap-2 text-[14px] text-[var(--ink-secondary)]">
+          <HeartFilledIcon className="h-4 w-4 text-rose-500" />
+          <span>{messages.count}</span>
+        </div>
+        {onExport ? (
+          <button
+            type="button"
+            onClick={onExport}
+            className={secondaryPillClass}
+          >
+            {messages.export ?? "导出"}
+          </button>
+        ) : null}
       </div>
 
-      <div className="grid gap-4">
+      <div className="divide-y divide-[var(--rule)]">
         {favorites.map((word) => (
           <article
             key={word.id}
-            className="rounded-[28px] border border-white/70 bg-white/88 p-5 shadow-[0_22px_56px_-52px_rgba(15,23,42,0.45)] backdrop-blur transition hover:-translate-y-0.5 hover:shadow-[0_30px_70px_-52px_rgba(15,23,42,0.55)] sm:p-6"
+            className="flex items-start justify-between gap-4 py-6"
           >
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-3">
-                  <h3 className="text-xl font-bold tracking-tight text-slate-900">
-                    {word.word}
-                  </h3>
-                  {word.phonetic && (
-                    <span className="rounded-full bg-slate-100 px-3 py-1 font-mono text-sm text-sky-700">
-                      {word.phonetic}
-                    </span>
-                  )}
-                  {word.pos && (
-                    <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600">
-                      {word.pos}
-                    </span>
-                  )}
-                </div>
-                <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-700 sm:text-[15px]">
-                  {word.meaning}
-                </p>
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-baseline gap-2.5">
+                <h3 className="font-editorial text-[1.25rem] font-semibold tracking-tight text-[var(--ink-primary)]">
+                  {word.word}
+                </h3>
+                {word.phonetic ? (
+                  <span className="font-ipa text-[14px] text-[var(--ink-muted)]">
+                    {word.phonetic}
+                  </span>
+                ) : null}
+                {word.pos ? (
+                  <span className="rounded-md bg-[var(--paper-inset)] px-2 py-0.5 text-[12px] text-[var(--ink-secondary)]">
+                    {word.pos}
+                  </span>
+                ) : null}
               </div>
+              <p className="mt-2.5 max-w-2xl text-[15px] leading-[1.85] text-[var(--ink-secondary)]">
+                {word.meaning}
+              </p>
+            </div>
 
-              <div className="flex flex-wrap gap-2 lg:justify-end">
-                <button
-                  type="button"
-                  onClick={() => onPlayPronunciation(word.word)}
-                  className={buttonClass}
-                >
-                  <VolumeIcon className="h-4 w-4" />
-                  {messages.play}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onRemoveFavorite(word.id)}
-                  className={`${buttonClass} text-rose-600 hover:border-rose-200 hover:bg-rose-50`}
-                >
-                  <CloseIcon className="h-4 w-4" />
-                  {messages.remove}
-                </button>
-              </div>
+            <div className="flex shrink-0 items-center gap-2 pt-0.5">
+              <button
+                type="button"
+                onClick={() => onPlayPronunciation(word.word)}
+                aria-label={`${messages.play} ${word.word}`}
+                title={messages.play}
+                className={quietIconButtonClass}
+              >
+                <VolumeIcon className="h-[15px] w-[15px]" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onRemoveFavorite(word.id)}
+                aria-label={`${messages.remove} ${word.word}`}
+                title={messages.remove}
+                className={`${quietIconButtonClass} hover:border-rose-200 hover:text-rose-600`}
+              >
+                <CloseIcon className="h-[15px] w-[15px]" />
+              </button>
             </div>
           </article>
         ))}
