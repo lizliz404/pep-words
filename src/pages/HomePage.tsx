@@ -75,43 +75,6 @@ const PACK_SHOWCASE_META: Record<
   },
 };
 
-const FOOTER_GROUPS: Array<{ label: string; links: Array<{ href: string; label: string }> }> = [
-  {
-    label: "词表",
-    links: [
-      { href: "/vocab/pep-3-1", label: "新版三上" },
-      { href: "/vocab/pep-3-2", label: "新版三下" },
-      { href: "/vocab/primary-school", label: "小学全册" },
-      { href: "/vocab/middle-school", label: "初中全册" },
-    ],
-  },
-  {
-    label: "短语",
-    links: [
-      { href: "/phrases/look", label: "look" },
-      { href: "/phrases/take", label: "take" },
-      { href: "/phrases/get", label: "get" },
-    ],
-  },
-  {
-    label: "原文",
-    links: [
-      { href: "/reading/primary-school", label: "小学词表原文" },
-      { href: "/reading/middle-school", label: "初中词表原文" },
-      { href: "/studio", label: "自建闪卡" },
-    ],
-  },
-  {
-    label: "索引",
-    links: [
-      { href: "/seo/", label: "词表总览" },
-      { href: "/seo/pep-3-1/", label: "三上单元词表" },
-      { href: "/seo/pep-3-2/", label: "三下单元词表" },
-      { href: "/sitemap.xml", label: "sitemap" },
-    ],
-  },
-];
-
 export default function HomePage({ onNavigate, onPrefetch }: HomePageProps) {
   const packs = useMemo(() => resolveAllPacks(loadPhraseOverlay()), []);
 
@@ -325,26 +288,9 @@ export default function HomePage({ onNavigate, onPrefetch }: HomePageProps) {
           <ArrowRightIcon className="mt-1 h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-1 group-hover:text-[var(--ink-primary)]" />
         </button>
       </section>
-      {/* Site footer: compact internal links + author's site (brainrush.run style) */}
-      <footer className="border-t border-[var(--rule)] pt-8 text-[13px] leading-[1.9] text-[var(--ink-muted)] sm:pt-10">
-        <nav aria-label="站内链接" className="flex flex-col gap-y-1.5 sm:flex-row sm:flex-wrap sm:gap-x-10 sm:gap-y-2">
-          {FOOTER_GROUPS.map((group) => (
-            <ul key={group.label} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-              <li className="text-[var(--ink-muted)]/80">{group.label}</li>
-              {group.links.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-[var(--ink-secondary)] underline-offset-4 transition-colors hover:text-[var(--ink-primary)] hover:underline"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </nav>
-        <p className="mt-5">
+      {/* Site footer: author's personal site (brainrush.run style) */}
+      <footer className="pt-2 text-[13px] leading-[1.9] text-[var(--ink-muted)]">
+        <p>
           Website —{" "}
           <a
             href="https://lizliz.xyz/"
