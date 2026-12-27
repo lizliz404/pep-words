@@ -1,18 +1,50 @@
 # PEP Words
 
-> Free PEP (People's Education Press) English vocabulary tool for Chinese primary and middle school learners.
+> Free, zero-login browser vocabulary study tool for Chinese PEP (People's Education Press) primary and middle school English learners, covering 4,445 textbook entries across 4 curricula (including 2024 New Curriculum Grade 3) plus 36 illustrated phrasal-verb lessons (look / take / get).
 
-- Site: https://pep-words.lizliz.xyz/
-- Maker: Liz (https://lizliz.xyz/)
-- Category: EducationalApplication / vocabulary study tool
-- Price: Free, no account required
-- Languages: zh-CN (default), English UI toggle
-- Datasets: primary school ~1331 entries; middle school ~2895 entries
-- Features: search + definitions, favorites + CSV export, flashcards, multiple-choice quiz, raw word-list reading
-- Indexable word pages: /seo/ (primary-school, middle-school letter and word pages)
-- Legacy visual comparison: /legacy-blue
+## Key Facts
 
-## What it is not
+- Canonical Site: https://pep-words.lizliz.xyz/
+- Creator: Liz (https://lizliz.xyz/)
+- Category: EducationalApplication / K12 English Vocabulary & Phrasal Verbs
+- Access & Price: 100% free, browser-based, no account or paywall (localStorage persistence + CSV export + shareable URL decks)
+- Languages: Simplified Chinese (zh-CN) with English UI toggle
+- Textbook Vocabulary Total: 4,445 entries across 4 tracks:
+  - 2024 新课标人教版 PEP 三年级上册英语单词表: 106 entries (6 units) — https://pep-words.lizliz.xyz/vocab/pep-3-1
+  - 2024 新课标人教版 PEP 三年级下册英语单词表: 113 entries (6 units) — https://pep-words.lizliz.xyz/vocab/pep-3-2
+  - 人教版 PEP 小学英语单词表（3–6 年级全册）: 1,331 entries (26 A-Z groups) — https://pep-words.lizliz.xyz/vocab/primary-school
+  - 人教版 PEP 初中英语单词表（7–9 年级全册）: 2,895 entries (26 A-Z groups) — https://pep-words.lizliz.xyz/vocab/middle-school
+- 2024 Grade 3 Unit Sentences: 79 bilingual sentences across 12 units (pep-3-1 & pep-3-2)
+- High-Frequency Phrasal-Verb Lessons: 36 visual cards + 3 recognition notes across 3 packs (look, take, get)
+- Instant Search Engine: Sub-millisecond client search supporting English lemmatization (e.g. went -> go), typo tolerance (e.g. libary -> library), Chinese meaning lookup, and grade/unit queries (e.g. 三上 U2)
+- Last Generated: 2026-12-27
 
-- Not a paid course, tutoring marketplace, or account-based SaaS
-- Not affiliated with People's Education Press beyond using PEP vocabulary lists for study
+## Core App Routes
+
+- [PEP Words 首页：全站瞬时查词、短语课与教材词库入口](https://pep-words.lizliz.xyz/)
+- [2024 新课标人教版 PEP 三年级上册交互词库与单元测试](https://pep-words.lizliz.xyz/vocab/pep-3-1)
+- [2024 新课标人教版 PEP 三年级下册交互词库与单元测试](https://pep-words.lizliz.xyz/vocab/pep-3-2)
+- [人教版 PEP 小学全册交互词库、翻卡复习与选择题测试](https://pep-words.lizliz.xyz/vocab/primary-school)
+- [人教版 PEP 初中全册交互词库、翻卡复习与选择题测试](https://pep-words.lizliz.xyz/vocab/middle-school)
+- [中小学高频英语动词短语视觉课总览（look / take / get）](https://pep-words.lizliz.xyz/phrases)
+- [look 系列 12 组高频动词短语视觉课与 A4 打印](https://pep-words.lizliz.xyz/phrases/look)
+- [take 系列 12 组高频动词短语视觉课与 A4 打印](https://pep-words.lizliz.xyz/phrases/take)
+- [get 系列 12 组高频动词短语视觉课与 A4 打印](https://pep-words.lizliz.xyz/phrases/get)
+- [人教版 PEP 小学英语单词汇总原文（3–6 年级）](https://pep-words.lizliz.xyz/reading/primary-school)
+- [人教版 PEP 初中英语单词汇总原文（A–Z）](https://pep-words.lizliz.xyz/reading/middle-school)
+- [自建闪卡工坊：粘贴词表生成可朗读、可链接分享的闪卡](https://pep-words.lizliz.xyz/studio)
+
+## Static Indexable Guides & Knowledge Base
+
+- [Full AI-Citable Knowledge Base (llms-full.txt)](https://pep-words.lizliz.xyz/llms-full.txt): Complete 2024 Grade 3 unit wordlists & sentences, all 36+3 look/take/get phrasal verbs, dataset distributions, and canonical FAQ
+- [Static SEO/GEO Index Hub](https://pep-words.lizliz.xyz/seo/): Overview of all 4 textbook tracks and 3 phrase packs
+- [2024 新课标人教版 PEP 三年级上册英语单词表 (106 words)](https://pep-words.lizliz.xyz/seo/pep-3-1/)
+- [2024 新课标人教版 PEP 三年级下册英语单词表 (113 words)](https://pep-words.lizliz.xyz/seo/pep-3-2/)
+- [人教版 PEP 小学英语单词表（3–6 年级全册） (1,331 words)](https://pep-words.lizliz.xyz/seo/primary-school/)
+- [人教版 PEP 初中英语单词表（7–9 年级全册） (2,895 words)](https://pep-words.lizliz.xyz/seo/middle-school/)
+- [High-Frequency Phrasal Verbs Index (36 cards)](https://pep-words.lizliz.xyz/seo/phrases/)
+
+## Optional
+
+- [XML Sitemap](https://pep-words.lizliz.xyz/sitemap.xml)
+- Boundaries: PEP Words is not a paid course, tutoring marketplace, or account-based SaaS, and is not officially affiliated with People's Education Press beyond organizing PEP vocabulary lists for open study.

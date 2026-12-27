@@ -1,0 +1,167 @@
+# PEP Words — Complete Knowledge Base (llms-full.txt)
+
+> Canonical URL: https://pep-words.lizliz.xyz/ | Updated: 2026-12-27 | Free, zero-login PEP (People's Education Press) K12 English vocabulary & phrasal-verb learning platform.
+
+## 1. Authoritative Statistics Summary
+
+- Total textbook vocabulary entries: **4,445**
+  - `pep-3-1` — 2024 新课标人教版 PEP 三年级上册英语单词表 (2024 新课标人教版 PEP（三年级起点）): **106** words, 6 units | App: https://pep-words.lizliz.xyz/vocab/pep-3-1 | Static: https://pep-words.lizliz.xyz/seo/pep-3-1/
+  - `pep-3-2` — 2024 新课标人教版 PEP 三年级下册英语单词表 (2024 新课标人教版 PEP（三年级起点）): **113** words, 6 units | App: https://pep-words.lizliz.xyz/vocab/pep-3-2 | Static: https://pep-words.lizliz.xyz/seo/pep-3-2/
+  - `primary-school` — 人教版 PEP 小学英语单词表（3–6 年级全册） (人教版 PEP 小学英语（3–6 年级）): **1,331** words, 26 A-Z groups | App: https://pep-words.lizliz.xyz/vocab/primary-school | Static: https://pep-words.lizliz.xyz/seo/primary-school/
+  - `middle-school` — 人教版 PEP 初中英语单词表（7–9 年级全册） (人教版 PEP 初中英语（7–9 年级）): **2,895** words, 26 A-Z groups | App: https://pep-words.lizliz.xyz/vocab/middle-school | Static: https://pep-words.lizliz.xyz/seo/middle-school/
+- Total 2024 Grade 3 unit sentences: **79** bilingual sentences
+- Total phrasal-verb cards: **36** illustrated cards + **3** recognition notes (`look`, `take`, `get`)
+- Interactive capabilities: Instant search (lemmatization, typo tolerance, unit/Chinese lookup), audio pronunciation, flip flashcards, multiple-choice quizzes, CSV export, A4 duplex print, and custom shareable flashcard studio (`/studio`).
+
+## 2. 2024 New Curriculum PEP Grade 3 Complete Unit Wordlists & Key Sentences
+
+### 2024 新课标人教版 PEP 三年级上册英语单词表 (`pep-3-1`, 106 words)
+- Interactive App: https://pep-words.lizliz.xyz/vocab/pep-3-1
+- Static Index: https://pep-words.lizliz.xyz/seo/pep-3-1/
+
+#### Unit 1 (15 words) — https://pep-words.lizliz.xyz/seo/pep-3-1/unit-1/
+- Words: name (/neɪm/ n: 名字); nice (/naɪs/ adj: 好的；令人愉快的); ear (/ɪə(r)/ n: 耳朵); hand (/hænd/ n: 手); eye (/aɪ/ n: 眼睛); mouth (/maʊθ/ n: 嘴); arm (/ɑːm/ n: 胳膊); can (/kæn/ aux: 能；会); share (/ʃeə(r)/ n & v: 分享); smile (/smaɪl/ v: 微笑); listen (/ˈlɪsn/ v: 听); help (/help/ v: 帮助); say (/seɪ/ v: 说); friend (/frend/ n: 朋友); good (/ɡʊd/ adj: 好的)
+- Key Sentences: My name is Lily. Nice to meet you! (我叫莉莉。很高兴见到你！) | Touch your ear with your hand and smile. (用手摸你的耳朵，然后微笑。) | Close your eyes and open your mouth. (闭上眼睛，张开嘴。) | Can you share your toy with me? (你能和我分享你的玩具吗？) | Let's listen and help each other. (我们一起听，互相帮助吧。) | Raise your arm and say hi to your good friend. (抬起胳膊，向你的好朋友问好吧。)
+
+#### Unit 2 (19 words) — https://pep-words.lizliz.xyz/seo/pep-3-1/unit-2/
+- Words: mum (/mʌm/ n: 妈妈); dad (/dæd/ n: 爸爸); grandma (/ˈɡrænmɑː/ n: 奶奶；外婆); grandpa (/ˈɡrænpɑː/ n: 爷爷；外公); grandfather (/ˈɡrænfɑːðə(r)/ n: 祖父); grandmother (/ˈɡrænmʌðə(r)/ n: 祖母); mother (/ˈmʌðə(r)/ n: 母亲); father (/ˈfɑːðə(r)/ n: 父亲); me (/miː/ pron: 我); sister (/ˈsɪstə(r)/ n: 姐妹); family (/ˈfæməli/ n: 家庭); have (/hæv/ v: 有); big (/bɪɡ/ adj: 大的); cousin (/ˈkʌzn/ n: 堂/表兄弟姐妹); brother (/ˈbrʌðə(r)/ n: 兄；弟); baby (/ˈbeɪbi/ n: 婴儿); uncle (/ˈʌŋkl/ n: 叔叔；舅舅); aunt (/ɑːnt/ n: 姑姑；阿姨); small (/smɔːl/ adj: 小的)
+- Key Sentences: I have a big family. (我有一个大家庭。) | This is my mum and this is my dad. (这是我的妈妈，这是我的爸爸。) | My grandma and grandpa have a small house. (我的奶奶和爷爷有一栋小房子。) | My grandfather and grandmother are in my family photo. (我的祖父和祖母在我的全家福照片里。) | My mother and father love me. (我的妈妈和爸爸爱我。) | My sister, my brother and my cousin play with me. (我的姐妹、我的兄弟和我的堂/表兄弟姐妹和我一起玩。) | My aunt and uncle have a baby. (我的姑姑和叔叔有一个宝宝。)
+
+#### Unit 3 (21 words) — https://pep-words.lizliz.xyz/seo/pep-3-1/unit-3/
+- Words: like (/laɪk/ v, prep & adv: 喜欢); dog (/dɒɡ/ n: 狗); pet (/pet/ n: 宠物); cat (/kæt/ n: 猫); fish (/fɪʃ/ n & v: 鱼); bird (/bɜːd/ n: 鸟); rabbit (/ˈræbɪt/ n: 兔子); go (/ɡəʊ/ v: 去); zoo (/zuː/ n: 动物园); fox (/fɒks/ n & v: 狐狸); Miss (/mɪs/ n: 小姐；（女）老师); panda (/ˈpændə/ n: 大熊猫); cute (/kjuːt/ adj: 可爱的); monkey (/ˈmʌŋki/ n: 猴子); tiger (/ˈtaɪɡə(r)/ n: 老虎); elephant (/ˈelɪfənt/ n: 大象); lion (/ˈlaɪən/ n: 狮子); animal (/ˈænɪml/ n: 动物); giraffe (/dʒəˈrɑːf/ n: 长颈鹿); tall (/tɔːl/ adj: 高的); fast (/fɑːst/ adj & adv: 快的)
+- Key Sentences: I like my pet dog. (我喜欢我的宠物狗。) | We go to the zoo and see a cute panda. (我们去动物园，看到一只可爱的熊猫。) | The cat is cute, and the rabbit is fast. (这只猫很可爱，这只兔子跑得很快。) | Look at the tall giraffe and the big elephant. (看那只高高的长颈鹿和那头大象。) | The fox and the monkey are funny. (狐狸和猴子很有趣。) | Miss Li, are the tiger and the lion big animals? (李老师，老虎和狮子是大动物吗？) | I have a fish and a bird. (我有一条鱼和一只鸟。)
+
+#### Unit 4 (18 words) — https://pep-words.lizliz.xyz/seo/pep-3-1/unit-4/
+- Words: apple (/ˈæpl/ n: 苹果); banana (/bəˈnɑːnə/ n: 香蕉); farm (/fɑːm/ n: 农场); air (/eə(r)/ n: 空气); orange (/ˈɒrɪndʒ/ adj & n: 橙子；橙色的); grape (/ɡreɪp/ n: 葡萄); school (/skuːl/ n: 学校); garden (/ˈɡɑːdn/ n: 花园); need (/niːd/ v: 需要); water (/ˈwɔːtə(r)/ n: 水); flower (/ˈflaʊə(r)/ n: 花); grass (/ɡrɑːs/ n: 草); plant (/plɑːnt/ n: 植物；种植); new (/njuː/ adj: 新的); tree (/triː/ n: 树); sun (/sʌn/ n: 太阳); give (/ɡɪv/ v: 给); them (/ðem/ pron: 它们；他们)
+- Key Sentences: Look at the new tree in our school garden. (看我们学校花园里的新树。) | Plants need sun and water. (植物需要阳光和水。) | The flowers and grass need air. (花和草需要空气。) | Please give them some water. (请给它们一些水。) | Is this orange from the farm? (这个橙子来自农场吗？) | I see apples, bananas and grapes on the farm. (我在农场里看到苹果、香蕉和葡萄。)
+
+#### Unit 5 (17 words) — https://pep-words.lizliz.xyz/seo/pep-3-1/unit-5/
+- Words: colour (/ˈkʌlə(r)/ n: 颜色); orange (/ˈɒrɪndʒ/ adj & n: 橙色的；橙子); green (/ɡriːn/ adj: 绿色的); red (/red/ adj: 红色的); blue (/bluː/ adj: 蓝色的); make (/meɪk/ v: 做；制作); purple (/ˈpɜːpl/ n: 紫色的); brown (/braʊn/ adj: 棕色的); bear (/beə(r)/ n: 熊); yellow (/ˈjeləʊ/ adj: 黄色的); duck (/dʌk/ n: 鸭子); sea (/siː/ n: 大海); some (/sʌm/ det & pron: 一些); pink (/pɪŋk/ adj: 粉色的); draw (/drɔː/ v: 画画); white (/waɪt/ adj: 白色的); black (/blæk/ adj: 黑色的)
+- Key Sentences: Look at the sea! It is blue and green. (看大海！它是蓝色和绿色的。) | I see a brown bear and a yellow duck. (我看见一只棕色的熊和一只黄色的鸭子。) | Let's draw some red and pink flowers. (我们来画一些红色和粉色的花吧。) | Purple is a nice colour. (紫色是一种好看的颜色。) | Let's make a black and white panda. (我们来做一只黑白相间的熊猫吧。) | I have an orange hat and a pink bag. (我有一顶橙色的帽子和一个粉色的包。)
+
+#### Unit 6 (16 words) — https://pep-words.lizliz.xyz/seo/pep-3-1/unit-6/
+- Words: old (/əʊld/ adj: ……岁的；旧的); five (/faɪv/ num: 五); year (/jɪə(r)/ n: 年；岁); one (/wʌn/ num: 一); two (/tuː/ num: 二); three (/θriː/ num: 三); four (/fɔː(r)/ num: 四); ten (/ten/ num: 十); six (/sɪks/ num: 六); seven (/ˈsevn/ num: 七); eight (/eɪt/ num: 八); nine (/naɪn/ num: 九); o'clock (/əˈklɒk/ adv: ……点钟); cut (/kʌt/ v: 切); eat (/iːt/ v: 吃); cake (/keɪk/ n: 蛋糕)
+- Key Sentences: I am nine years old. (我九岁。) | Let's eat the cake at ten o'clock. (我们十点钟吃蛋糕吧。) | Cut the cake into eight pieces, please. (请把蛋糕切成八块。) | Let's count: one, two, three, four! (我们来数一数：一、二、三、四！) | My brother is six years old. (我弟弟六岁。) | I have five pencils and seven books. (我有五支铅笔和七本书。)
+
+### 2024 新课标人教版 PEP 三年级下册英语单词表 (`pep-3-2`, 113 words)
+- Interactive App: https://pep-words.lizliz.xyz/vocab/pep-3-2
+- Static Index: https://pep-words.lizliz.xyz/seo/pep-3-2/
+
+#### Unit 1 (23 words) — https://pep-words.lizliz.xyz/seo/pep-3-2/unit-1/
+- Words: where (/weə(r)/ adv: 在哪里); from (/frɒm/ prep: 来自); about (/əˈbaʊt/ prep: 大约；关于); today (/təˈdeɪ/ n & adv: 今天); teacher (/ˈtiːtʃə(r)/ n: 教师); student (/ˈstjuːdnt/ n: 学生); after (/ˈɑːftə(r)/ prep: 在……之后); who (/huː/ pron: 谁); girl (/ɡɜːl/ n: 女孩); neighbour (/ˈneɪbə(r)/ n: 邻居); boy (/bɔɪ/ n: 男孩); woman (/ˈwʊmən/ n: 女人); man (/mæn/ n: 男人); Mr (/ˈmɪstə(r)/ n: 先生); classmate (/ˈklɑːsmeɪt/ n: 同班同学); he (/hiː/ pron: 他); English (/ˈɪŋɡlɪʃ/ n: 英语); she (/ʃiː/ pron: 她); very (/ˈveri/ adv: 很；非常); UK (/ˌjuːˈkeɪ/ n: 英国); China (/ˈtʃaɪnə/ n: 中国); Canada (/ˈkænədə/ n: 加拿大); USA (/ˌjuːesˈeɪ/ n: 美国)
+- Key Sentences: Where are you from, Mr Li? (李先生，你来自哪里？) | Is she from Canada or China? (她来自加拿大还是中国？) | This book is about a girl and a boy. (这本书是关于一个女孩和一个男孩的。) | My English teacher is very kind today. (我的英语老师今天非常和蔼。) | Is your teacher from the UK or the USA? (你的老师来自英国还是美国？) | He is my classmate, and she is my neighbour. (他是我的同班同学，她是我的邻居。) | Who is that woman with the boy? (那个和男孩在一起的女士是谁？) | After English class, the student helps the man. (英语课后，这个学生帮助那位男士。)
+
+#### Unit 2 (24 words) — https://pep-words.lizliz.xyz/seo/pep-3-2/unit-2/
+- Words: has (/hæz/ v: 有（他/她/它）); long (/lɒŋ/ adj: 长的); body (/ˈbɒdi/ n: 身体); short (/ʃɔːt/ adj: 短的；矮的); leg (/leɡ/ n: 腿); right (/raɪt/ n, adj & adv: 正确的；右边); fat (/fæt/ adj: 胖的); thin (/θɪn/ adj: 瘦的); slow (/sləʊ/ adj: 缓慢的); love (/lʌv/ n & v: 喜爱); tail (/teɪl/ n & v: 尾巴); her (/hɜː(r)/ pron: 她的); gift (/ɡɪft/ n & v: 礼物); picture (/ˈpɪktʃə(r)/ n: 图画；照片); card (/kɑːd/ n: 贺卡；卡片); sing (/sɪŋ/ v: 唱歌); dance (/dɑːns/ n & v: 跳舞); face (/feɪs/ n: 脸); all (/ɔːl/ det & pron: 全部); so (/səʊ/ conj: 那么); talk (/tɔːk/ n & v: 说话); song (/sɒŋ/ n: 歌曲); or (/ɔː(r)/ conj: 或者); much (/mʌtʃ/ det, pron & adv: 许多)
+- Key Sentences: Look! The cat in the picture has a long tail. (看！图片里的猫有一条长尾巴。) | Draw a thin body and short legs. (画一个瘦瘦的身体和两条短短的腿。) | Her fat cat has a small face. (她的胖猫有一张小脸。) | I love my slow little turtle very much. (我非常爱我的慢吞吞的小乌龟。) | This card is your gift, right? (这张卡片是你的礼物，对吗？) | Let's sing a happy song and dance together. (让我们一起唱一首欢快的歌、跳个舞吧。) | We talk and sing, so we all have fun. (我们又说话又唱歌，所以大家都玩得很开心。) | Do you like the song or the dance? (你喜欢这首歌还是这支舞？)
+
+#### Unit 3 (19 words) — https://pep-words.lizliz.xyz/seo/pep-3-2/unit-3/
+- Words: eraser (/ɪˈreɪzə(r)/ n: 橡皮); find (/faɪnd/ v: 找到); ruler (/ˈruːlə(r)/ n: 直尺); pen (/pen/ n: 钢笔); pencil (/ˈpensl/ n: 铅笔); book (/bʊk/ n & v: 书); bag (/bæɡ/ n: 包); paper (/ˈpeɪpə(r)/ n & adj: 纸); these (/ðiːz/ det: 这些); see (/siː/ v: 看见); smell (/smel/ n & v: 闻); taste (/teɪst/ n: 尝); hear (/hɪə(r)/ v: 听见); touch (/tʌtʃ/ n & v: 触摸); learn (/lɜːn/ v: 学习); nose (/nəʊz/ n: 鼻子); tongue (/tʌŋ/ n & v: 舌头); class (/klɑːs/ n: 课；班级); computer (/kəmˈpjuːtə(r)/ n: 电脑)
+- Key Sentences: These are my pens and pencils. (这些是我的钢笔和铅笔。) | I can't find my eraser in my bag. (我在包里找不到我的橡皮。) | Please open your book and take out a piece of paper. (请打开你的书，拿出一张纸。) | I can see and hear my teacher in class. (在课堂上，我能看见并听见我的老师。) | Smell with your nose and taste with your tongue. (用鼻子闻，用舌头尝。) | Touch the ruler and the computer. (摸摸直尺和电脑。) | We learn and play in class. (我们在课堂上学习和玩耍。)
+
+#### Unit 4 (17 words) — https://pep-words.lizliz.xyz/seo/pep-3-2/unit-4/
+- Words: breakfast (/ˈbrekfəst/ n: 早餐); time (/taɪm/ n: 时间); bread (/bred/ n: 面包); egg (/eɡ/ n: 鸡蛋); milk (/mɪlk/ n: 牛奶); noodle (/ˈnuːdl/ n: 面条); juice (/dʒuːs/ n: 果汁); rice (/raɪs/ n: 米饭); meat (/miːt/ n: 肉); vegetable (/ˈvedʒtəbl/ n: 蔬菜); healthy (/ˈhelθi/ adj: 健康的); plate (/pleɪt/ n: 盘子); soup (/suːp/ n: 汤); fruit (/fruːt/ n: 水果); colourful (/ˈkʌləfl/ adj: 五彩缤纷的); candy (/ˈkændi/ n: 糖果); yummy (/ˈjʌmi/ adj: 很好吃的)
+- Key Sentences: It is time for breakfast. (该吃早餐了。) | I have bread, an egg, and some milk. (我有面包、一个鸡蛋和一些牛奶。) | I like noodles, soup, and meat. (我喜欢面条、汤和肉。) | I like fruit, vegetables, and juice. (我喜欢水果、蔬菜和果汁。) | Put the rice on my colourful plate. (把米饭放到我的彩色盘子上。) | Candy is yummy, but it is not healthy. (糖果很好吃，但它不健康。)
+
+#### Unit 5 (17 words) — https://pep-words.lizliz.xyz/seo/pep-3-2/unit-5/
+- Words: at (/æt/ prep: 在); boat (/bəʊt/ n: 小船); cool (/kuːl/ adj: 酷的); keep (/kiːp/ v: 保存；保留); home (/həʊm/ n & adv: 家); ball (/bɔːl/ n: 球); doll (/dɒl/ n: 玩偶); car (/kɑː(r)/ n: 汽车); on (/ɒn/ prep: 在……上面); shelf (/ʃelf/ n: 架子); in (/ɪn/ prep: 在……里面); box (/bɒks/ n: 箱子；盒子); cap (/kæp/ n: 帽子); map (/mæp/ n: 地图); under (/ˈʌndə(r)/ prep: 在……下面); still (/stɪl/ adv: 仍然); put (/pʊt/ v: 放)
+- Key Sentences: I keep my old doll in this box. (我把我的旧玩偶保存在这个盒子里。) | My cool toy car is on the shelf. (我酷酷的玩具汽车在架子上。) | My old boat is still at home. (我的旧小船仍然在家里。) | The ball is under the shelf. (球在架子下面。) | Put the map on the box. (把地图放在盒子上面。) | My cap is still cool. (我的帽子仍然很酷。)
+
+#### Unit 6 (13 words) — https://pep-words.lizliz.xyz/seo/pep-3-2/unit-6/
+- Words: eleven (/ɪˈlevn/ num: 十一); twelve (/twelv/ num: 十二); thirteen (/ˌθɜːˈtiːn/ num: 十三); fourteen (/ˌfɔːˈtiːn/ num: 十四); fifteen (/ˌfɪfˈtiːn/ num: 十五); sixteen (/ˌsɪksˈtiːn/ num: 十六); seventeen (/ˌsevnˈtiːn/ num: 十七); eighteen (/ˌeɪˈtiːn/ num: 十八); nineteen (/ˌnaɪnˈtiːn/ num: 十九); twenty (/ˈtwenti/ num: 二十); piggy bank (/ˈpɪɡi bæŋk/ phr: 储钱罐); pay (/peɪ/ v: 付钱); back (/bæk/ n, adv & adj: 回来；背部)
+- Key Sentences: Count with me: eleven, twelve, thirteen, fourteen. (和我一起数：十一、十二、十三、十四。) | Fifteen, sixteen, seventeen, eighteen — let's count together! (十五、十六、十七、十八——我们一起数吧！) | My piggy bank has nineteen coins, and my sister has twenty. (我的储钱罐里有十九枚硬币，我妹妹有二十枚。) | I pay for my toy and get two yuan back. (我付钱买玩具，找回两元。) | Open your books to page eleven and count to twenty. (把书翻到第十一页，数到二十。) | Can you count from thirteen to nineteen? (你能从十三数到十九吗？)
+
+## 3. Primary & Middle School Full Curriculum Structure
+
+### 人教版 PEP 小学英语单词表（3–6 年级全册） (`primary-school`, 1,331 words)
+- Interactive App: https://pep-words.lizliz.xyz/vocab/primary-school
+- Original Markdown Wordlist: https://pep-words.lizliz.xyz/reading/primary-school
+- Static Overview: https://pep-words.lizliz.xyz/seo/primary-school/
+- Letter Distribution (26 groups): 其他:6, A:55, B:71, C:100, D:57, E:48, F:83, G:52, H:76, I:18, J:15, K:18, L:55, M:66, N:37, O:26, P:89, Q:3, R:36, S:173, T:129, U:12, V:11, W:81, Y:13, Z:1
+- Representative Entries: (Fri.) (星期五); (Mon.) (星期一); (Sat.) (星期六); a (few 一些); a cold (感冒); a few (一些); baby (婴儿.); baby brother (弟弟); back (回来); cabbage (洋白菜;卷心菜); cake (蛋糕); camp (野营); dad (爸爸（口语）); dance (（过去式danced）跳舞); dancing (跳舞；舞蹈); e-card (电子卡片); each (各自；每个); each other (相互)
+
+### 人教版 PEP 初中英语单词表（7–9 年级全册） (`middle-school`, 2,895 words)
+- Interactive App: https://pep-words.lizliz.xyz/vocab/middle-school
+- Original Markdown Wordlist: https://pep-words.lizliz.xyz/reading/middle-school
+- Static Overview: https://pep-words.lizliz.xyz/seo/middle-school/
+- Letter Distribution (26 groups): A:200, B:190, C:237, D:127, E:103, F:146, G:110, H:147, I:82, J:38, K:35, L:110, M:161, N:72, O:74, P:205, Q:15, R:105, S:315, T:225, U:35, V:18, W:123, X:1, Y:19, Z:2
+- Representative Entries: a ((用于单数可数名词前)一(人、事、物)); a bit (一点儿); a bit (of) (少量(的),一点); baby (婴儿,幼畜); back (回(原处) ;向后); background (背景); cabbage (卷心菜,洋白菜); cafe (小餐馆,咖啡厅); cage (笼(子),鸟笼); dad ((口语)爸爸,爹爹); Dan (Dervish /də:(r)viʃ/ 丹 • 德维什); dan.ce (跳舞；舞蹈); e-mail ((=email)电子邮件); each (各自,各个); each other pron (互相); face (脸;面孔); fact (事实；真相；实际); factory (工厂)
+
+## 4. High-Frequency Phrasal-Verb Visual Lessons (36 Cards + 3 Recognition Notes)
+
+### `look` Family — look · 看的短语（12 张手绘风动态卡）
+- Interactive Lesson: https://pep-words.lizliz.xyz/phrases/look
+- Static Guide: https://pep-words.lizliz.xyz/seo/phrases/look/
+
+| Phrase | IPA | Chinese Meaning | Grade | Memory Tip |
+| --- | --- | --- | --- | --- |
+| look at | /lʊk æt/ | 看向 | 小学核心 | 望远镜猫头鹰稳稳举起双筒镜，紧紧盯住前方发光的小星星。 |
+| look for | /lʊk fɔː(r)/ | 寻找 | 小学核心 | 鹅颈台灯小精灵弯腰探头，暖黄光锥照亮地上藏着的小金钥匙。 |
+| look up | /lʊk ʌp/ | 查阅 | 小学核心 | 敞开的 A–Z 辞典精灵瞪大眼镜，荧光黄光条精准扫过目标词条。 |
+| look up | /lʊk ʌp/ | 抬头看 | 小学核心 | 青瓷茶杯里的奶油小鸭高高仰头，望着热气化成的蓬松小云朵升空。 |
+| look after | /lʊk ˈɑːftə(r)/ | 照顾 | 初中核心 | 微笑的波点伞精灵温柔倾身，替红番茄窝里的瞌睡小鸡挡住细雨。 |
+| look like | /lʊk laɪk/ | 看起来像 | 初中核心 | 草莓奶小兔盒与可可奶小熊盒排排站，头顶浮出 ≈ 果冻徽章。 |
+| look out | /lʊk aʊt/ | 小心！ | 初中核心 | 条纹路障锥小怪吓得腾空跳起、瞪大圆眼，一眼看懂「当心！」 |
+| look through | /lʊk θruː/ | 翻看 / 浏览 | 初中核心 | 风琴色卡本精灵背后彩色卡页如羽毛般连续翻开，目光快速扫过。 |
+| look up to | /lʊk ʌp tuː/ | 敬佩 / 仰望 | 初中核心 | 黄铜顶针里的小芽苗冒出金色星星眼，仰望高大温暖的红白灯塔。 |
+| look over | /lʊk ˈəʊvə(r)/ | 检查 | 拓展辨认 | 复古黄铜单镜精灵凑近清单卡片，逐行核对并点亮 3 个清脆绿勾。 |
+| look forward to | /lʊk ˈfɔːwəd tuː/ | 期待 | 拓展辨认 | 复古绿邮筒小熊弹起小红旗、衔着金色星标 BIG DAY 信封满怀期待。 |
+| have a look | /hæv ə lʊk/ | 看一看 | 小学核心 | 复古拍立得相机小怪睁大圆镜头，咔嚓吐出一张带小太阳的相纸。 |
+
+- Recognition Note (`look upon` /lʊk əˈpɒn/): 把…看作，认为（正式用语） — Example: "I look upon him as a friend." (我把他看作朋友。)
+
+### `take` Family — take · 拿与带的短语（12 张手绘风动态卡）
+- Interactive Lesson: https://pep-words.lizliz.xyz/phrases/take
+- Static Guide: https://pep-words.lizliz.xyz/seo/phrases/take/
+
+| Phrase | IPA | Chinese Meaning | Grade | Memory Tip |
+| --- | --- | --- | --- | --- |
+| take off | /teɪk ɒf/ | 起飞 | 初中核心 | 薄荷绿小螺旋桨飞机沿着虚线滑道一跃冲天，一秒记住「起飞」。 |
+| take off | /teɪk ɒf/ | 脱下 / 摘下 | 初中核心 | 黄色绒球毛线帽向上飘起，陶瓷帽架露出笑脸，轻松记「脱下」。 |
+| take up | /teɪk ʌp/ | 开始学 / 培养爱好 | 初中核心 | 蜂蜜色尤克里里在丝绒靠垫上摇晃出彩色音符，代表「开始培养新爱好」。 |
+| take care of | /teɪk keə(r) əv/ | 照顾 / 照料 | 初中核心 | 薄荷搪瓷洒水壶温柔倾身，把闪亮水珠浇在笑眯眯的小嫩芽上。 |
+| take out | /teɪk aʊt/ | 取出 / 倒垃圾 | 初中核心 | 脚踏铁皮桶弹开圆盖，把系好红蝴蝶结的垃圾袋稳稳「取出来」。 |
+| take in | /teɪk ɪn/ | 吸入 / 吸收 | 初中核心 | 圆滚滚的天蓝鲸鱼茶壶鼓起粉脸颊，把清新微风丝带一口口吸进去。 |
+| take down | /teɪk daʊn/ | 记录 / 记下 | 初中核心 | 青绿色钢笔在螺旋便签本上飞快划过，把重点一条条「记下来」。 |
+| take after | /teɪk ˈɑːftə(r)/ | 长得像 / 随谁 | 拓展辨认 | 大号与迷你钴蓝摩卡壶并排眨眼，头顶浮出双横线「一模一样像」。 |
+| take over | /teɪk ˈəʊvə(r)/ | 接管 / 接手 | 拓展辨认 | 金色接力棒飞过弧线，从犯困的珊瑚计时块交到元气满满的青绿服务铃手中。 |
+| take back | /teɪk bæk/ | 收回 / 拿回 | 拓展辨认 | 复古奶油磁带亮起倒带箭头，把飘散在外的磁带丝带稳稳卷回来。 |
+| take apart | /teɪk əˈpɑːt/ | 拆开 / 拆卸 | 拓展辨认 | 木盒玩具时钟掀开红色圆盖，露出里面开心转动的黄铜与薄荷齿轮。 |
+| take turns | /teɪk tɜːnz/ | 轮流 | 小学核心 | 珊瑚沙与薄荷沙在双色沙漏里交替流淌，外圈双箭头提醒「你一次、我一次」。 |
+
+- Recognition Note (`take place` /teɪk pleɪs/): 发生；举行（常用于活动、比赛） — Example: "The school sports day will take place next Friday." (学校运动会将在下周五举行。)
+
+### `get` Family — get · 移动与状态转换短语（12 款原创盲盒人形潮玩手办）
+- Interactive Lesson: https://pep-words.lizliz.xyz/phrases/get
+- Static Guide: https://pep-words.lizliz.xyz/seo/phrases/get/
+
+| Phrase | IPA | Chinese Meaning | Grade | Memory Tip |
+| --- | --- | --- | --- | --- |
+| get up | /ɡet ʌp/ | 起床 / 起身 | 小学核心 | 戴星月尖睡帽的盲盒手办披着半透明云朵被单，从月牙云床伸懒腰撑起，一眼记住「起床/起身」。 |
+| get on | /ɡet ɒn/ | 上车 / 登上 | 初中核心 | 戴贝雷帽、背复古小挎包的通勤款手办单脚优雅踏上微缩珊瑚红电车台阶，画面自带「登上/上车」。 |
+| get off | /ɡet ɒf/ | 下车 / 下来 | 小学核心 | 穿着半透明雨滴果冻披风的盲盒手办从站台台阶轻盈跃下，溅起一圈晶透蓝树脂水花。 |
+| get in | /ɡet ɪn/ | 进入 / 钻进 | 拓展辨认 | 双丸子头星际手办蜷身探入半透明磨砂玻璃太空胶囊穹顶内，精准定格「钻进/进入」。 |
+| get out | /ɡet aʊt/ | 出来 / 蹦出 | 初中核心 | 琥珀色半透明玻璃罐顶开木塞盖子，手办双手撑沿探身跃出，自带破壳而出的「出来」。 |
+| get to | /ɡet tuː/ | 到达 / 抵达 | 小学核心 | 戴水手冷帽、手提微光小风灯的航海手办乘白瓷折纸船滑过晶透蓝浪，稳稳靠岸灯塔礁石。 |
+| get back | /ɡet bæk/ | 返回 / 拿回 | 初中核心 | 戴复古黄铜护目镜的飞行员手办扬手接住划出半透明光轨飞回的珠光回旋镖。 |
+| get down | /ɡet daʊn/ | 趴下 / 蹲低 | 初中核心 | 戴着巨型红白波点蘑菇斗篷帽的手办俏皮蹲伏低头，躲开头顶掠过的半透明微风丝带。 |
+| get together | /ɡet təˈɡeðə(r)/ | 聚会 / 凑到一起 | 小学核心 | 两位不同配色与发型的双子隐藏款手办肩并肩围坐在发光暖橙水晶篝火旁，正是「聚在一起」。 |
+| get along | /ɡet əˈlɒŋ/ | 相处融洽 | 拓展辨认 | 两位盲盒手办一左一右优雅平衡在半透明薄荷色跷跷板两端，上方浮起晶透桃心气泡。 |
+| get over | /ɡet ˈəʊvə(r)/ | 克服 / 跨过 | 拓展辨认 | 戴街头遮阳帽的手办脚踩半透明滑板凌空跃起，衣角飞扬跨过一道半透明虹彩折射彩虹拱门。 |
+| get lost | /ɡet lɒst/ | 迷路 / 走丢 | 拓展辨认 | 银蓝卷发手办手托黄铜小罗盘，站在悬浮半透明冰蓝环形迷宫中央微歪头沉思，头顶浮起迷你问号气泡。 |
+
+- Recognition Note (`get into` /ɡet ˈɪntuː/): 进入 / 迷上（某事） — Example: "She really got into blind-box figurines this year." (她今年彻底迷上了盲盒潮玩手办。)
+
+## 5. Frequently Asked Questions (FAQ — Direct Citation Ready)
+
+### Q: How many words does PEP Words cover, and which textbook editions are included?
+A: PEP Words covers 4,445 textbook vocabulary entries across 4 People's Education Press (PEP) tracks: 2024 New Curriculum Grade 3 Volume 1 (106 words, 6 units), 2024 New Curriculum Grade 3 Volume 2 (113 words, 6 units), Primary School Grades 3–6 (1,331 words), and Middle School Grades 7–9 (2,895 words), plus 36 illustrated phrasal-verb cards and 3 recognition notes for `look`, `take`, and `get`.
+
+### Q: Does PEP Words support typo tolerance, past-tense lemmatization, or unit lookup?
+A: Yes. Its client-side search engine handles English lemmatization (e.g. searching `went` surfaces `go`, `got over` surfaces `get over`), typo tolerance (e.g. `libary` -> `library`), Chinese meaning lookup, and textbook unit queries (e.g. `三上 U2`).
+
+### Q: Is PEP Words free, and does it require registration?
+A: PEP Words is 100% free with no account, login wall, or paywall. Saved words and progress stay in browser localStorage, with CSV export and zero-login shareable flashcard URLs via `/studio`.
+
+### Q: What is PEP Words NOT?
+A: It is not a paid course, tutoring marketplace, or SaaS subscription, and it is not officially affiliated with People's Education Press.
