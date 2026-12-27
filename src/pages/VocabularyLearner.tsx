@@ -12,7 +12,6 @@ import {
   VolumeIcon,
 } from "@/components/Icons";
 import FavoritesList from "@/components/FavoritesList";
-import unitSentences from "@/data/pep2024/unit-sentences.json";
 import { playExampleAudio, playUnitSentence, playWordAudio } from "@/lib/audio";
 import PrintableFlashcards from "@/components/PrintableFlashcards";
 import QuizMode from "@/components/QuizMode";
@@ -29,10 +28,10 @@ type ViewMode = "list" | "cards" | "favorites" | "quiz";
 
 //  Apple/Linear Style Buttons: Clean, subtle scaling, precise borders
 export const primaryButtonClass =
-  "inline-flex items-center gap-2 rounded-xl bg-[#312a22] px-5 py-2.5 text-sm font-medium text-[#f8f2e7] transition-all duration-200 hover:bg-[#241f1a] hover:shadow-md active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40";
+  "inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#312a22] px-4 py-2 text-[13px] font-medium text-[#f8f2e7] transition-all duration-200 hover:bg-[#241f1a] hover:shadow-md active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm";
 
 export const secondaryButtonClass =
-  "inline-flex items-center gap-2 rounded-xl border border-[#d6cbbb] bg-[#f8f2e7] px-5 py-2.5 text-sm font-medium text-[#4a4138] transition-all duration-200 hover:border-[#b8a893] hover:bg-[#f3eadc] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40";
+  "inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#d6cbbb] bg-[#f8f2e7] px-3.5 py-2 text-[13px] font-medium text-[#4a4138] transition-all duration-200 hover:border-[#b8a893] hover:bg-[#f3eadc] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm";
 
 export const speakerButtonClass =
   "flex h-11 w-11 items-center justify-center rounded-full bg-[#e8dfd1] text-[#6c6258] transition-colors hover:bg-[#d6cbbb] hover:text-[#312a22]";
@@ -93,6 +92,22 @@ export default function VocabularyLearner({
   }, [words]);
 
   const hasUnits = useMemo(() => words.some((word) => word.unitId), [words]);
+  const [unitSentencesMap, setUnitSentencesMap] = useState<Record<string, { id: string; en: string; cn: string }[]> | null>(null);
+
+  useEffect(() => {
+    if (!hasUnits || unitSentencesMap) return;
+    let cancelled = false;
+    import("@/data/pep2024/unit-sentences.json")
+      .then((mod) => {
+        if (!cancelled) {
+          setUnitSentencesMap((mod.default ?? mod) as Record<string, { id: string; en: string; cn: string }[]>);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [hasUnits, unitSentencesMap]);
 
   const letterUnitMap = useMemo(() => {
     const map = new Map<string, string>();
@@ -108,8 +123,8 @@ export default function VocabularyLearner({
     if (deferredSearchQuery.trim()) return null;
     const unitId = letterUnitMap.get(selectedLetter);
     if (!unitId) return null;
-    return (unitSentences as Record<string, { id: string; en: string; cn: string }[]>)[unitId] ?? null;
-  }, [deferredSearchQuery, letterUnitMap, selectedLetter]);
+    return unitSentencesMap?.[unitId] ?? null;
+  }, [deferredSearchQuery, letterUnitMap, selectedLetter, unitSentencesMap]);
 
   useEffect(() => {
     if (initialLetterParam && words.some((w) => w.letter === initialLetterParam)) {
@@ -279,17 +294,17 @@ export default function VocabularyLearner({
   ];
 
   return (
-    <div className="mx-auto max-w-6xl space-y-10 pb-20 text-[#312a22]">
+    <div className="mx-auto max-w-6xl space-y-6 pb-12 text-[#312a22] sm:space-y-10 sm:pb-20">
       {/* 优雅的头部区域 */}
-      <header className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between pt-8">
-        <div className="max-w-2xl space-y-4">
+      <header className="flex flex-col gap-5 pt-0 md:flex-row md:items-end md:justify-between sm:gap-6 sm:pt-4">
+        <div className="max-w-2xl space-y-2.5 sm:space-y-4">
           <div className="inline-flex items-center rounded-md bg-[#e8dfd1] px-2.5 py-1 text-xs font-medium text-[#6c6258]">
             {datasetInfo.learnerBadge}
           </div>
-          <h1 className="text-4xl font-semibold text-[#241f1a] sm:text-5xl">
+          <h1 className="font-editorial text-[1.7rem] font-semibold leading-[1.35] text-[#241f1a] sm:text-4xl">
             {datasetInfo.learnerTitle}
           </h1>
-          <p className="text-base leading-[1.85] text-[#6c6258]">
+          <p className="text-[15px] leading-[1.85] text-[#6c6258] sm:text-base">
             {datasetInfo.learnerDescription}
           </p>
           <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm">
@@ -302,34 +317,15 @@ export default function VocabularyLearner({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <ShareButton
-            getUrl={() =>
-              buildRouteShareUrl(route ?? dataset, {
-                [hasUnits ? "unit" : "letter"]: selectedLetter,
-                mode: viewMode === "cards" ? "cards" : undefined,
-              })
-            }
-            label={locale === "zh" ? "分享链接" : "Share Link"}
-            copiedLabel={locale === "zh" ? "已复制链接" : "Link Copied"}
-            className={secondaryButtonClass}
-          />
+        <div className="-mx-1 flex flex-nowrap items-center gap-2 overflow-x-auto px-1 pb-0.5 no-scrollbar sm:mx-0 sm:flex-wrap sm:gap-3 sm:overflow-visible sm:px-0">
           <button
             type="button"
-            onClick={() => setShowPrint(true)}
+            onClick={startQuiz}
             disabled={filteredWords.length === 0}
-            className={secondaryButtonClass}
+            className={primaryButtonClass}
           >
-            <PrinterIcon className="h-[18px] w-[18px]" />
-            <span>{locale === "zh" ? "打印双面卡" : "Print Cards"}</span>
-          </button>
-          <button
-            type="button"
-            onClick={exportFavorites}
-            disabled={favorites.favoriteCount === 0}
-            className={secondaryButtonClass}
-          >
-            {dictionary.learner.exportFavorites}
+            <QuizIcon className="h-[18px] w-[18px]" />
+            {dictionary.learner.startQuiz}
           </button>
           <button
             type="button"
@@ -349,12 +345,31 @@ export default function VocabularyLearner({
           </button>
           <button
             type="button"
-            onClick={startQuiz}
+            onClick={() => setShowPrint(true)}
             disabled={filteredWords.length === 0}
-            className={primaryButtonClass}
+            className={secondaryButtonClass}
           >
-            <QuizIcon className="h-[18px] w-[18px]" />
-            {dictionary.learner.startQuiz}
+            <PrinterIcon className="h-[18px] w-[18px]" />
+            <span>打印双面卡</span>
+          </button>
+          <ShareButton
+            getUrl={() =>
+              buildRouteShareUrl(route ?? dataset, {
+                [hasUnits ? "unit" : "letter"]: selectedLetter,
+                mode: viewMode === "cards" ? "cards" : undefined,
+              })
+            }
+            label="分享链接"
+            copiedLabel="已复制链接"
+            className={secondaryButtonClass}
+          />
+          <button
+            type="button"
+            onClick={exportFavorites}
+            disabled={favorites.favoriteCount === 0}
+            className={secondaryButtonClass}
+          >
+            {dictionary.learner.exportFavorites}
           </button>
         </div>
       </header>
@@ -377,7 +392,7 @@ export default function VocabularyLearner({
               setViewMode("list");
               setCurrentCardIndex(0);
             }}
-            className="block w-full rounded-xl border border-[#d6cbbb] bg-[#e8dfd1]/70 py-3 pl-11 pr-4 text-sm text-[#312a22] transition-all placeholder:text-[#8a7f72] focus:bg-[#f8f2e7] focus:ring-2 focus:ring-[#312a22] focus:outline-none"
+            className="block w-full rounded-xl border border-[#d6cbbb] bg-[#e8dfd1]/70 py-3 pl-11 pr-4 text-[16px] text-[#312a22] transition-all placeholder:text-[#8a7f72] focus:bg-[#f8f2e7] focus:ring-2 focus:ring-[#312a22] focus:outline-none sm:text-sm"
           />
         </div>
 
@@ -630,7 +645,7 @@ export default function VocabularyLearner({
       ) : (
         <section className="space-y-8">
           {/* 字母索引栏 */}
-          <div className="flex flex-wrap gap-1 border-b border-[#d6cbbb] pb-6">
+          <div className="-mx-1 flex flex-nowrap gap-1.5 overflow-x-auto border-b border-[#d6cbbb] px-1 pb-4 no-scrollbar sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-6">
             {letters.map((letter) => (
               <button
                 key={letter}
@@ -714,7 +729,7 @@ export default function VocabularyLearner({
                         </span>
                       )}
                     </div>
-                    <p className="text-base leading-[1.8] text-[#5f564d]">
+                    <p className="text-[15px] leading-[1.85] text-[#5f564d] sm:text-base">
                       {word.meaning}
                     </p>
                   </div>

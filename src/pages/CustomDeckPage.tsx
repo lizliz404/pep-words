@@ -32,14 +32,14 @@ import type { Locale, QuizResult } from "@/types";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 interface CustomDeckPageProps {
-  locale: Locale;
+  locale?: Locale;
   sharedDeckParam?: string | null;
 }
 
 type DeckView = "create" | "study" | "quiz";
 
-export default function CustomDeckPage({ locale, sharedDeckParam }: CustomDeckPageProps) {
-  const isZh = locale === "zh";
+export default function CustomDeckPage({ locale = "zh", sharedDeckParam }: CustomDeckPageProps) {
+  const isZh = true;
   const dictionary = getDictionary(locale);
   const quiz = useQuiz();
 

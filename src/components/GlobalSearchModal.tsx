@@ -14,13 +14,11 @@ import {
   loadRecentSearches,
   saveRecentSearch,
 } from "@/lib/search-store";
-import type { Locale } from "@/types";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 
 interface GlobalSearchModalProps {
   open: boolean;
   initialQuery?: string;
-  locale: Locale;
   onClose: () => void;
   onNavigate: (path: string) => void;
 }
@@ -28,11 +26,10 @@ interface GlobalSearchModalProps {
 export default function GlobalSearchModal({
   open,
   initialQuery = "",
-  locale,
   onClose,
   onNavigate,
 }: GlobalSearchModalProps) {
-  const isZh = locale === "zh";
+  const isZh = true;
   const [query, setQuery] = useState(initialQuery);
   const [scope, setScope] = useState<SearchScope>("all");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -325,7 +322,6 @@ export default function GlobalSearchModal({
         )}
 
         <SearchResultsList
-          locale={locale}
           query={query}
           hasQuery={hasQuery}
           indexReady={indexState.ready}

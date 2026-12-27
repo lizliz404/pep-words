@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 interface PrintableFlashcardsProps {
   title: string;
   cards: FlashcardItem[];
-  locale: Locale;
+  locale?: Locale;
   onClose: () => void;
 }
 
@@ -47,7 +47,7 @@ function buildPrintSheets(cards: FlashcardItem[]) {
 export default function PrintableFlashcards({
   title,
   cards,
-  locale,
+  locale = "zh",
   onClose,
 }: PrintableFlashcardsProps) {
   const [doubleSided, setDoubleSided] = useState(true);

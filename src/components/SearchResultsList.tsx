@@ -5,7 +5,6 @@ import type {
   SearchHitResult,
   SearchScope,
 } from "@/lib/search-engine";
-import type { Locale } from "@/types";
 import type { RefObject } from "react";
 
 export const FRIENDLY_SCOPE_TABS: Array<{ id: SearchScope; zh: string; en: string }> = [
@@ -57,7 +56,6 @@ function getGentleRelationLabel(reason: MatchReason, isZh: boolean): string | nu
 }
 
 interface SearchResultsListProps {
-  locale: Locale;
   query: string;
   hasQuery: boolean;
   indexReady: boolean;
@@ -77,7 +75,6 @@ interface SearchResultsListProps {
 }
 
 export default function SearchResultsList({
-  locale,
   query,
   hasQuery,
   indexReady,
@@ -94,7 +91,7 @@ export default function SearchResultsList({
   itemRefs,
   showScopeBar = true,
 }: SearchResultsListProps) {
-  const isZh = locale === "zh";
+  const isZh = true;
 
   return (
     <div>
@@ -188,8 +185,8 @@ export default function SearchResultsList({
                   onMouseEnter={() => onActiveIndexChange(idx)}
                   className={
                     isActive
-                      ? "flex items-center gap-2 rounded-xl bg-[#f3ece0]/95 px-2.5 py-2 transition-colors sm:px-3.5 sm:py-2.5"
-                      : "flex items-center gap-2 rounded-xl px-2.5 py-2 transition-colors hover:bg-[#f6f0e6]/80 sm:px-3.5 sm:py-2.5"
+                      ? "flex items-center gap-2.5 rounded-xl bg-[#f3ece0]/95 px-3 py-3 transition-colors sm:px-3.5 sm:py-2.5"
+                      : "flex items-center gap-2.5 rounded-xl px-3 py-3 transition-colors hover:bg-[#f6f0e6]/80 sm:px-3.5 sm:py-2.5"
                   }
                 >
                   <button

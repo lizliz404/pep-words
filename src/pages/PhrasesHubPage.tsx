@@ -2,16 +2,14 @@ import { ArrowRightIcon } from "@/components/Icons";
 import MochiCardArt from "@/components/MochiCardArt";
 import { resolveAllPacks } from "@/data/phrase-packs/registry";
 import { loadPhraseOverlay } from "@/lib/phrase-packs/overlay-store";
-import type { Locale } from "@/types";
 import { useMemo } from "react";
 
 interface PhrasesHubPageProps {
-  locale: Locale;
   onSelectPack: (packId: string) => void;
 }
 
-export default function PhrasesHubPage({ locale, onSelectPack }: PhrasesHubPageProps) {
-  const isZh = locale === "zh";
+export default function PhrasesHubPage({ onSelectPack }: PhrasesHubPageProps) {
+  const isZh = true;
   const packs = useMemo(() => resolveAllPacks(loadPhraseOverlay()), []);
 
   return (
@@ -83,7 +81,7 @@ export default function PhrasesHubPage({ locale, onSelectPack }: PhrasesHubPageP
                 </div>
 
                 {/* Live 3-card SVG preview strip (physical card exhibits) */}
-                <div className="grid grid-cols-3 gap-4 sm:gap-5">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-5">
                   {previews.map((card) => (
                     <button
                       key={card.id}

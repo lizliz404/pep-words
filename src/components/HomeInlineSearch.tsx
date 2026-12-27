@@ -13,7 +13,6 @@ import {
   prewarmSearchIndex,
   saveRecentSearch,
 } from "@/lib/search-store";
-import type { Locale } from "@/types";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 
 
@@ -77,12 +76,11 @@ function collectPlaceholderPools(index: SearchIndex, ready: boolean): { en: stri
 }
 
 interface HomeInlineSearchProps {
-  locale: Locale;
   onNavigate: (path: string) => void;
 }
 
-export default function HomeInlineSearch({ locale, onNavigate }: HomeInlineSearchProps) {
-  const isZh = locale === "zh";
+export default function HomeInlineSearch({ onNavigate }: HomeInlineSearchProps) {
+  const isZh = true;
   const [query, setQuery] = useState("");
   const [scope, setScope] = useState<SearchScope>("all");
   const [isOpen, setIsOpen] = useState(false);
@@ -150,23 +148,7 @@ export default function HomeInlineSearch({ locale, onNavigate }: HomeInlineSearc
   }, []);
 
 
-  // Keep placeholder pool in sync once the idle-prewarmed index is ready.
-  useEffect(() => {
-    if (indexState.ready) return;
-    let cancelled = false;
-    const sync = () => {
-      const snapshot = getCurrentSearchIndex();
-      if (!cancelled && snapshot.ready) setIndexState(snapshot);
-    };
-    void loadAllVocabEntries().then(() => {
-      if (!cancelled) setIndexState(getCurrentSearchIndex());
-    }).catch(() => {});
-    const timer = window.setInterval(sync, 500);
-    return () => {
-      cancelled = true;
-      window.clearInterval(timer);
-    };
-  }, [indexState.ready]);
+  // Vocab index loads strictly on user intent (hover/focus/type) so initial homepage boot transfers 0 vocab JSONs.
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -370,7 +352,6 @@ export default function HomeInlineSearch({ locale, onNavigate }: HomeInlineSearc
       {showPanel && (
         <div className="mt-2.5 overflow-hidden rounded-2xl border border-[rgba(31,27,22,0.13)] bg-[#fdfbf7] shadow-[0_6px_18px_-4px_rgba(31,27,22,0.07),0_22px_48px_-20px_rgba(92,74,54,0.22)]">
           <SearchResultsList
-            locale={locale}
             query={query}
             hasQuery={hasQuery}
             indexReady={indexState.ready}

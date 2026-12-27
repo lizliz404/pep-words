@@ -138,3 +138,14 @@ PEP Words serves ordinary primary and middle school students and English teacher
    - Show the header `搜词` button only on secondary pages that have no hero search (`/vocab/*`, `/phrases/*`, `/reading/*`, `/studio`, and other non-home routes).
 6. **Plain home subtitle（首页副标题不说废话）**:
    - Keep one plain sentence, e.g. `收录人教版小学与初中 4,200 余词，可查词、听读、印成纸卡。` Do not list `look、take、get` or add `直接搜词，或从下方开始。`
+
+## 纯中文界面、移动端呼吸感与性能基线（2026-12-27 更新）
+
+- **纯简体中文界面（不设中英 UI 切换）**：产品面向中国学生与老师学英语，全站界面 100% 统一为简体中文，顶栏不再放置 `EN / 中` 切换按钮；保留英文词条、短语、国际音标 IPA 与双语例句本身。
+- **移动端（390×844）呼吸感与行距段距**：
+  - 全局容器手机端左右边距 `24px`（`1.5rem`），正文行高 `1.85`、字距 `0.015em`，移动端主标题 H1 采用 `25.6px`（`1.6rem`）配 `1.48` 舒展行高与 `text-balance`；
+  - 首页各区块纵向段距保持 `64px`（`space-y-16`），短语卡间距 `28px`，卡内文字区留白 `24px`；
+  - 词库页与短语页顶部工具条/字母栏在手机端收口为无滚动条横向单行轻扫，将「开始测试」「收藏」置前，确保首屏即可直接看到词条与插画卡；全局底部预留 `pb-28` 安全区防止底栏遮挡。
+- **首屏与切页性能**：
+  - 非首屏路由（词库、短语、原文、工坊、搜词弹窗、LegacyBlue）全部 `React.lazy` 按需拆包，三大插画引擎（`mochi-look-cards` / `mochi-take-cards` / `sumi-get-cards`）按动词包动态 `import()`，`audio-manifest.json` 与 `unit-sentences.json` 改为使用或进入对应教材时按需加载；
+  - 首页首屏 0 个词库大 JSON 预拉（词库索引仅在用户悬停/聚焦/输入搜索框时按需预热），Web 字体采用 `media="print" onload="this.media='all'"` 非阻塞加载，导航项悬停/触摸时静默预取目标路由 chunk。

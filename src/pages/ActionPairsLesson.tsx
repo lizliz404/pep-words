@@ -106,7 +106,7 @@ export default function ActionPairsLesson({
   onBackToHub,
 }: ActionPairsLessonProps) {
   const locale = localeProp ?? getStoredLocale();
-  const isZh = locale === "zh";
+  const isZh = true;
   const dictionary = getDictionary(locale);
 
   const [overlay, setOverlay] = useState<PhrasePackOverlay>(() => loadPhraseOverlay());
@@ -472,7 +472,7 @@ export default function ActionPairsLesson({
 
             <nav
               aria-label="PEP Words sections"
-              className="-mx-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="-mx-1 overflow-x-auto px-1 no-scrollbar"
             >
               <div className="inline-flex min-w-full items-center gap-1 rounded-[1.35rem] border border-[#d6cbbb] bg-[#efe4d3]/72 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.58),0_18px_42px_-36px_rgba(49,42,34,0.34)] sm:min-w-0">
                 {NAVIGATION_ROUTES.map((routeKey) => {
@@ -510,12 +510,12 @@ export default function ActionPairsLesson({
             <span className="font-semibold text-[#312a22]">{isZh ? activePack.tabZh : activePack.tabEn}</span>
           </div>
         )}
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.22em] text-sky-700/90">
               PEP Words
             </p>
-            <h1 className="mt-1 text-2xl font-semibold text-[#241f1a] sm:text-3xl">
+            <h1 className="font-editorial mt-2 text-[1.65rem] font-semibold leading-[1.35] text-[#241f1a] sm:text-3xl">
               {isZh ? "短语小课堂" : "Phrase Studio"}
             </h1>
 
@@ -561,7 +561,7 @@ export default function ActionPairsLesson({
                 </span>
               ) : null}
             </p>
-            <p className="mt-1.5 text-sm leading-6 text-[#6c6258]">
+            <p className="mt-2.5 text-[15px] leading-[1.82] text-[#6c6258] sm:text-sm">
               {mode === "grid"
                 ? isZh
                   ? "点一张卡聚焦单独看，或切到翻卡模式自测、一键分享与双面打印。"
@@ -572,8 +572,8 @@ export default function ActionPairsLesson({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div className="inline-flex items-center rounded-xl bg-[#e8dfd1] p-1">
+          <div className="-mx-1 flex flex-nowrap items-center gap-2 overflow-x-auto px-1 pb-0.5 no-scrollbar sm:mx-0 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:px-0">
+            <div className="inline-flex shrink-0 items-center rounded-xl bg-[#e8dfd1] p-1">
               <button
                 type="button"
                 onClick={() => setMode("grid")}
@@ -623,7 +623,7 @@ export default function ActionPairsLesson({
               type="button"
               onClick={() => setManageMode((v) => !v)}
               aria-pressed={manageMode}
-              className={`inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+              className={`inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
                 manageMode
                   ? "border-[#312a22] bg-[#312a22] text-[#f8f2e7]"
                   : "border-[#d6cbbb] bg-[#f8f2e7]/92 text-[#312a22] hover:bg-[#f3eadc]"
