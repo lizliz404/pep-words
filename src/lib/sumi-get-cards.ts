@@ -61,7 +61,8 @@ export function buildGetUpSvg(): string {
     </g>
 
     <!-- Hanging miniature warm-walnut glowing lantern -->
-    <g transform="translate(240, 44)" class="xx-sway" style="transform-origin: 0px 0px;">
+    <g transform="translate(240, 44)">
+      <g class="xx-sway" style="transform-origin: 0px 0px;">
       <path d="M 0 0 L 0 18" stroke="#754E33" stroke-width="3.4" stroke-linecap="round" />
       <circle cx="0" cy="18" r="4.2" fill="url(#${p}-wood)" />
       <g filter="url(#${p}-ao-sm)">
@@ -72,6 +73,7 @@ export function buildGetUpSvg(): string {
         <line x1="0" y1="32" x2="0" y2="54" stroke="#754E33" stroke-width="2.5" />
       </g>
     </g>
+    </g>
 
     <!-- Back multi-puff cloud cushion (right) -->
     <g filter="url(#${p}-ao)">
@@ -80,7 +82,8 @@ export function buildGetUpSvg(): string {
     </g>
 
     <!-- HERO FIGURINE: Joyful morning stretch UP out of crescent moon -->
-    <g transform="translate(152, 128)" class="xx-breathe" style="transform-origin: 0px 76px;">
+    <g transform="translate(152, 128)">
+      <g class="xx-breathe" style="transform-origin: 0px 76px;">
       <ellipse cx="6" cy="64" rx="48" ry="18" fill="#A67A1E" opacity="0.24" filter="url(#${p}-blur-md)" />
 
       <!-- Back leg & striped bootie -->
@@ -141,6 +144,7 @@ export function buildGetUpSvg(): string {
         <path d="M -48 -14 C -34 -38, 26 -40, 46 -16 C 36 -26, 16 -30, -2 -28 C -22 -26, -38 -22, -48 -14 Z"
               fill="url(#${p}-cloud)" opacity="0.92" />
       </g>
+    </g>
     </g>
 
     <!-- Front sculptural cloud cushion (left) -->
@@ -205,7 +209,8 @@ export function buildGetOnSvg(): string {
     </g>
 
     <!-- HERO FIGURINE: 3/4 Stepping UP onto the tram boarding step! -->
-    <g transform="translate(148, 133)" class="xx-breathe" style="transform-origin: 0px 80px;">
+    <g transform="translate(148, 133)">
+      <g class="xx-breathe" style="transform-origin: 0px 80px;">
       <!-- Sweeping floppy cream hair lock behind left shoulder -->
       <path d="M -28 -26 C -54 -14, -70 10, -60 36 C -52 50, -30 48, -22 30 C -16 14, -16 -6, -28 -26 Z"
             fill="url(#${p}-hair-caramel-back)" filter="url(#${p}-ao-sm)" />
@@ -281,6 +286,7 @@ export function buildGetOnSvg(): string {
         </g>
       </g>
     </g>
+    </g>
     `,
     "get on blind-box figurine in a caramel beret stepping up onto a vintage coral tram",
   );
@@ -321,7 +327,8 @@ export function buildGetOffSvg(): string {
           fill="url(#${p}-clear-blue)" opacity="0.68" />
 
     <!-- HERO FIGURINE: Dynamic 3/4 Mid-Leap OFF step into water splash (nudged +7px down for top breathing room) -->
-    <g transform="translate(194, 127) scale(0.96)" class="xx-float" style="transform-origin: 0px 84px;">
+    <g transform="translate(194, 127) scale(0.96)">
+      <g class="xx-float" style="transform-origin: 0px 84px;">
       <path d="M 30 -26 C 56 -14, 72 12, 62 38 C 54 52, 32 50, 24 32 C 18 16, 18 -4, 30 -26 Z"
             fill="url(#${p}-hair-milktea-back)" filter="url(#${p}-ao-sm)" />
 
@@ -407,6 +414,7 @@ export function buildGetOffSvg(): string {
         </g>
       </g>
     </g>
+    </g>
 
     <!-- Front Sculptural Crystal Cobalt-Blue Water Splash -->
     <g filter="url(#${p}-ao-sm)">
@@ -473,7 +481,8 @@ export function buildGetInSvg(): string {
     </g>
 
     <!-- HERO FIGURINE: Snugly curled INSIDE the frosted igloo -->
-    <g transform="translate(162, 134)" class="xx-breathe" style="transform-origin: 0px 76px;">
+    <g transform="translate(162, 134)">
+      <g class="xx-breathe" style="transform-origin: 0px 76px;">
       <ellipse cx="2" cy="76" rx="56" ry="16" fill="#6E92B8" opacity="0.30" filter="url(#${p}-blur-md)" />
 
       <g filter="url(#${p}-ao-sm)">
@@ -526,6 +535,7 @@ export function buildGetInSvg(): string {
         </g>
       </g>
     </g>
+    </g>
 
     <!-- Monumental Plump Snow-Cloud Base Plinth -->
     <g filter="url(#${p}-ao)">
@@ -574,7 +584,8 @@ export function buildGetOutSvg(): string {
           fill="url(#${p}-clear-amber)" opacity="0.58" />
 
     <!-- HERO FIGURINE: Pushing & popping joyfully OUT of the honey jar! -->
-    <g transform="translate(178, 114)" class="xx-float" style="transform-origin: 0px 80px;">
+    <g transform="translate(178, 114)">
+      <g class="xx-float" style="transform-origin: 0px 80px;">
       <!-- Sweeping cream hair tail behind left shoulder -->
       <path d="M -30 -24 C -58 -14, -76 8, -66 34 C -58 46, -34 44, -24 26 Z"
             fill="url(#${p}-hair-sakura-back)" filter="url(#${p}-ao-sm)" />
@@ -624,6 +635,7 @@ export function buildGetOutSvg(): string {
         </g>
       </g>
     </g>
+    </g>
 
     <!-- Front Translucent Frosted-Amber Honey Jar Body + Thick Glass Rim -->
     <g filter="url(#${p}-ao)">
@@ -650,9 +662,11 @@ export function buildGetOutSvg(): string {
     </g>
 
     <!-- Popped-off sculpted cork lid tumbling playfully up-right! -->
-    <g transform="translate(268, 72) rotate(28)" class="xx-sway" style="transform-origin: 0px 0px;" filter="url(#${p}-ao-sm)">
+    <g transform="translate(268, 72) rotate(28)">
+      <g class="xx-sway" style="transform-origin: 0px 0px;" filter="url(#${p}-ao-sm)">
       <path d="M -24 -12 C -24 -18, 24 -18, 24 -12 L 19 14 C 18 20, -18 20, -19 14 Z" fill="url(#${p}-cork)" filter="url(#${p}-flock)" />
       <ellipse cx="0" cy="-12" rx="24" ry="7" fill="#E8C69E" />
+    </g>
     </g>
     <!-- Floating translucent honey droplets -->
     <circle cx="96" cy="116" r="5" fill="url(#${p}-clear-amber)" stroke="#FFF6DC" stroke-width="1" />
@@ -708,7 +722,8 @@ export function buildGetToSvg(): string {
     </g>
 
     <!-- HERO FIGURINE: Seated in crisp Matte-Porcelain Origami Boat arriving at the Lighthouse! -->
-    <g transform="translate(144, 134)" class="xx-float" style="transform-origin: 0px 76px;">
+    <g transform="translate(144, 134)">
+      <g class="xx-float" style="transform-origin: 0px 76px;">
       <!-- Back porcelain boat peak -->
       <path d="M -68 58 L 2 -4 L 68 58 Z" fill="url(#${p}-boat)" opacity="0.88" />
 
@@ -725,12 +740,14 @@ export function buildGetToSvg(): string {
         <path d="M -8 -9 C 10 -10, 28 -4, 34 6 C 36 14, 24 20, 8 16 L -8 10 Z" fill="url(#${p}-boat)" />
         <circle cx="36" cy="6" r="9.5" fill="url(#${p}-skin)" />
       </g>
-      <g transform="translate(64, 30)" class="xx-sway" style="transform-origin: 0px -8px;" filter="url(#${p}-ao-sm)">
+      <g transform="translate(64, 30)">
+      <g class="xx-sway" style="transform-origin: 0px -8px;" filter="url(#${p}-ao-sm)">
         <circle cx="0" cy="12" r="18" fill="#FFE68C" opacity="0.42" filter="url(#${p}-blur-md)" />
         <path d="M -6 -6 C -6 -14, 6 -14, 6 -6" fill="none" stroke="url(#${p}-brass)" stroke-width="2.6" />
         <rect x="-9" y="-4" width="18" height="24" rx="5" fill="url(#${p}-brass)" />
         <rect x="-5.5" y="0" width="11" height="15" rx="3" fill="#FFFCE0" />
       </g>
+    </g>
 
       <!-- MONUMENTAL SCULPTED HEAD + RIBBED SAILOR KNIT BEANIE -->
       <g transform="translate(-4, -36) rotate(3)" filter="url(#${p}-ao-sm)">
@@ -772,6 +789,7 @@ export function buildGetToSvg(): string {
         <path d="M -64 48 L 64 48" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.72" />
       </g>
     </g>
+    </g>
     `,
     "get to blind-box figurine in a sailor knit beanie sailing a porcelain origami boat to a miniature lighthouse cove",
   );
@@ -811,7 +829,8 @@ export function buildGetBackSvg(): string {
     </g>
 
     <!-- HERO FIGURINE: Dynamic 3/4 Turn Catching Returning Boomerang! -->
-    <g transform="translate(148, 126)" class="xx-breathe" style="transform-origin: 0px 80px;">
+    <g transform="translate(148, 126)">
+      <g class="xx-breathe" style="transform-origin: 0px 80px;">
       <!-- Flowing camel scarf tail billowing left -->
       <path d="M -22 14 C -54 16, -78 28, -86 44 C -72 52, -48 44, -22 32 Z"
             fill="url(#${p}-scarf)" filter="url(#${p}-ao-sm)" />
@@ -843,11 +862,13 @@ export function buildGetBackSvg(): string {
       </g>
 
       <!-- Sculpted Pearlescent-Amber Boomerang flying cleanly into outstretched hand! -->
-      <g transform="translate(86, -54) rotate(-14)" class="xx-sway" style="transform-origin: 0px 0px;" filter="url(#${p}-ao-sm)">
+      <g transform="translate(86, -54) rotate(-14)">
+      <g class="xx-sway" style="transform-origin: 0px 0px;" filter="url(#${p}-ao-sm)">
         <path d="M -26 -14 C -10 -24, 12 -16, 26 10 C 16 18, 4 6, -4 -2 C -12 -6, -20 -2, -26 -14 Z"
               fill="url(#${p}-brass)" />
         <path d="M -20 -12 Q 2 -16 18 6" fill="none" stroke="#FFF9E0" stroke-width="2.6" stroke-linecap="round" opacity="0.78" />
       </g>
+    </g>
 
       <!-- MONUMENTAL SCULPTED HEAD + OATMEAL AVIATOR CAP & BRASS GOGGLES -->
       <g transform="translate(-4, -36) rotate(4)" filter="url(#${p}-ao-sm)">
@@ -886,6 +907,7 @@ export function buildGetBackSvg(): string {
           ${resinSpecular("M 13 -4 Q 18 -7 23 -4", 2.0, 0.85)}
         </g>
       </g>
+    </g>
     </g>
     `,
     "get back blind-box aviator figurine on a sandstone dune catching a returning brass boomerang",
@@ -928,7 +950,8 @@ export function buildGetDownSvg(): string {
     </g>
 
     <!-- HERO FIGURINE: Crouched/Tucked LOW under a Giant Sculpted Mushroom Cap! -->
-    <g transform="translate(180, 160) scale(0.94)" class="xx-breathe" style="transform-origin: 0px 64px;">
+    <g transform="translate(180, 160) scale(0.94)">
+      <g class="xx-breathe" style="transform-origin: 0px 64px;">
       <ellipse cx="0" cy="64" rx="58" ry="15" fill="#6E4E34" opacity="0.26" filter="url(#${p}-blur-md)" />
 
       <!-- Tucked crouching knees & cream cloak -->
@@ -985,6 +1008,7 @@ export function buildGetDownSvg(): string {
         </g>
       </g>
     </g>
+    </g>
     `,
     "get down blind-box figurine crouching low under a giant polka-dot mushroom cap as a lilac breeze sweeps overhead",
   );
@@ -1016,7 +1040,8 @@ export function buildGetTogetherSvg(): string {
     </g>
 
     <!-- LEFT TWIN FIGURINE: Soft Lilac Wind-Hood (nod to Sumi ref_05!) -->
-    <g transform="translate(116, 136) scale(0.76)" class="xx-breathe" style="transform-origin: 0px 80px;">
+    <g transform="translate(116, 136) scale(0.76)">
+      <g class="xx-breathe" style="transform-origin: 0px 80px;">
       <g filter="url(#${p}-ao-sm)">
         <path d="M -26 4 C -38 28, -38 58, -22 70 L 28 70 C 42 58, 38 28, 24 4 Z" fill="url(#${p}-lilac)" />
         <ellipse cx="-14" cy="72" rx="13" ry="10" fill="url(#${p}-skin)" />
@@ -1045,9 +1070,11 @@ export function buildGetTogetherSvg(): string {
         ${sculptedCreamBangs(p, 2, -2, 0.96, `${p}-cream-hair`, "wispy-buns")}
       </g>
     </g>
+    </g>
 
     <!-- RIGHT TWIN FIGURINE: Creamy Hair + Dusty-Rose Ribbon Bow (nod to Sumi ref_09!) -->
-    <g transform="translate(244, 136) scale(0.76)" class="xx-breathe" style="transform-origin: 0px 80px;">
+    <g transform="translate(244, 136) scale(0.76)">
+      <g class="xx-breathe" style="transform-origin: 0px 80px;">
       <g filter="url(#${p}-ao-sm)">
         <path d="M -24 4 C -38 28, -42 58, -28 70 L 22 70 C 38 58, 38 28, 26 4 Z" fill="url(#${p}-cream)" />
         <path d="M -20 6 Q 0 22 20 6 C 14 20, -14 20, -20 6 Z" fill="url(#${p}-rose)" />
@@ -1084,6 +1111,7 @@ export function buildGetTogetherSvg(): string {
           <circle cx="0" cy="0" r="8.5" fill="url(#${p}-rose)" />
         </g>
       </g>
+    </g>
     </g>
 
     <!-- CENTERPIECE: Luminous Translucent Amber Crystal Campfire -->
@@ -1144,7 +1172,8 @@ export function buildGetAlongSvg(): string {
     </g>
 
     <!-- BALANCED SEESAW ASSEMBLY (gentle harmonious sway) -->
-    <g transform="translate(180, 174)" class="xx-sway" style="transform-origin: 0px 0px;">
+    <g transform="translate(180, 174)">
+      <g class="xx-sway" style="transform-origin: 0px 0px;">
       <!-- Translucent Frosted-Mint Resin Seesaw Beam -->
       <g filter="url(#${p}-ao-sm)">
         <rect x="-126" y="-8" width="252" height="16" rx="8" fill="url(#${p}-mint)" stroke="#E2FFF4" stroke-width="1.6" />
@@ -1214,13 +1243,16 @@ export function buildGetAlongSvg(): string {
         </g>
       </g>
     </g>
+    </g>
 
     <!-- Floating Translucent Pearlescent Heart Bubble between them -->
-    <g transform="translate(180, 68)" class="xx-float" style="transform-origin: 0px 0px;">
+    <g transform="translate(180, 68)">
+      <g class="xx-float" style="transform-origin: 0px 0px;">
       <circle cx="0" cy="0" r="22" fill="url(#${p}-pearl)" opacity="0.62" stroke="#FFFFFF" stroke-width="1.4" />
       <path d="M 0 9 C -10 2, -14 -6, -7 -11 C -3 -14, 0 -9, 0 -6 C 0 -9, 3 -14, 7 -11 C 14 -6, 10 2, 0 9 Z"
             fill="url(#${p}-heart)" opacity="0.88" />
       ${resinSpecular("M -12 -10 A 15 15 0 0 1 -2 -16", 2.2, 0.88)}
+    </g>
     </g>
     `,
     "get along twin blind-box figurines balanced harmoniously on a translucent mint seesaw over a flocked heart",
@@ -1258,7 +1290,8 @@ export function buildGetOverSvg(): string {
     </g>
 
     <!-- HERO FIGURINE: Joyful Airborne 3/4 Ollie Leap OVER the Rainbow Arch! -->
-    <g transform="translate(178, 102) rotate(-7) scale(0.83)" class="xx-float" style="transform-origin: 0px 60px;">
+    <g transform="translate(178, 102) rotate(-7) scale(0.83)">
+      <g class="xx-float" style="transform-origin: 0px 60px;">
       <!-- Sweeping cream hair tail streaming back in the wind -->
       <path d="M -32 -22 C -64 -16, -86 2, -82 28 C -74 42, -46 38, -32 22 Z"
             fill="url(#${p}-hair-sakura-back)" filter="url(#${p}-ao-sm)" />
@@ -1322,6 +1355,7 @@ export function buildGetOverSvg(): string {
         </g>
       </g>
     </g>
+    </g>
 
     ${toySparkle(74, 64, 4.4, "#F5D068", 0.88)}
     ${toySparkle(288, 70, 4.0, "#C4B4F2", 0.86)}
@@ -1373,7 +1407,8 @@ export function buildGetLostSvg(): string {
     </g>
 
     <!-- HERO FIGURINE: Monumental 3/4 Seated Hugging Knees -->
-    <g transform="translate(172, 122)" class="xx-breathe" style="transform-origin: 0px 84px;">
+    <g transform="translate(172, 122)">
+      <g class="xx-breathe" style="transform-origin: 0px 84px;">
       <ellipse cx="8" cy="76" rx="56" ry="17" fill="#ACA092" opacity="0.30" filter="url(#${p}-blur-md)" />
 
       <g filter="url(#${p}-ao-sm)">
@@ -1432,6 +1467,7 @@ export function buildGetLostSvg(): string {
         })}
         ${sculptedCreamBangs(p, 0, -4, 1.06, `${p}-cream-hair`, "classic")}
       </g>
+    </g>
     </g>
     `,
     "get lost blind-box figurine sitting on a pure-ivory cloud hugging knees and glancing sideways while cradling a miniature brass compass",

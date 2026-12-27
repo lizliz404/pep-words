@@ -129,8 +129,8 @@ export default function HomePage({ locale, onNavigate }: HomePageProps) {
 
           <p className="mt-5 max-w-2xl text-[15px] leading-[1.85] text-[var(--ink-secondary)] sm:text-[17px]">
             {isZh
-              ? "收录人教版小学与初中 4,200 余词，以及 look、take、get 等插画短语。直接搜词，或从下方开始。"
-              : "4,200+ primary and middle school words alongside illustrated verb phrases. Search below, or pick a shelf."}
+              ? "收录人教版小学与初中 4,200 余词，可查词、听读、印成纸卡。"
+              : "4,200+ PEP primary and middle school words. Look up, listen, or print paper cards."}
           </p>
 
           {/* Direct Inline Warm-Paper Search (No Modal Curtain, Zero Geek Clutter) */}

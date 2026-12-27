@@ -375,16 +375,13 @@ export default function App() {
 
           {/* Right Utility Actions */}
           <div className="flex shrink-0 items-center gap-1.5">
+            {route.section !== "home" && (
             <button
               type="button"
               onMouseEnter={() => prewarmSearchIndex(true)}
               onFocus={() => prewarmSearchIndex(true)}
               onClick={() => {
-                if (route.section === "home") {
-                  window.dispatchEvent(new CustomEvent("pep-focus-home-search"));
-                } else {
-                  openSearch("");
-                }
+                openSearch("");
               }}
               aria-label={isZh ? "搜词" : "Search"}
               className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#d6cbbb] bg-[#fbf7f0] px-3 text-xs font-medium text-[#4e463e] transition hover:border-[#9c5d30]/50 hover:text-[#1f1b16]"
@@ -392,6 +389,7 @@ export default function App() {
               <SearchIcon className="h-4 w-4 text-[#526a7f]" />
               <span>{isZh ? "搜词" : "Search"}</span>
             </button>
+            )}
 
             <button
               type="button"

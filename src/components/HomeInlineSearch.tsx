@@ -1,5 +1,5 @@
 import { CloseIcon, SearchIcon } from "@/components/Icons";
-import SearchResultsList, { SIMPLE_EXAMPLES } from "@/components/SearchResultsList";
+import SearchResultsList from "@/components/SearchResultsList";
 import { playWordAudio } from "@/lib/audio";
 import {
   searchEntries,
@@ -16,6 +16,66 @@ import {
 import type { Locale } from "@/types";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 
+
+const FALLBACK_EN = [
+  "library",
+  "morning",
+  "get over",
+  "look after",
+  "friend",
+  "school",
+  "sun",
+  "beautiful",
+  "apple",
+  "family",
+  "garden",
+  "weather",
+  "get up",
+];
+const FALLBACK_ZH = [
+  "图书馆",
+  "早晨",
+  "起床",
+  "照顾",
+  "朋友",
+  "学校",
+  "太阳",
+  "苹果",
+  "家庭",
+  "花园",
+  "天气",
+  "克服",
+];
+const STATIC_PLACEHOLDER = "library";
+
+function pickOne(pool: string[], avoid: string): string {
+  if (pool.length === 0) return avoid;
+  if (pool.length === 1) return pool[0];
+  let next = pool[Math.floor(Math.random() * pool.length)];
+  let guard = 0;
+  while (next === avoid && guard < 8) {
+    next = pool[Math.floor(Math.random() * pool.length)];
+    guard += 1;
+  }
+  return next;
+}
+
+function collectPlaceholderPools(index: SearchIndex, ready: boolean): { en: string[]; zh: string[] } {
+  if (!ready) return { en: FALLBACK_EN, zh: FALLBACK_ZH };
+  const words = new Set<string>();
+  const meanings: string[] = [];
+  for (const item of index.entries) {
+    words.add(item.entry.word.trim().toLowerCase());
+    meanings.push(item.entry.meaning);
+  }
+  const en = FALLBACK_EN.filter((word) => words.has(word.toLowerCase()));
+  const zh = FALLBACK_ZH.filter((gloss) => meanings.some((meaning) => meaning.includes(gloss)));
+  return {
+    en: en.length > 0 ? en : FALLBACK_EN,
+    zh: zh.length > 0 ? zh : FALLBACK_ZH,
+  };
+}
+
 interface HomeInlineSearchProps {
   locale: Locale;
   onNavigate: (path: string) => void;
@@ -31,6 +91,11 @@ export default function HomeInlineSearch({ locale, onNavigate }: HomeInlineSearc
   const [indexState, setIndexState] = useState<{ index: SearchIndex; ready: boolean }>(() =>
     getCurrentSearchIndex(),
   );
+  const [placeholder, setPlaceholder] = useState(STATIC_PLACEHOLDER);
+  const [placeholderTick, setPlaceholderTick] = useState(0);
+  const [inputFocused, setInputFocused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const placeholderLangRef = useRef<"en" | "zh">("en");
 
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -83,6 +148,63 @@ export default function HomeInlineSearch({ locale, onNavigate }: HomeInlineSearc
       }
     };
   }, []);
+
+
+  // Keep placeholder pool in sync once the idle-prewarmed index is ready.
+  useEffect(() => {
+    if (indexState.ready) return;
+    let cancelled = false;
+    const sync = () => {
+      const snapshot = getCurrentSearchIndex();
+      if (!cancelled && snapshot.ready) setIndexState(snapshot);
+    };
+    void loadAllVocabEntries().then(() => {
+      if (!cancelled) setIndexState(getCurrentSearchIndex());
+    }).catch(() => {});
+    const timer = window.setInterval(sync, 500);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+    };
+  }, [indexState.ready]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  // Quiet dictionary-page placeholder: alternate a real English word/phrase and a real Chinese meaning.
+  useEffect(() => {
+    if (reducedMotion) {
+      setPlaceholder(STATIC_PLACEHOLDER);
+      return;
+    }
+    if (inputFocused || query.length > 0) return;
+
+    let timer = 0;
+    const schedule = () => {
+      const delay = 2800 + Math.floor(Math.random() * 401);
+      timer = window.setTimeout(() => {
+        const input = inputRef.current;
+        if (input && (document.activeElement === input || input.value.length > 0)) {
+          schedule();
+          return;
+        }
+        const snapshot = getCurrentSearchIndex();
+        const pools = collectPlaceholderPools(snapshot.index, snapshot.ready);
+        const nextLang = placeholderLangRef.current === "en" ? "zh" : "en";
+        placeholderLangRef.current = nextLang;
+        setPlaceholder((current) => pickOne(nextLang === "en" ? pools.en : pools.zh, current));
+        setPlaceholderTick((tick) => tick + 1);
+        schedule();
+      }, delay);
+    };
+    schedule();
+    return () => window.clearTimeout(timer);
+  }, [inputFocused, query, reducedMotion]);
 
   const hasQuery = query.trim().length > 0;
   const showPanel = isOpen && hasQuery;
@@ -174,19 +296,12 @@ export default function HomeInlineSearch({ locale, onNavigate }: HomeInlineSearc
     }
   };
 
-  const applyExample = (exampleText: string) => {
-    ensureIndexReady();
-    setQuery(exampleText);
-    setScope("all");
-    setIsOpen(true);
-    inputRef.current?.focus();
-  };
-
   return (
     <div ref={containerRef} className="relative mt-8 max-w-2xl">
       {/* Direct, Calm Floating Warm-Paper Input */}
       <div className="flex items-center gap-3 rounded-2xl border border-[rgba(31,27,22,0.14)] bg-[#fdfbf7] px-4 py-3 shadow-[0_2px_6px_rgba(31,27,22,0.04),0_14px_30px_-16px_rgba(92,74,54,0.16)] transition-all duration-200 focus-within:border-[var(--accent-copper)]/65 focus-within:shadow-[0_4px_12px_rgba(31,27,22,0.06),0_20px_40px_-16px_rgba(154,90,46,0.20)] hover:border-[rgba(31,27,22,0.24)] sm:px-5 sm:py-3.5">
         <SearchIcon className="h-[19px] w-[19px] shrink-0 text-[var(--ink-muted)]" />
+        <div className="relative min-w-0 flex-1">
         <input
           ref={inputRef}
           type="text"
@@ -200,12 +315,14 @@ export default function HomeInlineSearch({ locale, onNavigate }: HomeInlineSearc
           aria-label={isZh ? "查单词或中文意思" : "Search English words or Chinese meanings"}
           value={query}
           onFocus={() => {
+            setInputFocused(true);
             prewarmSearchIndex(true);
             ensureIndexReady();
             if (query.trim().length > 0) {
               setIsOpen(true);
             }
           }}
+          onBlur={() => setInputFocused(false)}
           onMouseEnter={() => prewarmSearchIndex(true)}
           onChange={(e) => {
             const val = e.target.value;
@@ -214,15 +331,25 @@ export default function HomeInlineSearch({ locale, onNavigate }: HomeInlineSearc
             setIsOpen(val.trim().length > 0);
           }}
           onKeyDown={handleInputKeyDown}
-          placeholder={
-            isZh
-              ? "查单词或中文，如 library、起床"
-              : "Search a word or meaning, e.g. library, get up"
-          }
+          placeholder=""
           autoComplete="off"
           spellCheck={false}
-          className="min-w-0 flex-1 bg-transparent text-[16px] leading-normal text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+          className="w-full bg-transparent text-[16px] leading-normal text-[var(--ink-primary)] focus:outline-none"
         />
+        {query.length === 0 && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 flex items-center overflow-hidden text-[16px] text-[var(--ink-muted)]"
+          >
+            <span
+              key={placeholderTick}
+              className={reducedMotion ? undefined : "home-placeholder-turn"}
+            >
+              {placeholder}
+            </span>
+          </span>
+        )}
+        </div>
         {query.length > 0 && (
           <button
             type="button"
@@ -265,28 +392,6 @@ export default function HomeInlineSearch({ locale, onNavigate }: HomeInlineSearc
         </div>
       )}
 
-      {/* Ultra-Light Plain-Text Examples (Zero Capsules, Zero Jargon) */}
-      {!showPanel && (
-        <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 pl-1 text-[13px] text-[var(--ink-muted)]">
-          <span>{isZh ? "试试：" : "Try:"}</span>
-          {SIMPLE_EXAMPLES.map((item, idx) => {
-            const text = isZh ? (item.labelZh ?? item.query) : (item.labelEn ?? item.query);
-            return (
-              <span key={item.query} className="inline-flex items-center gap-2">
-                {idx > 0 && <span aria-hidden="true" className="text-[var(--rule-strong)]">·</span>}
-                <button
-                  type="button"
-                  onMouseEnter={() => prewarmSearchIndex(true)}
-                  onClick={() => applyExample(text)}
-                  className="text-[var(--ink-secondary)] underline decoration-transparent underline-offset-4 transition-colors hover:text-[var(--accent-copper)] hover:decoration-[var(--accent-copper)]/60"
-                >
-                  {text}
-                </button>
-              </span>
-            );
-          })}
-        </p>
-      )}
     </div>
   );
 }
